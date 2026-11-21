@@ -6,8 +6,8 @@ Maybe you'll find your name here next time!?
 
 # LogAnnouncements
 ### PSA 1 [minver:"4.2.0.0"] 
-❇️ Supervanilla RTX, a true-to-vanilla 2.0 upgrade to Minecraft RTX is now available from the Shader mod manager menu.
-
+📢 My back hurts
+- cubeir
 
 # PackUpdateInfo
 ### Known Issue
