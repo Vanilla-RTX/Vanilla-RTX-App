@@ -71,7 +71,13 @@ public static partial class Helpers
 
     /// <summary>
     /// Copies a set of files using a single elevated batch script (one UAC prompt for all files).
-    /// Returns true only if the elevated process exits with code 0.
+    /// Returns true only if the script exits 0 <b>and</b> every destination then holds exactly
+    /// its source's bytes - the files are the evidence, an exit code only says how the last
+    /// command went.
+    ///
+    /// <para><b>What the script does is <see cref="BuildReplaceScript"/>'s contract</b>: every
+    /// source is copied beside its destination first, and only once all of them are there are
+    /// they renamed over the originals. A copy that fails therefore changes nothing.</para>
     ///
     /// <para><b>One at a time, process-wide.</b> Each call writes its own .bat to the temp
     /// folder and launches an elevated cmd for it, so N overlapping calls means N scripts and
@@ -101,12 +107,111 @@ public static partial class Helpers
             return false;
         }
 
-        var scriptLines = new List<string> { "@echo off" };
-        foreach (var (sourcePath, destPath) in filesToReplace)
-            scriptLines.Add($"copy /Y \"{sourcePath}\" \"{destPath}\" >nul 2>&1");
-        scriptLines.Add("exit %ERRORLEVEL%");
+        var exitCode = await RunElevatedBatchAsync(BuildReplaceScript(filesToReplace), logPrefix, tempFilePrefix);
+        if (exitCode is null) return false;
 
-        return await RunElevatedBatchAsync(scriptLines, logPrefix, tempFilePrefix);
+        var notLanded = await Task.Run(() => filesToReplace
+            .Where(pair => !FilesHaveSameContent(pair.sourcePath, pair.destPath))
+            .ToList());
+        foreach (var (sourcePath, destPath) in notLanded)
+            Trace.WriteLine($"{logPrefix} ✗ {destPath} doesn't hold {Path.GetFileName(sourcePath)} after the copy");
+
+        return exitCode == 0 && notLanded.Count == 0;
+    }
+
+    /// <summary>Suffix of the copy staged beside each destination before it replaces the original.</summary>
+    private const string StagedCopySuffix = ".rtxapp-new";
+
+    /// <summary>
+    /// The batch <see cref="ReplaceFilesWithElevation"/> runs, in two phases.
+    ///
+    /// <para><b>Stage, then swap.</b> Each source is copied to <c>destination.rtxapp-new</c>; the
+    /// first copy that fails deletes every staged file and exits 1, so nothing in the destination
+    /// changed. Only then is each staged file moved over its destination - a rename within one
+    /// folder, which leaves the original alone if it fails (a file the game holds open, say) and
+    /// sets the exit code. Copying straight over a destination is what this replaced, and
+    /// <c>copy</c> deletes the destination when it fails partway: the game was left without the
+    /// files it was being given.</para>
+    ///
+    /// <para><b><c>/D</c> is what makes the copy work at all on some installs.</b> The app's data
+    /// folder is EFS-encrypted when the app lives on a drive other than the system's, and
+    /// <c>copy</c> keeps a source's encryption unless told otherwise - it fails, deleting the
+    /// destination, where the destination can't be encrypted, which is the game's folder. With
+    /// <c>/D</c> such a file is written decrypted. Measured here on an encrypted file whose
+    /// destination <i>could</i> be encrypted: <c>/D</c> keeps the encryption, so it changes
+    /// nothing on an ordinary install.</para>
+    ///
+    /// <para><b><c>chcp 65001</c> is the first command</b> because cmd decodes each line of a batch
+    /// with the console's code page as it reads it, and the file is written as UTF-8: without it
+    /// a path holding any non-ASCII character - a user name with an accent - is mangled and its
+    /// copy fails. The lines before it are ASCII, so they read the same either way. <c>%</c> is
+    /// doubled because a batch expands <c>%name%</c> even inside quotes.</para>
+    /// </summary>
+    internal static List<string> BuildReplaceScript(IReadOnlyList<(string sourcePath, string destPath)> files)
+    {
+        static string Quote(string path) => "\"" + path.Replace("%", "%%") + "\"";
+
+        var lines = new List<string> { "@echo off", "chcp 65001 >nul" };
+        foreach (var (sourcePath, destPath) in files)
+            lines.Add($"copy /Y /D {Quote(sourcePath)} {Quote(destPath + StagedCopySuffix)} >nul 2>&1 || goto failed");
+
+        lines.Add("set \"rc=0\"");
+        foreach (var (_, destPath) in files)
+        {
+            var staged = Quote(destPath + StagedCopySuffix);
+            lines.Add($"move /Y {staged} {Quote(destPath)} >nul 2>&1 || (set \"rc=1\" & del /F /Q {staged} >nul 2>&1)");
+        }
+        lines.Add("exit %rc%");
+
+        lines.Add(":failed");
+        foreach (var (_, destPath) in files)
+            lines.Add($"del /F /Q {Quote(destPath + StagedCopySuffix)} >nul 2>&1");
+        lines.Add("exit 1");
+
+        return lines;
+    }
+
+    /// <summary>
+    /// Copies a file the app produced in its own data or temp folder out to a folder something
+    /// else reads, as a new file written from its bytes. Use it rather than <see cref="File.Copy(string, string, bool)"/>
+    /// for anything leaving those folders: they are EFS-encrypted when the app is installed on a
+    /// drive other than the system's, and a copy keeps the source's encryption - failing where the
+    /// destination can't be encrypted, or leaving the file readable only by this app where it can.
+    /// A file written fresh takes its folder's own encryption setting, which is none.
+    /// </summary>
+    public static void CopyAsNewFile(string sourcePath, string destPath)
+    {
+        using var source = File.OpenRead(sourcePath);
+        using var destination = File.Create(destPath);
+        source.CopyTo(destination);
+    }
+
+    /// <summary>Whether two files hold the same bytes. False when either can't be read.</summary>
+    private static bool FilesHaveSameContent(string a, string b)
+    {
+        try
+        {
+            var infoA = new FileInfo(a);
+            var infoB = new FileInfo(b);
+            if (!infoA.Exists || !infoB.Exists || infoA.Length != infoB.Length) return false;
+
+            using var streamA = infoA.OpenRead();
+            using var streamB = infoB.OpenRead();
+            var bufferA = new byte[1 << 16];
+            var bufferB = new byte[1 << 16];
+            int read;
+            while ((read = streamA.ReadAtLeast(bufferA, bufferA.Length, throwOnEndOfStream: false)) > 0)
+            {
+                if (streamB.ReadAtLeast(bufferB, read, throwOnEndOfStream: false) != read ||
+                    !bufferA.AsSpan(0, read).SequenceEqual(bufferB.AsSpan(0, read)))
+                    return false;
+            }
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     /// <summary>
@@ -133,26 +238,26 @@ public static partial class Helpers
             scriptLines.Add($"taskkill /F /PID {pid} /FI \"IMAGENAME eq {imageName}\" >nul 2>&1 || set rc=1");
         scriptLines.Add("exit %rc%");
 
-        return await RunElevatedBatchAsync(scriptLines, logPrefix, "process_kill");
+        return await RunElevatedBatchAsync(scriptLines, logPrefix, "process_kill") == 0;
     }
 
     /// <summary>
     /// Writes <paramref name="scriptLines"/> to a temp .bat and runs it in an elevated, hidden
     /// cmd, holding the process-wide one-elevated-action flag for the whole run, UAC prompt
-    /// included. Returns true only for exit code 0; false for a refused overlap, a declined
-    /// prompt or any failure, none of which throw.
+    /// included. Returns the script's exit code, or null when it never ran - a refused overlap,
+    /// a declined prompt or any other failure, none of which throw.
     /// </summary>
-    private static async Task<bool> RunElevatedBatchAsync(List<string> scriptLines, string logPrefix, string tempFilePrefix)
+    private static async Task<int?> RunElevatedBatchAsync(List<string> scriptLines, string logPrefix, string tempFilePrefix)
     {
         if (Interlocked.CompareExchange(ref _elevatedReplaceInFlight, 1, 0) != 0)
         {
             Trace.WriteLine($"{logPrefix} An elevated action is already running - refusing this one rather than queueing a second UAC prompt");
-            return false;
+            return null;
         }
 
         try
         {
-            return await Task.Run(() =>
+            return await Task.Run<int?>(() =>
             {
                 var batchScript = string.Join("\r\n", scriptLines);
                 var tempBatchPath = Path.Combine(
@@ -181,11 +286,11 @@ public static partial class Helpers
                     {
                         process.WaitForExit();
                         Trace.WriteLine($"{logPrefix} Exit code: {process.ExitCode}");
-                        return process.ExitCode == 0;
+                        return process.ExitCode;
                     }
 
                     Trace.WriteLine($"{logPrefix} Process.Start returned null");
-                    return false;
+                    return null;
                 }
                 finally
                 {
@@ -204,7 +309,7 @@ public static partial class Helpers
             // Includes the user declining the UAC prompt, which Process.Start surfaces as a
             // Win32Exception rather than a null process.
             Trace.WriteLine($"{logPrefix} Elevated action failed: {ex.Message}");
-            return false;
+            return null;
         }
         finally
         {

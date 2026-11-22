@@ -312,7 +312,7 @@ public static class PbrTestBench
                 try
                 {
                     Directory.CreateDirectory(destinationDir);
-                    File.Copy(file, Path.Combine(destinationDir, Path.GetFileName(file)), overwrite: true);
+                    Helpers.CopyAsNewFile(file, Path.Combine(destinationDir, Path.GetFileName(file)));
                     written++;
                 }
                 catch (Exception ex)
