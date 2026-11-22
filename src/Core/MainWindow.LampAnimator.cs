@@ -503,12 +503,30 @@ public class LampAnimator
         await SetImageAsync(_baseImage, _onPath);
         _baseImage.Opacity = _defaultBaseOpacity;
 
-        if (_overlayImage != null)
-            _overlayImage.Opacity = RestOverlayOpacity;
-
         if (_superImage != null)
             _superImage.Opacity = _defaultSuperOpacity;
 
+        await SettleOverlayAndHalo(fadeMs);
+    }
+
+    /// <summary>
+    /// Brings the overlay and halo to rest, with the lamp's base already showing the on image.
+    /// Lit at rest, the lamp snaps on and the halo fades up behind it, which reads as the glow
+    /// warming. Reversed, rest is dark, and a snapped overlay would leave the halo glowing round a
+    /// lamp that is already out - so both fade together, the way a dimming flash does.
+    /// </summary>
+    private async Task SettleOverlayAndHalo(double fadeMs)
+    {
+        if (_reversed && _overlayImage != null)
+        {
+            await Task.WhenAll(
+                AnimateOpacity(_overlayImage, RestOverlayOpacity, fadeMs),
+                _haloImage != null ? AnimateOpacity(_haloImage, RestHaloOpacity, fadeMs) : Task.CompletedTask);
+            return;
+        }
+
+        if (_overlayImage != null)
+            _overlayImage.Opacity = RestOverlayOpacity;
         if (_haloImage != null)
             await AnimateOpacity(_haloImage, RestHaloOpacity, fadeMs);
     }
@@ -626,10 +644,7 @@ public class LampAnimator
 
                 await SetImageAsync(_baseImage, _onPath);
                 _baseImage.Opacity = _defaultBaseOpacity;
-                if (_overlayImage != null)
-                    _overlayImage.Opacity = RestOverlayOpacity;
-                if (_haloImage != null)
-                    await AnimateOpacity(_haloImage, RestHaloOpacity, fadeMs);
+                await SettleOverlayAndHalo(fadeMs);
             }
         }
         else
@@ -662,10 +677,8 @@ public class LampAnimator
                 await Task.WhenAll(tasks);
                 await Task.Delay(flashDuration);
 
-                _overlayImage.Opacity = RestOverlayOpacity;
                 _baseImage.Opacity = _defaultBaseOpacity;
-                if (_haloImage != null)
-                    await AnimateOpacity(_haloImage, RestHaloOpacity, fadeMs);
+                await SettleOverlayAndHalo(fadeMs);
             }
         }
     }
