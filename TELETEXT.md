@@ -5,9 +5,6 @@ Maybe you'll find your name here next time!?
 
 
 # LogAnnouncements
-### PSA 1 [minver:"4.2.0.0"] 
-📢 My back hurts
-- cubeir
 
 # PackUpdateInfo
 ### Known Issue
