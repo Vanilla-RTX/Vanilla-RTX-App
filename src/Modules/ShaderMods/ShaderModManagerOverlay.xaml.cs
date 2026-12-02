@@ -315,27 +315,29 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             Translation = new System.Numerics.Vector3(0, 0, 24)
         };
 
-        var contentPanel = new StackPanel
+        var message = DialogText(
+            "Shader mods replace Minecraft RTX's own shader files. The app provides two types:\n" +
+            "- Supervanilla RTX, from the maker of Vanilla RTX (vanillartx.net).\n" +
+            "- BetterRTX, provided by https://bedrock.graphics/api\n\n" +
+            "Either can break with Minecraft updates. Vanilla RTX App takes extensive measures to mitigate that: it backs up your game's default shader files so you can always put them back, " +
+            "and before installing a preset it checks it against your game & repackaging shaders made for an older version so it is likelier to continue to work with future Minecraft updates.\n\n" +
+            "That process needs two more downloads the first time it's used, about 30 MB together, kept in the app's own data folder managed entirely by the app:\n" +
+            "- A private copy of Python, from python.org. A Python you may already have installed is not used or changed.\n" +
+            "- Lazurite, an open-source tool for Minecraft's shader files (github.com/veka0/lazurite), from PyPI.");
+
+        // A Grid, so a short window shrinks the text's row and it scrolls: these buttons are the only way
+        // out of the dialog and must never be the part that gets clipped.
+        Grid.SetRow(confirmButton, 1);
+        Grid.SetRow(closeButton, 2);
+        var contentPanel = new Grid
         {
-            Spacing = 0,
-            Children =
+            RowDefinitions =
             {
-            new TextBlock
-                 {
-                Text = "Shader mods replace Minecraft RTX's own shader files. The app provides two types:\n" +
-                    "- Supervanilla RTX, from the maker of Vanilla RTX (vanillartx.net).\n" +
-                    "- BetterRTX, provided by https://bedrock.graphics/api\n\n" +
-                    "Either can break with Minecraft updates. Vanilla RTX App takes extensive measures to mitigate that: it backs up your game's default shader files so you can always put them back, " +
-                    "and before installing a preset it checks it against your game & repackaging shaders made for an older version so it is likelier to continue to work with future Minecraft updates.\n\n" +
-                    "That process needs two more downloads the first time it's used, about 30 MB together, kept in the app's own data folder managed entirely by the app:\n" +
-                    "- A private copy of Python, from python.org. A Python you may already have installed is not used or changed.\n" +
-                    "- Lazurite, an open-source tool for Minecraft's shader files (github.com/veka0/lazurite), from PyPI.",
-                TextWrapping = TextWrapping.Wrap,
-                IsTextScaleFactorEnabled = false
-                 },
-            confirmButton,
-            closeButton
-            }
+                new RowDefinition { Height = new GridLength(1, GridUnitType.Star) },
+                new RowDefinition { Height = GridLength.Auto },
+                new RowDefinition { Height = GridLength.Auto }
+            },
+            Children = { message, confirmButton, closeButton }
         };
 
         var dialog = new ContentDialog
@@ -2194,6 +2196,33 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         }
     }
 
+    /// <summary>
+    /// A dialog's body text, scrolling only when the window is too short for it. The dialog's own template
+    /// never scrolls, so long text needs this or its end is cut off.
+    ///
+    /// <para>A ScrollViewer shows its vertical bar by default whether or not anything scrolls, and draws it
+    /// over the content. So the bar is Auto, and the viewer reaches a gutter's width into the dialog's right
+    /// padding with the text held back by the same amount: the bar has a column to itself, and the text keeps
+    /// the title's width.</para>
+    /// </summary>
+    private static ScrollViewer DialogText(string text)
+    {
+        const double ScrollBarGutter = 16;
+
+        return new ScrollViewer
+        {
+            Content = new TextBlock
+            {
+                Text = text,
+                TextWrapping = TextWrapping.Wrap,
+                IsTextScaleFactorEnabled = false,
+                Margin = new Thickness(0, 0, ScrollBarGutter, 0)
+            },
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Margin = new Thickness(0, 0, -ScrollBarGutter, 0)
+        };
+    }
+
     /// <summary>A two-button question whose default answer is no.</summary>
     private async Task<bool> AskAsync(string title, string message, string primary)
     {
@@ -2202,11 +2231,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             var dialog = new ContentDialog
             {
                 Title = title,
-                Content = new ScrollViewer
-                {
-                    Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, IsTextScaleFactorEnabled = false },
-                    MaxHeight = 420
-                },
+                Content = DialogText(message),
                 PrimaryButtonText = primary,
                 CloseButtonText = "Don't install",
                 DefaultButton = ContentDialogButton.Close,
