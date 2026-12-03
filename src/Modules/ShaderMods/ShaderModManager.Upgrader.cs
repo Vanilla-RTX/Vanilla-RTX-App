@@ -89,7 +89,11 @@ internal sealed partial class ShaderModManager
                 .Where(Directory.Exists)
                 .ToList();
 
-    /// <summary>Starts the toolchain's setup or daily update in the background. Called once the backup is confirmed.</summary>
+    /// <summary>
+    /// Starts the toolchain's setup or daily update in the background. Setup downloads Python and lazurite,
+    /// so call it only once the notice announcing that (<see cref="DISCLAIMER_KEY"/>) has been accepted and
+    /// the backup is confirmed.
+    /// </summary>
     public void WarmUpUpgrader() => LazuriteToolchain.WarmUp(VanillaBackupFolders());
 
     // ── Fingerprints ─────────────────────────────────────────────────────────

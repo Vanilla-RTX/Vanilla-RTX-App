@@ -254,14 +254,9 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         var state = _manager.EnsureDefaultBackedUp();
         _defaultReady = state == ShaderModManager.DefaultBackupState.Ready;
 
-        // The upgrader proves itself against these backups, so its background setup or daily
-        // update starts only once one is confirmed - and copies made for a game no backup holds
-        // any more can go.
-        if (_defaultReady)
-        {
-            _manager.PruneUpgradedCopies();
-            _manager.WarmUpUpgrader();
-        }
+        // A confirmed backup is evidence of which games are current, so upgraded copies made for
+        // a game no backup holds any more can go.
+        if (_defaultReady) _manager.PruneUpgradedCopies();
 
         DefaultMissingText.Text = state switch
         {
@@ -693,11 +688,15 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             ? Visibility.Visible
             : Visibility.Collapsed;
 
-        // Show disclaimer -- background work is done, but try to gate the UI
+        // Closed while loading: there is nothing left to show the notice over.
+        if (_isClosing) return;
+
+        // The notice gates the module, and every way past this block has accepted it. That is also
+        // what keeps an install, which sets the converter up if it has to, behind acceptance - so a
+        // notice that can't be shown closes the module the same as a dismissed one.
         try
         {
-            var agreed = await ShowDisclaimerDialogAsync();
-            if (!agreed)
+            if (!await ShowDisclaimerDialogAsync())
             {
                 StatusMessage = "Dismissed the shader mod notice. You should understand the risks before you can use this feature.\n" +
                     $"If you wish to change up the look of RTX without a shader mod, try out \"RTX LUT manager\" instead.";
@@ -708,7 +707,14 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         catch (Exception ex)
         {
             Trace.WriteLine("[ShaderMods]  Something went wrong while trying to show the shader mod disclaimer dialogue:\n" + ex.ToString());
+            StatusMessage = "Couldn't show the shader mod notice. Close any other open dialog, then open the shader mod manager again.";
+            this.Close();
+            return;
         }
+
+        // The converter's background setup or daily update. Only after the notice, which is what
+        // announces its downloads, and only with a confirmed backup for the toolchain to prove itself on.
+        if (_defaultReady) _manager.WarmUpUpgrader();
     }
 
 
