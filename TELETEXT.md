@@ -6,6 +6,10 @@ Maybe you'll find your name here next time!?
 
 # LogAnnouncements
 
+### PSA 1 [minver:"4.0.0.0"] 
+📢 In the latest 1.27.0.20 Preview, DLSS is broken! Resizing the window while in-game fixes it.
+Vote for MCPE-244706 – Link is in the bug-tracking menu in the top-left corner app's title bar.
+
 # PackUpdateInfo
 ### Known Issue
 Known issue: due to a game issue ([MCPE-240950](https://bugs.mojang.com/browse/MCPE/issues/MCPE-240950)), animated textures have a minor visual glitch in Vanilla RTX, if that bothers you, stick to Vanilla RTX Normals/Opus, which aren't impacted by MCPE-240950, Supervanilla RTX fixes this issue entirely.
