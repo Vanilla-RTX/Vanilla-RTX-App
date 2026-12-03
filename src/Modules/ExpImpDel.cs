@@ -579,10 +579,9 @@ public static class ExpImpDel
     /// if the old pack couldn't be moved out of the way, in which case nothing has changed.
     ///
     /// <para>The old pack is renamed aside and deleted only once the new one has its name.
-    /// Deleting it first is not safe: a recursive delete that meets a file held open, or the
-    /// read-only contents.json the game writes, throws with part of the pack already gone.
-    /// A rename either moves the whole folder or nothing, and can be undone if the second
-    /// rename fails.</para>
+    /// Deleting it first is not safe: a recursive delete that meets a file held open throws
+    /// with part of the pack already gone. A rename either moves the whole folder or nothing,
+    /// and can be undone if the second rename fails.</para>
     /// </summary>
     private static async Task<string?> SwapInAsync(string staging, string destination, string folderName, string? replacedFolder)
     {
@@ -611,12 +610,8 @@ public static class ExpImpDel
             throw;
         }
 
-        if (retired != null)
-        {
-            await Task.Run(() => ClearReadOnlyFiles(retired));
-            if (await DeletePackAsync(retired) == null)
-                ReportStatus($"The new pack is installed, but the old copy couldn't be fully removed. Delete '{retired}' by hand.");
-        }
+        if (retired != null && await DeletePackAsync(retired) == null)
+            ReportStatus($"The new pack is installed, but the old copy couldn't be fully removed. Delete '{retired}' by hand.");
 
         return installed;
     }
@@ -638,29 +633,6 @@ public static class ExpImpDel
             {
                 await Task.Delay(200);
             }
-        }
-    }
-
-    /// <summary>
-    /// Makes every file in a folder deletable. Links are not followed: what they point at is not
-    /// part of the pack, and deleting the folder removes only the link.
-    /// </summary>
-    private static void ClearReadOnlyFiles(string folder)
-    {
-        try
-        {
-            var root = new DirectoryInfo(folder);
-            if (root.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
-
-            var options = new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
-            foreach (var file in root.EnumerateFiles("*", options))
-            {
-                if (file.IsReadOnly) file.IsReadOnly = false;
-            }
-        }
-        catch (Exception ex)
-        {
-            Trace.WriteLine($"[Import] Couldn't clear read-only files in '{folder}': {ex.Message}");
         }
     }
 
@@ -822,7 +794,11 @@ public static class ExpImpDel
 
         try
         {
-            await Task.Run(() => Directory.Delete(folder, recursive: true));
+            await Task.Run(() =>
+            {
+                ClearReadOnly(folder);
+                Directory.Delete(folder, recursive: true);
+            });
             Trace.WriteLine($"[Delete] Deleted '{folder}'.");
             return folder;
         }
@@ -830,6 +806,34 @@ public static class ExpImpDel
         {
             Trace.WriteLine($"[Delete] Failed to delete '{folder}': {ex.Message}");
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Clears the read-only attribute from a folder and everything in it.
+    /// <see cref="Directory.Delete(string, bool)"/> throws on a read-only file or folder with
+    /// part of the tree already gone, and the game writes contents.json read-only. Links are
+    /// not followed: what they point at is not part of the pack, and deleting removes only the
+    /// link.
+    /// </summary>
+    private static void ClearReadOnly(string folder)
+    {
+        try
+        {
+            var root = new DirectoryInfo(folder);
+            if (root.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
+
+            var options = new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
+            foreach (var item in root.EnumerateFileSystemInfos("*", options).Prepend(root))
+            {
+                if (item.Attributes.HasFlag(FileAttributes.ReadOnly))
+                    item.Attributes &= ~FileAttributes.ReadOnly;
+            }
+        }
+        catch (Exception ex)
+        {
+            // The delete still runs, and reports whatever it can't remove.
+            Trace.WriteLine($"[Delete] Couldn't clear read-only attributes in '{folder}': {ex.Message}");
         }
     }
 
