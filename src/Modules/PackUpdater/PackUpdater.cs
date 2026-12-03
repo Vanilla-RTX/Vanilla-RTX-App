@@ -278,7 +278,7 @@ public class PackUpdater
 
     /// <summary>
     /// Which of <paramref name="packs"/> are installed for the targeted edition, keyed by header
-    /// UUID - the same identity the game and <see cref="DeleteExistingPackByUUID"/> use. Reads the
+    /// UUID - the same identity the game and <see cref="FindInstalledCopies"/> use. Reads the
     /// top-level manifest of every folder in both resource pack folders. A pack installed twice
     /// reports its highest version.
     /// </summary>
@@ -606,7 +606,7 @@ public class PackUpdater
                 return false;
             }
 
-            return await Task.Run(() => Deploy(path, pack), cancellationToken);
+            return await Task.Run(() => DeployAsync(path, pack), cancellationToken);
         }
         catch (OperationCanceledException)
         {
@@ -666,11 +666,12 @@ public class PackUpdater
     }
 
     /// <summary>
-    /// Extracts one .mcpack (manifest at the archive root) into a staging folder, removes every
-    /// installed copy by UUID, and moves the new one into place. The archive's own manifest must
-    /// carry the UUID the index promised, or nothing is touched.
+    /// Extracts one .mcpack (manifest at the archive root) into a staging folder and swaps it in
+    /// for every installed copy by UUID (<see cref="ExpImpDel.SwapInAsync"/>). The archive's own
+    /// manifest must carry the UUID the index promised, and no installed copy may be in use, or
+    /// nothing is touched.
     /// </summary>
-    private bool Deploy(string mcpackPath, ReleasePack pack)
+    private async Task<bool> DeployAsync(string mcpackPath, ReleasePack pack)
     {
         string? staging = null;
         string? resourcePackPath = null;
@@ -712,10 +713,18 @@ public class PackUpdater
                 return false;
             }
 
-            DeleteExistingPackByUUID(resourcePackPath, uuid, pack.Name);
+            var copies = FindInstalledCopies(resourcePackPath, uuid);
+            var packsFolder = resourcePackPath;
+            var destination = await ExpImpDel.SwapInAsync(stagedPack, copies,
+                () => GetSafeDirectoryName(packsFolder, FolderName(pack)),
+                message => Trace.WriteLine($"⚠️ {message}"));
+            if (destination is null)
+            {
+                Trace.WriteLine($"❌ {pack.Name}'s installed copy is in use; nothing was changed.");
+                return false;
+            }
 
-            var destination = GetSafeDirectoryName(resourcePackPath, FolderName(pack));
-            Directory.Move(stagedPack, destination);
+            if (copies.Length > 0) Trace.WriteLine($"🗑️ Replaced previous installation of: {pack.Name}");
             Helpers.GenerateBookkeepingFiles(destination);
 
             Trace.WriteLine($"✅ {pack.Name} {pack.VersionDisplay} installed");
@@ -813,14 +822,16 @@ public class PackUpdater
     }
 
     /// <summary>
-    /// Removes every installed copy of a pack, identified by its header UUID rather than its
+    /// The folder of every installed copy of a pack, identified by its header UUID rather than its
     /// folder or display name - both of which the user is free to change, and neither of which
     /// Minecraft uses to tell packs apart. A match can be a nested manifest, so each is resolved
-    /// to the pack's top-level folder first. More than one match is possible, and all go:
-    /// duplicates are exactly what this prevents.
+    /// to the pack's top-level folder. More than one match is possible, and an install replaces
+    /// them all: duplicates are exactly what this prevents.
     /// </summary>
-    private void DeleteExistingPackByUUID(string resourcePackPath, string headerUuid, string packName)
+    private string[] FindInstalledCopies(string resourcePackPath, string headerUuid)
     {
+        var copies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         foreach (var root in FoldersToClean(resourcePackPath))
         {
             List<string> manifests;
@@ -837,14 +848,11 @@ public class PackUpdater
                 if (PackManifest.FromFile(manifestPath)?.HeaderUuid is not { } uuid) continue;
                 if (!uuid.Equals(headerUuid, StringComparison.OrdinalIgnoreCase)) continue;
 
-                var top = TopLevelFolder(manifestPath, root);
-                if (top is null || !Directory.Exists(top)) continue;
-
-                ForceWritable(top);
-                Directory.Delete(top, true);
-                Trace.WriteLine($"🗑️ Removed previous installation of: {packName}");
+                if (TopLevelFolder(manifestPath, root) is { } top) copies.Add(top);
             }
         }
+
+        return copies.ToArray();
     }
 
     /// <summary>The folder directly inside <paramref name="resourcePackPath"/> that holds <paramref name="manifestPath"/>, or null.</summary>

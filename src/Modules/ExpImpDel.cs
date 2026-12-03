@@ -533,7 +533,8 @@ public static class ExpImpDel
                 });
             }
 
-            var installed = await SwapInAsync(staging, destination, folderName, replacedFolder);
+            var installed = await SwapInAsync(staging, replacedFolder is null ? Array.Empty<string>() : new[] { replacedFolder },
+                () => ResolveUniqueDestination(destination, folderName), ReportStatus);
             if (installed == null)
             {
                 ReportStatus("Could not remove existing pack, its files may be in use - import aborted.");
@@ -574,37 +575,59 @@ public static class ExpImpDel
     }
 
     /// <summary>
-    /// Gives a fully extracted staging folder its real name, in place of
-    /// <paramref name="replacedFolder"/> when there is one. Returns the installed path, or null
-    /// if the old pack is in use, in which case nothing has changed. The old pack is deleted only
-    /// once the new one has its name, so it survives a failure of that rename. An old pack that
-    /// can't be moved aside (<see cref="TryRetireAsync"/>) still holds its name at that point, so
-    /// the new one takes the next free one.
+    /// Gives a fully extracted staging folder its real name, in place of the pack folders in
+    /// <paramref name="replaced"/>; every install that replaces a pack goes through this. Returns
+    /// the installed path, or null if any of them is in use, in which case nothing has changed.
+    /// The old packs are deleted only once the new one has its name, so they survive a failure of
+    /// that rename.
+    ///
+    /// <para><paramref name="resolveDestination"/> is asked only after the old packs are out of
+    /// the way, so it can hand out a name one of them has just freed. A pack that can't be moved
+    /// aside (<see cref="TryRetireAsync"/>) still holds its name at that point, so it must answer
+    /// with a free one.</para>
     /// </summary>
-    private static async Task<string?> SwapInAsync(string staging, string destination, string folderName, string? replacedFolder)
+    internal static async Task<string?> SwapInAsync(string staging, string[] replaced, Func<string> resolveDestination, Action<string> report)
     {
-        string? retired = null;
-        if (replacedFolder != null)
+        // Each old pack, and where it now waits to be deleted.
+        var retired = new List<(string Folder, string Waiting)>();
+
+        async Task RestoreAsync()
         {
-            retired = await TryRetireAsync(replacedFolder);
-            if (retired == null) return null;
+            foreach (var (folder, waiting) in retired.Where(r => r.Waiting != r.Folder))
+            {
+                try { await MoveFolderAsync(waiting, folder); }
+                catch (Exception ex) { report($"An old pack couldn't be moved back, it is at '{waiting}': {ex.Message}"); }
+            }
         }
 
-        // Resolved only now, so a replacement can take the name the old pack has just freed.
-        var installed = ResolveUniqueDestination(destination, folderName);
-        try { await MoveFolderAsync(staging, installed); }
+        string installed;
+        try
+        {
+            foreach (var folder in replaced)
+            {
+                var waiting = await TryRetireAsync(folder);
+                if (waiting == null)
+                {
+                    await RestoreAsync();
+                    return null;
+                }
+                retired.Add((folder, waiting));
+            }
+
+            installed = resolveDestination();
+            await MoveFolderAsync(staging, installed);
+        }
         catch
         {
-            if (retired != null && retired != replacedFolder)
-            {
-                try { await MoveFolderAsync(retired, replacedFolder!); }
-                catch (Exception ex) { ReportStatus($"The old pack couldn't be moved back, it is at '{retired}': {ex.Message}"); }
-            }
+            await RestoreAsync();
             throw;
         }
 
-        if (retired != null && !await TryDeleteFolderAsync(retired))
-            ReportStatus($"The new pack is installed, but the old copy couldn't be fully removed. Delete '{retired}' by hand.");
+        foreach (var (_, waiting) in retired)
+        {
+            if (!await TryDeleteFolderAsync(waiting))
+                report($"The new pack is installed, but an old copy couldn't be fully removed. Delete '{waiting}' by hand.");
+        }
 
         return installed;
     }

@@ -403,7 +403,7 @@ public sealed partial class PackUpdaterOverlay : ModuleOverlay
             if (installed.Count > 0)
                 MainWindow.Log($"Installed {string.Join(", ", installed.Select(p => $"{p.Name} {p.VersionDisplay}"))}.", MainWindow.LogLevel.Package);
             if (failed.Count > 0)
-                MainWindow.Log($"Couldn't install {string.Join(", ", failed.Select(p => p.Name))}. Check your connection and try again.", MainWindow.LogLevel.Warning);
+                MainWindow.Log($"Couldn't install {string.Join(", ", failed.Select(p => p.Name))}. Check your connection, make sure Minecraft or another program isn't using the installed pack, and try again.", MainWindow.LogLevel.Warning);
         }
         catch (Exception ex)
         {
