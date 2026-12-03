@@ -378,6 +378,11 @@ public static class ExpImpDel
     /// inside it, checks the pack is a resource pack, checks for an installed duplicate, and
     /// extracts the manifest's folder - and only that folder - as the pack.
     ///
+    /// <para><b>A failed import leaves the pack folders as it found them.</b> Extraction goes
+    /// into a staging folder (<see cref="NewStagingPath"/>), because reading an entry can throw
+    /// partway through an archive - a CRC mismatch, for one. A duplicate being replaced is not
+    /// touched until every entry is on disk; see <see cref="SwapInAsync"/> for the rest.</para>
+    ///
     /// <para><paramref name="destination"/> is the resource folder. A pack whose manifest
     /// declares a behaviour module, and which the user agrees to import as one, is redirected
     /// to the behaviour folder instead, and its duplicate is looked for there - never among
@@ -463,6 +468,8 @@ public static class ExpImpDel
         // ── Dupe detection (header UUID only) ────────────────────────────────
         // The game uses header UUID to identify packs. Module UUID is separate
         // and optional; checking it would over-restrict matching.
+        string? replacedFolder = null;
+
         if (parsed?.HeaderUuid is { Length: > 0 } headerUuid)
         {
             var existingMatch = FindExistingPackMatch(headerUuid, asBehaviorPack);
@@ -476,9 +483,10 @@ public static class ExpImpDel
                 if (overwrite)
                 {
                     ReportStatus($"Replacing existing pack at '{Path.GetFileName(existingMatch)}'…");
-                    if (await DeletePackAsync(existingMatch) == null)
+                    replacedFolder = ResolvePackFolder(existingMatch);
+                    if (replacedFolder == null)
                     {
-                        ReportStatus("Could not remove existing pack — import aborted.");
+                        ReportStatus("Could not remove existing pack - import aborted.");
                         return false;
                     }
                 }
@@ -498,34 +506,162 @@ public static class ExpImpDel
             : packRootInZip.TrimEnd('/').Split('/').Last();
 
         var folderName = SanitizeFolderName(rawFolderName);
-        var finalDestination = ResolveUniqueDestination(destination, folderName);
+        var expectedName = Path.GetFileName(ResolveUniqueDestination(destination, folderName, vacating: replacedFolder));
 
-        ReportStatus($"Extracting '{sourceFileName}' -> '{Path.GetFileName(finalDestination)}'…");
+        ReportStatus($"Extracting '{sourceFileName}' -> '{expectedName}'…");
 
-        Directory.CreateDirectory(finalDestination);
-
-        foreach (var (entry, targetPath, isDirectory) in Helpers.EnumerateZipFolderExtraction(zip, packRootInZip, finalDestination))
+        var staging = NewStagingPath(destination);
+        try
         {
-            if (isDirectory)
+            Directory.CreateDirectory(staging);
+
+            foreach (var (entry, targetPath, isDirectory) in Helpers.EnumerateZipFolderExtraction(zip, packRootInZip, staging))
             {
-                Directory.CreateDirectory(targetPath);
-                continue;
+                if (isDirectory)
+                {
+                    Directory.CreateDirectory(targetPath);
+                    continue;
+                }
+
+                Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
+
+                await Task.Run(() =>
+                {
+                    using var src = entry.Open();
+                    using var dest = File.Create(targetPath);
+                    src.CopyTo(dest);
+                });
             }
 
-            Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
-
-            await Task.Run(() =>
+            var installed = await SwapInAsync(staging, destination, folderName, replacedFolder);
+            if (installed == null)
             {
-                using var src = entry.Open();
-                using var dest = File.Create(targetPath);
-                src.CopyTo(dest);
-            });
+                ReportStatus("Could not remove existing pack - import aborted.");
+                return false;
+            }
+
+            ReportStatus(asBehaviorPack
+                ? $"Imported '{Path.GetFileName(installed)}' into behavior packs successfully."
+                : $"Imported '{Path.GetFileName(installed)}' successfully.");
+            return true;
+        }
+        finally
+        {
+            // Still there only if the import failed.
+            if (Directory.Exists(staging))
+            {
+                try { await Task.Run(() => Directory.Delete(staging, recursive: true)); }
+                catch (Exception ex) { ReportStatus($"Couldn't clean up '{staging}', delete it by hand: {ex.Message}"); }
+            }
+        }
+    }
+
+    // ── Staging and swapping ─────────────────────────────────────────────────
+
+    /// <summary>
+    /// An unused folder path directly inside <paramref name="parent"/> for a pack on its way in
+    /// or out. It sits beside the packs so that moving to or from it is a rename on one volume
+    /// (a pack folder can be a junction to another drive), and its name is as long as the longest
+    /// one <see cref="SanitizeFolderName"/> produces, so staging adds nothing worth counting to
+    /// the pack's deepest path.
+    /// </summary>
+    private static string NewStagingPath(string parent)
+    {
+        string path;
+        do { path = Path.Combine(parent, "__imp" + Guid.NewGuid().ToString("N")[..5]); }
+        while (Directory.Exists(path));
+        return path;
+    }
+
+    /// <summary>
+    /// Gives a fully extracted staging folder its real name, in place of
+    /// <paramref name="replacedFolder"/> when there is one. Returns the installed path, or null
+    /// if the old pack couldn't be moved out of the way, in which case nothing has changed.
+    ///
+    /// <para>The old pack is renamed aside and deleted only once the new one has its name.
+    /// Deleting it first is not safe: a recursive delete that meets a file held open, or the
+    /// read-only contents.json the game writes, throws with part of the pack already gone.
+    /// A rename either moves the whole folder or nothing, and can be undone if the second
+    /// rename fails.</para>
+    /// </summary>
+    private static async Task<string?> SwapInAsync(string staging, string destination, string folderName, string? replacedFolder)
+    {
+        string? retired = null;
+        if (replacedFolder != null)
+        {
+            retired = NewStagingPath(Path.GetDirectoryName(replacedFolder)!);
+            try { await MoveFolderAsync(replacedFolder, retired); }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[Import] Couldn't move '{replacedFolder}' aside: {ex.Message}");
+                return null;
+            }
         }
 
-        ReportStatus(asBehaviorPack
-            ? $"Imported '{Path.GetFileName(finalDestination)}' into behavior packs successfully."
-            : $"Imported '{Path.GetFileName(finalDestination)}' successfully.");
-        return true;
+        // Resolved only now, so a replacement can take the name the old pack has just freed.
+        var installed = ResolveUniqueDestination(destination, folderName);
+        try { await MoveFolderAsync(staging, installed); }
+        catch
+        {
+            if (retired != null)
+            {
+                try { await MoveFolderAsync(retired, replacedFolder!); }
+                catch (Exception ex) { ReportStatus($"The old pack couldn't be moved back, it is at '{retired}': {ex.Message}"); }
+            }
+            throw;
+        }
+
+        if (retired != null)
+        {
+            await Task.Run(() => ClearReadOnlyFiles(retired));
+            if (await DeletePackAsync(retired) == null)
+                ReportStatus($"The new pack is installed, but the old copy couldn't be fully removed. Delete '{retired}' by hand.");
+        }
+
+        return installed;
+    }
+
+    /// <summary>
+    /// <see cref="Directory.Move"/> with a few retries: a folder can't be renamed while anything
+    /// holds a file inside it, and an antivirus or indexer does so briefly after files are written.
+    /// </summary>
+    private static async Task MoveFolderAsync(string source, string target)
+    {
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                Directory.Move(source, target);
+                return;
+            }
+            catch (Exception ex) when (attempt < 5 && ex is IOException or UnauthorizedAccessException)
+            {
+                await Task.Delay(200);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Makes every file in a folder deletable. Links are not followed: what they point at is not
+    /// part of the pack, and deleting the folder removes only the link.
+    /// </summary>
+    private static void ClearReadOnlyFiles(string folder)
+    {
+        try
+        {
+            var root = new DirectoryInfo(folder);
+            if (root.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
+
+            var options = new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
+            foreach (var file in root.EnumerateFiles("*", options))
+            {
+                if (file.IsReadOnly) file.IsReadOnly = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"[Import] Couldn't clear read-only files in '{folder}': {ex.Message}");
+        }
     }
 
     private static ZipArchiveEntry? FindShallowManifestEntry(ZipArchive zip)
@@ -623,15 +759,22 @@ public static class ExpImpDel
 
     // ── Shared helpers ────────────────────────────────────────────────────────
 
-    private static string ResolveUniqueDestination(string destination, string baseName)
+    /// <summary>
+    /// The first free folder name under <paramref name="destination"/>: the base name, else with
+    /// _N. <paramref name="vacating"/> is a folder about to be moved away, so counts as free.
+    /// </summary>
+    private static string ResolveUniqueDestination(string destination, string baseName, string? vacating = null)
     {
+        bool IsFree(string path) => !Directory.Exists(path)
+            || string.Equals(Path.GetFullPath(path), vacating, StringComparison.OrdinalIgnoreCase);
+
         var candidate = Path.Combine(destination, baseName);
-        if (!Directory.Exists(candidate)) return candidate;
+        if (IsFree(candidate)) return candidate;
 
         for (int i = 1; ; i++)
         {
             candidate = Path.Combine(destination, $"{baseName}_{i}");
-            if (!Directory.Exists(candidate)) return candidate;
+            if (IsFree(candidate)) return candidate;
         }
     }
 
@@ -674,6 +817,29 @@ public static class ExpImpDel
     /// </summary>
     public static async Task<string?> DeletePackAsync(string packLocation)
     {
+        var folder = ResolvePackFolder(packLocation);
+        if (folder == null) return null;
+
+        try
+        {
+            await Task.Run(() => Directory.Delete(folder, recursive: true));
+            Trace.WriteLine($"[Delete] Deleted '{folder}'.");
+            return folder;
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"[Delete] Failed to delete '{folder}': {ex.Message}");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// The folder that removing the pack at <paramref name="packLocation"/> takes away: its
+    /// ancestor (or itself) sitting directly in a known scan root. Null when there is none, or
+    /// the location doesn't exist. Everything that removes an installed pack goes through this.
+    /// </summary>
+    private static string? ResolvePackFolder(string packLocation)
+    {
         if (string.IsNullOrEmpty(packLocation) || !Directory.Exists(packLocation))
         {
             Trace.WriteLine($"[Delete] Location doesn't exist or is empty: '{packLocation}'");
@@ -707,19 +873,7 @@ public static class ExpImpDel
             parent = parent.TrimEnd(Path.DirectorySeparatorChar);
 
             if (scanRoots.Contains(parent))
-            {
-                try
-                {
-                    await Task.Run(() => Directory.Delete(current, recursive: true));
-                    Trace.WriteLine($"[Delete] Deleted '{current}'.");
-                    return current;
-                }
-                catch (Exception ex)
-                {
-                    Trace.WriteLine($"[Delete] Failed to delete '{current}': {ex.Message}");
-                    return null;
-                }
-            }
+                return current;
 
             current = parent;
         }
