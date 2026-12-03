@@ -1727,7 +1727,7 @@ public sealed partial class MainWindow : Window
                 }
                 else
                 {
-                    Log($"Could not delete {displayName}.\nFor details, use \"Copy debug logs\" in the Settings menu.", LogLevel.Warning);
+                    Log($"Could not delete {displayName}.\nIf Minecraft or another program is using its files, close it and try again.\nFor details, use \"Copy debug logs\" in the Settings menu.", LogLevel.Warning);
                 }
             }
         }

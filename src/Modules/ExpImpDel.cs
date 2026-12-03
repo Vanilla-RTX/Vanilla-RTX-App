@@ -379,7 +379,7 @@ public static class ExpImpDel
     /// extracts the manifest's folder - and only that folder - as the pack.
     ///
     /// <para><b>A failed import leaves the pack folders as it found them.</b> Extraction goes
-    /// into a staging folder (<see cref="NewStagingPath"/>), because reading an entry can throw
+    /// into a staging folder (<see cref="NewTempPackPath"/>), because reading an entry can throw
     /// partway through an archive - a CRC mismatch, for one. A duplicate being replaced is not
     /// touched until every entry is on disk; see <see cref="SwapInAsync"/> for the rest.</para>
     ///
@@ -510,7 +510,7 @@ public static class ExpImpDel
 
         ReportStatus($"Extracting '{sourceFileName}' -> '{expectedName}'…");
 
-        var staging = NewStagingPath(destination);
+        var staging = NewTempPackPath(destination);
         try
         {
             Directory.CreateDirectory(staging);
@@ -536,7 +536,7 @@ public static class ExpImpDel
             var installed = await SwapInAsync(staging, destination, folderName, replacedFolder);
             if (installed == null)
             {
-                ReportStatus("Could not remove existing pack - import aborted.");
+                ReportStatus("Could not remove existing pack, its files may be in use - import aborted.");
                 return false;
             }
 
@@ -562,13 +562,13 @@ public static class ExpImpDel
     /// An unused folder path directly inside <paramref name="parent"/> for a pack on its way in
     /// or out. It sits beside the packs so that moving to or from it is a rename on one volume
     /// (a pack folder can be a junction to another drive), and its name is as long as the longest
-    /// one <see cref="SanitizeFolderName"/> produces, so staging adds nothing worth counting to
-    /// the pack's deepest path.
+    /// one <see cref="SanitizeFolderName"/> produces, so it adds nothing worth counting to the
+    /// pack's deepest path.
     /// </summary>
-    private static string NewStagingPath(string parent)
+    private static string NewTempPackPath(string parent)
     {
         string path;
-        do { path = Path.Combine(parent, "__imp" + Guid.NewGuid().ToString("N")[..5]); }
+        do { path = Path.Combine(parent, "__tmp" + Guid.NewGuid().ToString("N")[..5]); }
         while (Directory.Exists(path));
         return path;
     }
@@ -577,24 +577,16 @@ public static class ExpImpDel
     /// Gives a fully extracted staging folder its real name, in place of
     /// <paramref name="replacedFolder"/> when there is one. Returns the installed path, or null
     /// if the old pack couldn't be moved out of the way, in which case nothing has changed.
-    ///
-    /// <para>The old pack is renamed aside and deleted only once the new one has its name.
-    /// Deleting it first is not safe: a recursive delete that meets a file held open throws
-    /// with part of the pack already gone. A rename either moves the whole folder or nothing,
-    /// and can be undone if the second rename fails.</para>
+    /// The old pack is deleted only once the new one has its name, so it can still be moved
+    /// back if that rename fails.
     /// </summary>
     private static async Task<string?> SwapInAsync(string staging, string destination, string folderName, string? replacedFolder)
     {
         string? retired = null;
         if (replacedFolder != null)
         {
-            retired = NewStagingPath(Path.GetDirectoryName(replacedFolder)!);
-            try { await MoveFolderAsync(replacedFolder, retired); }
-            catch (Exception ex)
-            {
-                Trace.WriteLine($"[Import] Couldn't move '{replacedFolder}' aside: {ex.Message}");
-                return null;
-            }
+            retired = await TryMoveAsideAsync(replacedFolder);
+            if (retired == null) return null;
         }
 
         // Resolved only now, so a replacement can take the name the old pack has just freed.
@@ -610,7 +602,7 @@ public static class ExpImpDel
             throw;
         }
 
-        if (retired != null && await DeletePackAsync(retired) == null)
+        if (retired != null && !await TryDeleteFolderAsync(retired))
             ReportStatus($"The new pack is installed, but the old copy couldn't be fully removed. Delete '{retired}' by hand.");
 
         return installed;
@@ -618,7 +610,7 @@ public static class ExpImpDel
 
     /// <summary>
     /// <see cref="Directory.Move"/> with a few retries: a folder can't be renamed while anything
-    /// holds a file inside it, and an antivirus or indexer does so briefly after files are written.
+    /// holds a file inside it, and an antivirus or indexer can do so for a moment.
     /// </summary>
     private static async Task MoveFolderAsync(string source, string target)
     {
@@ -785,13 +777,46 @@ public static class ExpImpDel
     /// Aborts safely if no scan root is found in the path, so arbitrary folders can never
     /// be accidentally removed. The behaviour folders are roots only so that replacing an
     /// installed behaviour pack on import can remove the old copy; nothing else in the app
-    /// hands this a behaviour pack.
+    /// removes a behaviour pack.
+    ///
+    /// <para>Returns the removed folder, or null. A pack with files in use is left untouched
+    /// (<see cref="TryMoveAsideAsync"/>).</para>
     /// </summary>
     public static async Task<string?> DeletePackAsync(string packLocation)
     {
         var folder = ResolvePackFolder(packLocation);
         if (folder == null) return null;
 
+        var aside = await TryMoveAsideAsync(folder);
+        if (aside == null || !await TryDeleteFolderAsync(aside)) return null;
+
+        Trace.WriteLine($"[Delete] Deleted '{folder}'.");
+        return folder;
+    }
+
+    /// <summary>
+    /// Renames a pack folder to a temporary name beside it, the first step of removing it.
+    /// Returns the new path, or null with nothing changed. The rename is what finds out whether
+    /// anything inside is in use, because it moves the whole folder or nothing; a recursive
+    /// delete removes all it can reach and leaves a broken pack behind.
+    /// </summary>
+    private static async Task<string?> TryMoveAsideAsync(string folder)
+    {
+        var aside = NewTempPackPath(Path.GetDirectoryName(folder)!);
+        try
+        {
+            await MoveFolderAsync(folder, aside);
+            return aside;
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"[Delete] Left '{folder}' untouched, couldn't move it aside: {ex.Message}");
+            return null;
+        }
+    }
+
+    private static async Task<bool> TryDeleteFolderAsync(string folder)
+    {
         try
         {
             await Task.Run(() =>
@@ -799,13 +824,12 @@ public static class ExpImpDel
                 ClearReadOnly(folder);
                 Directory.Delete(folder, recursive: true);
             });
-            Trace.WriteLine($"[Delete] Deleted '{folder}'.");
-            return folder;
+            return true;
         }
         catch (Exception ex)
         {
             Trace.WriteLine($"[Delete] Failed to delete '{folder}': {ex.Message}");
-            return null;
+            return false;
         }
     }
 
