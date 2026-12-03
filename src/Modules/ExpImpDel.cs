@@ -576,16 +576,17 @@ public static class ExpImpDel
     /// <summary>
     /// Gives a fully extracted staging folder its real name, in place of
     /// <paramref name="replacedFolder"/> when there is one. Returns the installed path, or null
-    /// if the old pack couldn't be moved out of the way, in which case nothing has changed.
-    /// The old pack is deleted only once the new one has its name, so it can still be moved
-    /// back if that rename fails.
+    /// if the old pack is in use, in which case nothing has changed. The old pack is deleted only
+    /// once the new one has its name, so it survives a failure of that rename. An old pack that
+    /// can't be moved aside (<see cref="TryRetireAsync"/>) still holds its name at that point, so
+    /// the new one takes the next free one.
     /// </summary>
     private static async Task<string?> SwapInAsync(string staging, string destination, string folderName, string? replacedFolder)
     {
         string? retired = null;
         if (replacedFolder != null)
         {
-            retired = await TryMoveAsideAsync(replacedFolder);
+            retired = await TryRetireAsync(replacedFolder);
             if (retired == null) return null;
         }
 
@@ -594,7 +595,7 @@ public static class ExpImpDel
         try { await MoveFolderAsync(staging, installed); }
         catch
         {
-            if (retired != null)
+            if (retired != null && retired != replacedFolder)
             {
                 try { await MoveFolderAsync(retired, replacedFolder!); }
                 catch (Exception ex) { ReportStatus($"The old pack couldn't be moved back, it is at '{retired}': {ex.Message}"); }
@@ -780,27 +781,31 @@ public static class ExpImpDel
     /// removes a behaviour pack.
     ///
     /// <para>Returns the removed folder, or null. A pack with files in use is left untouched
-    /// (<see cref="TryMoveAsideAsync"/>).</para>
+    /// (<see cref="TryRetireAsync"/>).</para>
     /// </summary>
     public static async Task<string?> DeletePackAsync(string packLocation)
     {
         var folder = ResolvePackFolder(packLocation);
         if (folder == null) return null;
 
-        var aside = await TryMoveAsideAsync(folder);
-        if (aside == null || !await TryDeleteFolderAsync(aside)) return null;
+        var retired = await TryRetireAsync(folder);
+        if (retired == null || !await TryDeleteFolderAsync(retired)) return null;
 
         Trace.WriteLine($"[Delete] Deleted '{folder}'.");
         return folder;
     }
 
     /// <summary>
-    /// Renames a pack folder to a temporary name beside it, the first step of removing it.
-    /// Returns the new path, or null with nothing changed. The rename is what finds out whether
-    /// anything inside is in use, because it moves the whole folder or nothing; a recursive
-    /// delete removes all it can reach and leaves a broken pack behind.
+    /// Readies a pack folder for deletion, so that it goes whole or not at all. Returns the path
+    /// to delete, or null with nothing changed because something inside is in use.
+    ///
+    /// <para>Renaming it aside is what finds that out: a rename moves the whole folder or nothing,
+    /// where a recursive delete removes all it can reach and leaves a broken pack. Windows also
+    /// refuses the rename while a folder inside is merely open, as File Explorer holds the one it
+    /// is showing, and a delete goes through that. So when everything can still be opened for
+    /// deletion, the folder's own path is returned, to be deleted where it is.</para>
     /// </summary>
-    private static async Task<string?> TryMoveAsideAsync(string folder)
+    private static async Task<string?> TryRetireAsync(string folder)
     {
         var aside = NewTempPackPath(Path.GetDirectoryName(folder)!);
         try
@@ -810,7 +815,9 @@ public static class ExpImpDel
         }
         catch (Exception ex)
         {
-            Trace.WriteLine($"[Delete] Left '{folder}' untouched, couldn't move it aside: {ex.Message}");
+            if (await Task.Run(() => Helpers.CanDeleteTree(folder))) return folder;
+
+            Trace.WriteLine($"[Delete] Left '{folder}' untouched, something in it is in use: {ex.Message}");
             return null;
         }
     }

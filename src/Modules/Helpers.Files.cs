@@ -396,9 +396,49 @@ public static partial class Helpers
         }
     }
 
+    /// <summary>
+    /// True if the folder and everything in it can be opened for deletion right now: nothing holds
+    /// any of it without sharing delete access. Changes nothing. Links are not followed, since a
+    /// delete removes only the link, and anything that can't be examined counts as in use.
+    /// </summary>
+    public static bool CanDeleteTree(string folder)
+    {
+        try
+        {
+            var root = new DirectoryInfo(folder);
+            if (!CanOpenForDelete(root.FullName)) return false;
+            if (root.Attributes.HasFlag(System.IO.FileAttributes.ReparsePoint)) return true;
+
+            var options = new EnumerationOptions
+            {
+                RecurseSubdirectories = true,
+                AttributesToSkip = System.IO.FileAttributes.ReparsePoint,
+                IgnoreInaccessible = false
+            };
+            return root.EnumerateFileSystemInfos("*", options).All(item => CanOpenForDelete(item.FullName));
+        }
+        catch (Exception ex)
+        {
+            Trace.WriteLine($"[Paths] Couldn't examine {folder}: {ex.Message}");
+            return false;
+        }
+    }
+
+    private static bool CanOpenForDelete(string fullPath)
+    {
+        // The \\?\ form: unlike .NET's own file calls, this one stops at 260 characters without it,
+        // and a pack's deepest textures can run past that.
+        var path = fullPath.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + fullPath[2..] : @"\\?\" + fullPath;
+        using var handle = CreateFileW(path, DeleteAccess, FileShareAll, IntPtr.Zero,
+            OpenExisting, FileFlagBackupSemantics | FileFlagOpenReparsePoint, IntPtr.Zero);
+        return !handle.IsInvalid;
+    }
+
+    private const uint DeleteAccess = 0x00010000;
     private const uint FileShareAll = 0x1 | 0x2 | 0x4; // read | write | delete
     private const uint OpenExisting = 3;
     private const uint FileFlagBackupSemantics = 0x02000000;
+    private const uint FileFlagOpenReparsePoint = 0x00200000;
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern SafeFileHandle CreateFileW(string lpFileName, uint dwDesiredAccess,
