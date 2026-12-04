@@ -8,8 +8,7 @@ Maybe you'll find your name here next time!?
 
 ### PSA 1 [minver:"4.0.0.0"] 
 📢 In the latest 1.27.0.20 Preview, DLSS is broken! Resizing the window while in-game fixes it.
-
-Vote for MCPE-244706, link is in the bug-tracking menu access from app's title bar, top-left.
+> Vote for MCPE-244706, link is in the bug-tracking menu, access it from app's title bar, top-left.
 
 # PackUpdateInfo
 ### Known Issue
