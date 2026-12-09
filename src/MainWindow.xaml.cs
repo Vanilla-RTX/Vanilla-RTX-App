@@ -1028,9 +1028,11 @@ public sealed partial class MainWindow : Window
     //  Discord, Ko-fi, theme and animation suspension used to sit here too; none of them
     //  opens anything, and they live in the settings panel now.
     //
-    //  All three are toggles, and they are mutually exclusive: clicking one while another is
-    //  open closes that one first. OpenDocument and SettingsButton_Click below are the two
-    //  halves of that rule.
+    //  All three are toggles. Help and Bugs share one overlay, so opening one swaps the other
+    //  out (MarkdownOverlay.Show). Settings is independent of both: it slides in over an open
+    //  document and leaves it there, so a user can read the documentation and change settings
+    //  back and forth. It is declared after DocsOverlay at the same z, which is what keeps it on
+    //  top - a document opened while Settings is up opens underneath it.
     // ═════════════════════════════════════════════════════════════════════════
 
     private void SettingsButton_Click(object sender, RoutedEventArgs e)
@@ -1041,14 +1043,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        // The markdown overlay's own close animation runs to completion before the panel
-        // opens, for the same reason MarkdownOverlay chains its document swaps that way: a
-        // silent swap under a panel that is still visibly there reads as a glitch.
-        if (DocsOverlay.IsOpen)
-            DocsOverlay.Close(onClosed: SettingsPanel.Show);
-        else
-            SettingsPanel.Show();
-
+        SettingsPanel.Show();
         _ = BlinkingLamp(true, true, 1.0, 0.0);
     }
 
@@ -1063,25 +1058,17 @@ public sealed partial class MainWindow : Window
     private const string DocumentLandingAnchor = "table-of-contents";
 
     /// <summary>
-    /// The settings panel is closed first if it's open,
-    /// then the document opens. <see cref="MarkdownOverlay.Show"/> already handles the
-    /// document-to-document case (same URL toggles, a different one swaps), so this only owns
-    /// the cross-overlay half of the rule.
+    /// <see cref="MarkdownOverlay.Show"/> handles the document-to-document case (same URL toggles,
+    /// a different one swaps). An open settings panel is left where it is, above the document.
     /// </summary>
     private void HelpButton_Click(object sender, RoutedEventArgs e)
     {
-        if (SettingsPanel.IsOpen)
-            SettingsPanel.Hide();
-
         DocsOverlay.Show(url: Links.Documentation, title: DocumentationTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
 
         _ = BlinkingLamp(true, true, 1.0, 0.0);
     }
     private void BugButton_Click(object sender, RoutedEventArgs e)
     {
-        if (SettingsPanel.IsOpen)
-            SettingsPanel.Hide();
-
         DocsOverlay.Show(url: Links.BugTracker, title: BugTrackerTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
 
         _ = BlinkingLamp(true, true, 1.0, 1.0);
@@ -1096,9 +1083,6 @@ public sealed partial class MainWindow : Window
     /// </summary>
     public void ToggleVanillaRtxChangelog()
     {
-        if (SettingsPanel.IsOpen)
-            SettingsPanel.Hide();
-
         DocsOverlay.Show(url: Modules.PackUpdater.PackUpdater.ChangelogUrl, title: "Vanilla RTX Changelog", glyph: "", landingAnchor: DocumentLandingAnchor);
 
         _ = BlinkingLamp(true, true, 1.0, 0.0);

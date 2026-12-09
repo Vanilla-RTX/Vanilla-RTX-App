@@ -745,8 +745,20 @@
                             <Button x:Name="HardResetButton"
                                     Translation="0,0,32"
                                     Style="{StaticResource SettingsActionButtonStyle}"
-                                    Background="{ThemeResource SystemFillColorCriticalBrush}"
                                     Click="HardResetButton_Click">
+                                <!-- Lightweight styling: the accent template reads these keys for each
+                                     visual state, so overriding them recolours hover and press too. A local
+                                     Background would cover the rest state only. The shades follow the accent
+                                     button's own: full, then 90% and 80% opacity. Disabled keeps the stock
+                                     grey. -->
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="AccentButtonBackground" Color="#C42B1C" />
+                                    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#E6C42B1C" />
+                                    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#CCC42B1C" />
+                                    <SolidColorBrush x:Key="AccentButtonForeground" Color="White" />
+                                    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="White" />
+                                    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#B3FFFFFF" />
+                                </Button.Resources>
                                 <Button.Shadow>
                                     <ThemeShadow />
                                 </Button.Shadow>
