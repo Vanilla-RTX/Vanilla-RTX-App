@@ -97,9 +97,9 @@ The **Preview** toggle points the whole app at Minecraft Preview instead of the 
 ## Log area, the lamp and the preview images
 
 - The **log** on the left tells you what the app is doing for transparency, warns you when something needs attention, and shows occasional announcements. It may also point you toward features worth knowing about.
-- The **lamp** logo next to the app's name is the app's status light. It blinks while something long is running, and flashes when things finish, succeed or fail. It sometimes has a mind of its own - that's intended. **Shift-click** it to open **PBR Alchemist**, the PBR texture studio from the Vanilla RTX website, right inside the app: it knows where the game you're targeting keeps its resource packs, so once you've linked that folder it lists every pack you have installed, PBR packs first, to open and edit - and saving writes the textures straight back into the pack.
-- Hover over almost anything and a small piece of pixel art appears in the bottom-left of the main menu, showing what that control does. Sliders show how they'll change the game's look, and toggles show a before and after.
-- **Info/Announcement cards** appear throughout features, holding news, warnings and tips. The app looks for new ones when it starts, at most once an hour. Some can be dismissed for good, some for a while, and some that are important stay pinned.
+- The **lamp** logo next to the app's title acts as a status light. It blinks while something long is running, and flashes when things finish, succeed or fail, or sometimes has a mind of its own. Hold shift and click it to open [PBR Alchemist](http://vanillartx.net/pbr-alchemist), a PBR texturing studio that'll let power users modify individual blocks in their installed PBR texture packs with ease. Hold CTRL+ALT and click it to open the most awesome ray-traced [chess](https://vanillartx.net/chess) minigame instead of PBR Alchemist.
+- In the main menu over over almost anything and a small piece of pixel art appears in the bottom-left of the main menu, showing what that control does. For example, sliders show how they'll impact the game's look.
+- Info/Announcement cards appear throughout features, holding news, warnings and tips. The app looks for new ones when it starts, at most once an hour. Some can be dismissed for good, some for a while, and some that are important stay pinned.
 
 # Get latest RTX packs
 
