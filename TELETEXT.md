@@ -6,6 +6,9 @@ Maybe you'll find your name here next time!?
 
 # LogAnnouncements
 
+### PSA 1
+❄️ Vanilla RTX will cover Minecraft's Deep Freeze update later this month.
+
 ### PSA 1 [minver:"4.0.0.0"] 
 📢 In the latest 1.27.0.20 Preview, DLSS is broken! Resizing the window while in-game fixes it.
 > Vote for MCPE-244706, link is in the bug-tracking menu, access it from app's title bar, top-left.
