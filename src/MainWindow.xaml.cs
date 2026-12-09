@@ -864,6 +864,7 @@ public sealed partial class MainWindow : Window
     public async Task OpenVanillaRtxChessAsync()
     {
         if (ChessViewer.IsOpen) return;
+        AlchemistViewer.CloseIfOpen();
         var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/chess?app");
 
         ChessViewer.Show(
@@ -878,26 +879,76 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// The lamp hides two things. Shift-click opens Vanilla RTX Chess, and the first plain click
-    /// of a session says so - a curious click is exactly who it is for. Plain clicks also count
-    /// toward the older secret below.
+    /// Opens PBR Alchemist - the site's PBR texture studio - in the in-app browser, told where the
+    /// targeted game keeps its resource packs, so its start screen offers them to edit. A page can't
+    /// open a folder by its path, so the user links the folder once in the system's folder window
+    /// and the page shows (and copies) the path to paste there; it keeps the link afterwards. The
+    /// query is the page's whole contract: <c>client=vanilla-rtx-app</c>, <c>game</c> (the
+    /// edition's display name), <c>packs</c> (resource_packs, sent whenever the data root is known,
+    /// even before the game has made the folder) and <c>devpacks</c> (development_resource_packs,
+    /// only when it exists). A game whose data isn't found sends neither, and the page says so.
+    /// Folder access from the site is granted without WebView2's own second prompt
+    /// (<c>allowFileAccess</c>). Chess and this page close each other.
+    /// </summary>
+    public async Task OpenPbrAlchemistAsync()
+    {
+        if (AlchemistViewer.IsOpen) return;
+        ChessViewer.CloseIfOpen();
+
+        var preview = IsTargetingPreview;
+        var query = "/pbr-alchemist?app&client=vanilla-rtx-app&game="
+            + Uri.EscapeDataString(MinecraftUserDataLocator.GetVersionDisplayName(preview));
+        var packs = MinecraftUserDataLocator.GetResourcePacksPath(preview);
+        if (!string.IsNullOrEmpty(packs))
+            query += "&packs=" + Uri.EscapeDataString(packs);
+        var devPacks = MinecraftUserDataLocator.GetResourcePacksPath(preview, development: true);
+        if (!string.IsNullOrEmpty(devPacks) && Directory.Exists(devPacks))
+            query += "&devpacks=" + Uri.EscapeDataString(devPacks);
+
+        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync(query);
+        if (ChessViewer.IsOpen) return;
+
+        AlchemistViewer.Show(
+            url: url,
+            title: "PBR Alchemist",
+            glyph: "",
+            guideText: "",
+            stagingTag: "Alchemist",
+            cleanBrowserLinks: true,
+            watchedExtensions: Array.Empty<string>(),
+            onFilesReady: _ => Task.CompletedTask,
+            allowFileAccess: true);
+    }
+
+    /// <summary>
+    /// The lamp opens two of the site's pages: Shift-click opens PBR Alchemist on the targeted
+    /// game's packs, Ctrl+Alt-click opens Vanilla RTX Chess. The first plain click of a session
+    /// says so - a curious click is exactly who it is for. Plain clicks also count toward the older
+    /// secret below. The keys are read at click time, so there is nothing to track or undo.
     /// </summary>
     private void LampInteraction_Click(object sender, RoutedEventArgs e)
     {
-        var shiftHeld = Microsoft.UI.Input.InputKeyboardSource
-            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift)
+        static bool Held(VirtualKey key) => Microsoft.UI.Input.InputKeyboardSource
+            .GetKeyStateForCurrentThread(key)
             .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
-        if (shiftHeld)
+
+        if (Held(VirtualKey.Control) && Held(VirtualKey.Menu))
         {
             _ = OpenVanillaRtxChessAsync();
+            _ = BlinkingLamp(true, true, 1.0, 1.0);
+            return;
+        }
+        if (Held(VirtualKey.Shift))
+        {
+            _ = OpenPbrAlchemistAsync();
             _ = BlinkingLamp(true, true, 1.0, 1.0);
             return;
         }
 
         _ = BlinkingLamp(true, true, 1.0, 0.05);
 
-        if (RuntimeFlags.Set("Lamp_Chess_Hint"))
-            Log("Hold shift and click again to launch a chess minigame!", LogLevel.VanillaRTX);
+        if (RuntimeFlags.Set("Lamp_Hint"))
+            Log("Shift-click the lamp to edit your packs' PBR textures in PBR Alchemist, or Ctrl+Alt-click it for a chess minigame!", LogLevel.VanillaRTX);
 
         lampSecretMessageCounter++;
         if (lampSecretMessageCounter > (DateTime.Now.Year - 2005)) // it amounts to having to click 1 more time every year, starting in 2026, 21 times

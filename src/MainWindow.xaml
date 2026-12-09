@@ -1513,11 +1513,16 @@
                               Grid.ColumnSpan="2"
                               Canvas.ZIndex="998" />
 
-        <!-- Vanilla RTX Chess, in the in-app browser - reached by shift-clicking the lamp.
-             Declared last at the overlays' z so it draws over
-             Settings, the documents and any module, and still under the titlebar; closing it
-             puts back whatever was underneath. See OpenVanillaRtxChessAsync. -->
+        <!-- The site's two pages behind the lamp, in the in-app browser: Vanilla RTX Chess
+             (Ctrl+Alt-click) and PBR Alchemist (Shift-click). Declared last at the overlays' z so
+             they draw over Settings, the documents and any module, and still under the titlebar;
+             closing one puts back whatever was underneath. Each closes the other, so only one is
+             ever up. See OpenVanillaRtxChessAsync and OpenPbrAlchemistAsync. -->
         <core:WebImportOverlay x:Name="ChessViewer"
+                               Grid.ColumnSpan="2"
+                               Margin="0,36,0,0"
+                               Canvas.ZIndex="998" />
+        <core:WebImportOverlay x:Name="AlchemistViewer"
                                Grid.ColumnSpan="2"
                                Margin="0,36,0,0"
                                Canvas.ZIndex="998" />
