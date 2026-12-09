@@ -1466,6 +1466,20 @@
             </Grid>
         </Grid>
 
+        <!-- The site's two pages behind the lamp, in the in-app browser: Vanilla RTX Chess
+             (Ctrl+Alt-click) and PBR Alchemist (Shift-click). Declared before the documents and
+             Settings at the overlays' z, so those draw over a page the way they draw over a module
+             and closing them returns to it; above the module host (997) itself. Each closes the
+             other, so only one is ever up. See OpenVanillaRtxChessAsync and OpenPbrAlchemistAsync. -->
+        <core:WebImportOverlay x:Name="ChessViewer"
+                               Grid.ColumnSpan="2"
+                               Margin="0,36,0,0"
+                               Canvas.ZIndex="998" />
+        <core:WebImportOverlay x:Name="AlchemistViewer"
+                               Grid.ColumnSpan="2"
+                               Margin="0,36,0,0"
+                               Canvas.ZIndex="998" />
+
         <!-- In-app markdown viewer overlay - modal, sits above every other part of the window but
              below the titlebar so the titlebar keeps showing through and stays clickable while
              this is open. Shared by the Bug and Help buttons to show their respective GitHub
@@ -1512,20 +1526,6 @@
         <core:SettingsOverlay x:Name="SettingsPanel"
                               Grid.ColumnSpan="2"
                               Canvas.ZIndex="998" />
-
-        <!-- The site's two pages behind the lamp, in the in-app browser: Vanilla RTX Chess
-             (Ctrl+Alt-click) and PBR Alchemist (Shift-click). Declared last at the overlays' z so
-             they draw over Settings, the documents and any module, and still under the titlebar;
-             closing one puts back whatever was underneath. Each closes the other, so only one is
-             ever up. See OpenVanillaRtxChessAsync and OpenPbrAlchemistAsync. -->
-        <core:WebImportOverlay x:Name="ChessViewer"
-                               Grid.ColumnSpan="2"
-                               Margin="0,36,0,0"
-                               Canvas.ZIndex="998" />
-        <core:WebImportOverlay x:Name="AlchemistViewer"
-                               Grid.ColumnSpan="2"
-                               Margin="0,36,0,0"
-                               Canvas.ZIndex="998" />
 
         <!-- What the last session's crash left behind, offered once at startup by
              CheckForCrashLog. The bottom margin on the button row keeps its shadows inside the

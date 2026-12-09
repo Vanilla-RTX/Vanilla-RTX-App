@@ -867,6 +867,7 @@ public sealed partial class MainWindow : Window
         AlchemistViewer.CloseIfOpen();
         var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/chess?app");
 
+        CloseOverlaysAboveLampPages();
         ChessViewer.Show(
             url: url,
             title: "Spellbound RTX Chess Minigame",
@@ -908,6 +909,7 @@ public sealed partial class MainWindow : Window
         var url = await Helpers.ResolveVanillaRtxSiteUrlAsync(query);
         if (ChessViewer.IsOpen) return;
 
+        CloseOverlaysAboveLampPages();
         AlchemistViewer.Show(
             url: url,
             title: "PBR Alchemist",
@@ -918,6 +920,16 @@ public sealed partial class MainWindow : Window
             watchedExtensions: Array.Empty<string>(),
             onFilesReady: _ => Task.CompletedTask,
             allowFileAccess: true);
+    }
+
+    /// <summary>
+    /// Settings and the documents draw over the two lamp pages, so one already open would hide a
+    /// page the user just asked for. They make way, as they do for each other.
+    /// </summary>
+    private void CloseOverlaysAboveLampPages()
+    {
+        if (SettingsPanel.IsOpen) SettingsPanel.Hide();
+        if (DocsOverlay.IsOpen) DocsOverlay.Close();
     }
 
     /// <summary>
