@@ -155,18 +155,30 @@ def interface_problems(preset, game):
     return problems
 
 
+def format_of(material):
+    """The format lazurite's record readers and writers take: from lazurite 0.13 the format number and its iteration
+    (one number has had several layouts), before it the number alone."""
+    get = getattr(material, "_get_format_version", None)
+    return get() if get else material.version
+
+
+def format_name(material):
+    """'26.2': the format number and, from lazurite 0.13, which of its layouts."""
+    iteration = getattr(material, "format_version_iteration", None)
+    return str(material.version) if iteration is None else f"{material.version}.{iteration}"
+
+
 def describe_changes(preset, game, preset_shaders, game_shaders):
-    """What upgrading changed, in words a log line can carry."""
+    """What upgrading changes, in words a log line can carry."""
     changes = []
-    if preset.version != game.version:
-        changes.append(f"format {preset.version} to {game.version}")
+    if format_name(preset) != format_name(game):
+        changes.append(f"format {format_name(preset)} to {format_name(game)}")
     game_passes = {p.name: p for p in game.passes}
     records = 0
     for p in preset.passes:
         q = game_passes[p.name]
-        # Each in its own format's encoding: re-encoding one format's platform string in another's is exactly what
-        # lazurite_patched refuses to do.
-        if (p.supported_platforms.get_bit_string(preset.version) != q.supported_platforms.get_bit_string(game.version)
+        # Each in its own format's encoding: formats differ in how many platforms the string has.
+        if (p.supported_platforms.get_bit_string(format_of(preset)) != q.supported_platforms.get_bit_string(format_of(game))
                 or p.output_binding_signature != q.output_binding_signature
                 or p.fallback_pass != q.fallback_pass or p.default_blend_mode != q.default_blend_mode):
             records += 1
@@ -179,8 +191,6 @@ def describe_changes(preset, game, preset_shaders, game_shaders):
     missing = len(game_shaders) - len(preset_shaders)
     if missing > 0:
         changes.append(f"{missing} shaders the preset leaves out taken from the game")
-    if getattr(preset, "_vrs_buffer_field", True) != getattr(game, "_vrs_buffer_field", True):
-        changes.append("buffer record layout")
     return changes
 
 
@@ -216,6 +226,9 @@ def upgrade_one(preset_path, vanilla_dir, out_dir):
         return result
 
     preset_shaders, game_shaders = shaders_by_key(preset), shaders_by_key(game)
+    # Every step below runs for every material, one that turns out current included: the gate upgrades each backup
+    # onto itself, and so proves on this machine every step a real upgrade takes.
+    changes = describe_changes(preset, game, preset_shaders, game_shaders)
     vanilla_code = {key: s.bgfx_shader.shader_bytes for key, s in game_shaders.items()}
     replaced = 0
     for key, shader in preset_shaders.items():
@@ -225,10 +238,6 @@ def upgrade_one(preset_path, vanilla_dir, out_dir):
         target.bgfx_shader.shader_bytes = shader.bgfx_shader.shader_bytes
     merged_raw = write(game)
     result["replaced_shaders"] = replaced
-
-    if merged_raw == preset_raw:
-        result["case"] = "current"
-        return result
 
     # Proof: the merged file read back, with the game's bytecode put back, is the game's file byte for byte.
     try:
@@ -244,10 +253,14 @@ def upgrade_one(preset_path, vanilla_dir, out_dir):
         result.update(case="unreadable", side="merged", reason=f"the upgraded file failed its check: {e}")
         return result
 
+    if merged_raw == preset_raw:
+        result["case"] = "current"
+        return result
+
     with open(os.path.join(out_dir, name), "wb") as f:
         f.write(merged_raw)
     result["case"] = "upgraded"
-    result["changes"] = describe_changes(preset, read(game_raw), preset_shaders, shaders_by_key(read(game_raw)))
+    result["changes"] = changes
     return result
 
 

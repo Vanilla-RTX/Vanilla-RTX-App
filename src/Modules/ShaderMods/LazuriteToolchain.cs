@@ -78,7 +78,7 @@ internal static class LazuriteToolchain
     /// The version this was built and measured against, tried when the newest one fails the gate on a
     /// machine that has nothing adopted yet.
     /// </summary>
-    private const string BaselineLazurite = "0.12.0";
+    private const string BaselineLazurite = "0.13.0";
 
     /// <summary>The <c>PROTOCOL</c> material_upgrade.py declares. A script set declaring another is never adopted.</summary>
     public const int Protocol = 1;
