@@ -880,46 +880,30 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Opens PBR Alchemist - the site's PBR texture studio - in the in-app browser, told where the
-    /// targeted game keeps its resource packs, so its start screen offers them to edit. A page can't
-    /// open a folder by its path, so the user links the folder once in the system's folder window
-    /// and the page shows (and copies) the path to paste there; it keeps the link afterwards. The
-    /// query is the page's whole contract: <c>client=vanilla-rtx-app</c>, <c>game</c> (the
-    /// edition's display name), <c>packs</c> (resource_packs, sent whenever the data root is known,
-    /// even before the game has made the folder) and <c>devpacks</c> (development_resource_packs,
-    /// only when it exists). A game whose data isn't found sends neither, and the page says so.
-    /// Folder access from the site is granted without WebView2's own second prompt
-    /// (<c>allowFileAccess</c>). Chess and this page close each other.
+    /// Opens PBR Alchemist - the site's PBR texture studio - in the in-app browser. The
+    /// <c>client=vanilla-rtx-app</c> marker only drops the site's own links (Home, the RTX Reactor
+    /// note) on a page that is a panel here. It can't be given the game's pack folders: Chromium
+    /// refuses any folder under AppData ("contains system files"), WebView2 included, so it opens
+    /// textures and packs the same way it does in a browser. Chess and this page close each other.
     /// </summary>
     public async Task OpenPbrAlchemistAsync()
     {
         if (AlchemistViewer.IsOpen) return;
         ChessViewer.CloseIfOpen();
 
-        var preview = IsTargetingPreview;
-        var query = "/pbr-alchemist?app&client=vanilla-rtx-app&game="
-            + Uri.EscapeDataString(MinecraftUserDataLocator.GetVersionDisplayName(preview));
-        var packs = MinecraftUserDataLocator.GetResourcePacksPath(preview);
-        if (!string.IsNullOrEmpty(packs))
-            query += "&packs=" + Uri.EscapeDataString(packs);
-        var devPacks = MinecraftUserDataLocator.GetResourcePacksPath(preview, development: true);
-        if (!string.IsNullOrEmpty(devPacks) && Directory.Exists(devPacks))
-            query += "&devpacks=" + Uri.EscapeDataString(devPacks);
-
-        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync(query);
+        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/pbr-alchemist?app&client=vanilla-rtx-app");
         if (ChessViewer.IsOpen) return;
 
         CloseOverlaysAboveLampPages();
         AlchemistViewer.Show(
             url: url,
             title: "PBR Alchemist",
-            glyph: "",
+            glyph: "",
             guideText: "",
             stagingTag: "Alchemist",
             cleanBrowserLinks: true,
             watchedExtensions: Array.Empty<string>(),
-            onFilesReady: _ => Task.CompletedTask,
-            allowFileAccess: true);
+            onFilesReady: _ => Task.CompletedTask);
     }
 
     /// <summary>

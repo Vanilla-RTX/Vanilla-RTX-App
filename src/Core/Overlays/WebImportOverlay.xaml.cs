@@ -62,7 +62,6 @@ public sealed partial class WebImportOverlay : UserControl
     private string _lastUrl = string.Empty;
     private string _lastStagingTag = string.Empty;
     private bool _cleanBrowserLinks;
-    private bool _allowFileAccess;
     private IReadOnlyList<string> _watchedExtensions = Array.Empty<string>();
     private Func<IReadOnlyList<string>, Task>? _onFilesReady;
 
@@ -108,9 +107,7 @@ public sealed partial class WebImportOverlay : UserControl
     /// query and fragment from any address handed to the user's real browser, for a page opened
     /// with a marker meant only for this overlay, such as the site's <c>?app</c> layout. It also
     /// drops whatever query the page itself has navigated to, so it doesn't suit a site whose
-    /// pages depend on one. <paramref name="allowFileAccess"/> lets the Vanilla RTX site read and
-    /// write the folders the user picks for it without WebView2's own second prompt (see
-    /// <see cref="CoreWebView2_PermissionRequested"/>).
+    /// pages depend on one.
     /// </summary>
     /// <summary>True while the page is up. Its host reads this to get out of its way.</summary>
     public bool IsOpen => _isOpen;
@@ -130,13 +127,11 @@ public sealed partial class WebImportOverlay : UserControl
         string stagingTag,
         IReadOnlyList<string> watchedExtensions,
         Func<IReadOnlyList<string>, Task> onFilesReady,
-        bool cleanBrowserLinks = false,
-        bool allowFileAccess = false)
+        bool cleanBrowserLinks = false)
     {
         if (_isOpen) return;
         _isOpen = true;
         _cleanBrowserLinks = cleanBrowserLinks;
-        _allowFileAccess = allowFileAccess;
 
         Header.SetTitleText(title);
         Header.SetIcon(glyph);
@@ -372,7 +367,6 @@ public sealed partial class WebImportOverlay : UserControl
             ImportWebView.CoreWebView2.Settings.IsStatusBarEnabled = false;
             ImportWebView.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
             ImportWebView.CoreWebView2.DownloadStarting += CoreWebView2_DownloadStarting;
-            ImportWebView.CoreWebView2.PermissionRequested += CoreWebView2_PermissionRequested;
             ImportWebView.CoreWebView2.HistoryChanged += (_, _) => UpdateNavButtons();
 
             _webViewReady = true;
@@ -398,25 +392,6 @@ public sealed partial class WebImportOverlay : UserControl
     {
         e.Handled = true;
         _ = Launcher.LaunchUriAsync(new Uri(e.Uri));
-    }
-
-    /// <summary>
-    /// Read and write access to a folder the page asked for, granted without WebView2's own prompt
-    /// - but only on a page opened with <c>allowFileAccess</c>, only for the File System Access
-    /// kind, and only for one of <see cref="Modules.Helpers.VanillaRtxSiteOrigins"/>. That is PBR Alchemist
-    /// opening and saving the resource pack the user just picked in the system's folder window: the
-    /// pick is the consent, and the prompt would ask for it a second time in a dialog of its own.
-    /// It is decided per request and never saved to the profile, so a page navigated to anywhere
-    /// else, or a later session of this overlay without the flag, gets WebView2's default again.
-    /// </summary>
-    private void CoreWebView2_PermissionRequested(CoreWebView2 sender, CoreWebView2PermissionRequestedEventArgs e)
-    {
-        if (!_allowFileAccess || e.PermissionKind != CoreWebView2PermissionKind.FileReadWrite) return;
-        if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri)) return;
-        if (!Modules.Helpers.VanillaRtxSiteOrigins.Contains(uri.GetLeftPart(UriPartial.Authority), StringComparer.OrdinalIgnoreCase)) return;
-
-        e.State = CoreWebView2PermissionState.Allow;
-        e.SavesInProfile = false;
     }
 
     /// <summary>
