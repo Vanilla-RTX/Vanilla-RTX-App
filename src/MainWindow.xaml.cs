@@ -880,9 +880,8 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Opens PBR Alchemist - the site's PBR texture studio - in the in-app browser. The
-    /// <c>client=vanilla-rtx-app</c> marker only drops the site's own links (Home, the RTX Reactor
-    /// note) on a page that is a panel here. It can't be given the game's pack folders: Chromium
+    /// Opens PBR Alchemist - the site's PBR texture studio - in the in-app browser, on the site's
+    /// <c>?app</c> layout (which also drops its Home link and RTX Reactor note). It can't be given the game's pack folders: Chromium
     /// refuses any folder under AppData ("contains system files"), WebView2 included, so it opens
     /// textures and packs the same way it does in a browser. Chess and this page close each other.
     /// </summary>
@@ -891,7 +890,7 @@ public sealed partial class MainWindow : Window
         if (AlchemistViewer.IsOpen) return;
         ChessViewer.CloseIfOpen();
 
-        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/pbr-alchemist?app&client=vanilla-rtx-app");
+        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/pbr-alchemist?app");
         if (ChessViewer.IsOpen) return;
 
         CloseOverlaysAboveLampPages();
@@ -1069,7 +1068,7 @@ public sealed partial class MainWindow : Window
         if (SettingsPanel.IsOpen)
             SettingsPanel.Hide();
 
-        DocsOverlay.Show(url: Links.Documentation, title: DocumentationTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
+        DocsOverlay.Show(url: Links.Documentation, title: DocumentationTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
 
         _ = BlinkingLamp(true, true, 1.0, 0.0);
     }
@@ -1078,7 +1077,7 @@ public sealed partial class MainWindow : Window
         if (SettingsPanel.IsOpen)
             SettingsPanel.Hide();
 
-        DocsOverlay.Show(url: Links.BugTracker, title: BugTrackerTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
+        DocsOverlay.Show(url: Links.BugTracker, title: BugTrackerTitle, glyph: "", landingAnchor: DocumentLandingAnchor);
 
         _ = BlinkingLamp(true, true, 1.0, 1.0);
     }
