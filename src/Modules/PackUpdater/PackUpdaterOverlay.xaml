@@ -507,7 +507,7 @@
                                                FontWeight="SemiBold"
                                                IsTextScaleFactorEnabled="False" />
                                     <TextBlock x:Name="ExtrasBuildText"
-                                               Text="Add-ons and extensions for Vanilla RTX."
+                                               Text="Add-ons and extensions for Vanilla RTX resource packs."
                                                FontSize="13"
                                                Opacity="0.75"
                                                TextWrapping="Wrap"
