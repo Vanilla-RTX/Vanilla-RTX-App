@@ -233,8 +233,7 @@ public static class EnvironmentVariables
     public const int WindowMinSizeX = 950;
     public const int WindowMinSizeY = 615;
 
-
-    /* For capturing the UI for the blender project
+    /* For capturing the UI for the blender project (at 200% scaling)
     public const int WindowSizeX = 1140;
     public const int WindowSizeY = 625;
     public const int WindowMinSizeX = 1140;
