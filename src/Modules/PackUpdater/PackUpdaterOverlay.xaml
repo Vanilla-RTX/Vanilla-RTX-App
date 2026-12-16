@@ -515,7 +515,7 @@
                                 </StackPanel>
                                 <Grid Grid.Column="1"
                                       MinWidth="120"
-                                      MinHeight="40"
+                                      MinHeight="45"
                                       CornerRadius="6"
                                       VerticalAlignment="Center"
                                       Translation="0,0,12">
