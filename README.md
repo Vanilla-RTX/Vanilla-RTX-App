@@ -303,10 +303,9 @@ A simpler, more reliable way to change how RTX looks, and one that keeps working
 
 Pick a preset from the dropdown to see a preview, then click **Install**.
 
-- **Default** - a backup of your game's own files, taken the first time you open this manager. Always there to roll back to.
+- **Default** - a backup of your game's own files. Always there to roll back to.
 - **Default (MCPE-138222 Fix)** - same as the default look, with a corrected sky texture (Fixes [MCPE-138222](https://bugs.mojang.com/browse/MCPE/issues/MCPE-138222))
-- **ButterRTX** - the whole world in buttery yellow. For fun.
-- **Gamescom 2019 Demo V2** - recreates the look of Minecraft RTX's early public demos; a good alternative to the default.
+- **Gamescom 2019 Demo V2** - looks closer to Minecraft RTX's early public demos; an alternative default.
 - **Gaming** - its own sky, water, underwater light and color grading.
 - **Inverted Day-Night Cycle** - day becomes night, and night becomes day.
 - **Matrix Fever** - based on [Matrix Fever](https://www.curseforge.com/minecraft-bedrock/texture-packs/matrix).

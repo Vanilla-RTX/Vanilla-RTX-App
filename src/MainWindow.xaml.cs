@@ -2510,6 +2510,8 @@ public sealed partial class MainWindow : Window
 
 - need revamped store images like the 4.0 trailer thumbnail concept
 
+- **Two new RTX LUT presets:** BetterRTX Lookalike, and ButterRTX, which turns the world butter yellow.
+Files are in _LUT_TESTS, finalize and add in some update down the line
 
 - restructure main window to be less sloppy and more correct whilst looking the same by the end.
 the layout works perfectly but is wrong in many spots, with many dumb margins
