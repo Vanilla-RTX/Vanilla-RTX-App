@@ -13,7 +13,7 @@ The Vanilla RTX App ensures ray tracing is accessible and frictionless to new an
 
 <!-- Cover image -->
 <p align="center">
-<img alt="vanilla-rtx-app-cover-render" src="https://github.com/user-attachments/assets/c2a08c85-8c59-438d-8e7d-7213bee9fbf2" />
+  <img alt="vanilla-rtx-app-cover-render" src=".github/assets/vanilla-rtx-app-cover-render.jpg" />
 </p>
 
 <!-- Badges -->
