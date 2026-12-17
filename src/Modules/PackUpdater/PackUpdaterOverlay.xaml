@@ -497,10 +497,21 @@
                                     Spacing="10">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Spacing="2"
+                                <!-- The + is what marks "Extras" wherever Vanilla RTX names them, the
+                                     website included. Accent-coloured like the announcement cards'
+                                     glyphs around this panel. -->
+                                <FontIcon Glyph="&#xF8AA;"
+                                          FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                          FontSize="28"
+                                          VerticalAlignment="Center"
+                                          IsHitTestVisible="False"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <StackPanel Grid.Column="1"
+                                            Spacing="2"
                                             VerticalAlignment="Center">
                                     <TextBlock Text="Vanilla RTX Extras"
                                                FontSize="20"
@@ -513,7 +524,7 @@
                                                TextWrapping="Wrap"
                                                IsTextScaleFactorEnabled="False" />
                                 </StackPanel>
-                                <Grid Grid.Column="1"
+                                <Grid Grid.Column="2"
                                       MinWidth="120"
                                       MinHeight="45"
                                       CornerRadius="6"
