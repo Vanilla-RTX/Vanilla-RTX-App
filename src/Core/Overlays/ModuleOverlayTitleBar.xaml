@@ -53,7 +53,8 @@
               HorizontalAlignment="Right"
               VerticalAlignment="Top"
               Height="34"
-              Visibility="Collapsed">
+              Visibility="Collapsed"
+              SizeChanged="ReturnCluster_SizeChanged">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />

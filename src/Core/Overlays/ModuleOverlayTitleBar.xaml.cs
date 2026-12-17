@@ -1,6 +1,7 @@
 using System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Windows.Foundation;
 
 namespace Vanilla_RTX_App.Core.Overlays;
 
@@ -28,6 +29,13 @@ public sealed partial class ModuleOverlayTitleBar : UserControl
     public event EventHandler? ReturnRequested;
 
     /// <summary>
+    /// Raised whenever either cluster appears, disappears or changes width - every moment
+    /// <see cref="StripRightEdge"/> or <see cref="ReturnLeftEdge"/> can change. MainWindow keeps its
+    /// drag region off these buttons with it.
+    /// </summary>
+    public event EventHandler? OccupiedChanged;
+
+    /// <summary>
     /// The open module's own titlebar buttons, or null when it has none and when none is
     /// open. The element is the module's, not a copy of it, so its <c>x:Name</c> field and
     /// every <c>Click</c> handler on it keep working - which is why those buttons are still
@@ -41,17 +49,43 @@ public sealed partial class ModuleOverlayTitleBar : UserControl
         {
             StripHost.Child = value;
             StripCluster.Visibility = value is null ? Visibility.Collapsed : Visibility.Visible;
+            OccupiedChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
     /// <summary>Shows or hides the return button and the hairline that fences it off from the system's caption buttons.</summary>
-    public void ShowReturn(bool show) =>
+    public void ShowReturn(bool show)
+    {
         ReturnCluster.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        OccupiedChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Where the strip's last button ends, in <paramref name="relativeTo"/>'s coordinates, or null
+    /// when the strip shows nothing. Read from layout, so before the strip's first layout pass it
+    /// is stale - which is why <see cref="OccupiedChanged"/> is raised again from SizeChanged.
+    /// </summary>
+    public double? StripRightEdge(UIElement relativeTo) =>
+        StripCluster.Visibility == Visibility.Visible && StripHost.ActualWidth > 0
+            ? StripCluster.TransformToVisual(relativeTo).TransformPoint(new Point(StripCluster.ActualWidth, 0)).X
+            : null;
+
+    /// <summary>Where the return button starts, in <paramref name="relativeTo"/>'s coordinates, or null while it is hidden.</summary>
+    public double? ReturnLeftEdge(UIElement relativeTo) =>
+        ReturnCluster.Visibility == Visibility.Visible && ReturnCluster.ActualWidth > 0
+            ? ReturnCluster.TransformToVisual(relativeTo).TransformPoint(new Point(0, 0)).X
+            : null;
 
     // An empty strip gets no divider. A module can hand over buttons that are themselves
     // hidden, and the host is the only thing that knows whether anything ended up on screen.
-    private void StripHost_SizeChanged(object sender, SizeChangedEventArgs e) =>
+    private void StripHost_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
         StripSeparator.Visibility = e.NewSize.Width > 0 ? Visibility.Visible : Visibility.Collapsed;
+        OccupiedChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void ReturnCluster_SizeChanged(object sender, SizeChangedEventArgs e) =>
+        OccupiedChanged?.Invoke(this, EventArgs.Empty);
 
     private void ReturnButton_Click(object sender, RoutedEventArgs e) =>
         ReturnRequested?.Invoke(this, EventArgs.Empty);

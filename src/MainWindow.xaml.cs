@@ -326,6 +326,8 @@ public sealed partial class MainWindow : Window
         TitleBarFocus.Attach(this, TitleBarActions, ModuleTitleBar);
 
         ModuleTitleBar.ReturnRequested += ModuleTitleBar_ReturnRequested;
+        ModuleTitleBar.OccupiedChanged += (_, _) => FitTitleBarDragArea();
+        TitleBarActions.SizeChanged += (_, _) => FitTitleBarDragArea();
         RootElement.AddHandler(UIElement.KeyDownEvent, new Microsoft.UI.Xaml.Input.KeyEventHandler(ModuleEscape_KeyDown), handledEventsToo: false);
         AttachOverlayFocusTrap();
 

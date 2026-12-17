@@ -107,13 +107,10 @@
         </Border>
 
         <!-- Transparent drag area. A drag region is a NATIVE one - SetTitleBar hands this
-             rectangle to the window manager - so its left inset has to clear the button cluster
-             beside it, and has to be brought back in whenever a button leaves, or the window
-             keeps a band near the top that can't be dragged.
-
-             Nothing is reserved on the right for ModuleOverlayTitleBar. Interactive XAML declared
-             after this element renders above it and takes input normally, which is what the
-             module's own titlebar buttons have always relied on. -->
+             rectangle to the window manager - so a button drawn over it still gets caption
+             behaviour (a quick double click maximizes). Its margins are set in code by
+             FitTitleBarDragArea, 3px clear of the nearest button on each side, as module buttons
+             come and go; the 132 here is that answer for the bare titlebar. -->
         <Border x:Name="TitleBarDragArea"
                 Margin="132,-1,0,0"
                 Height="32"
@@ -301,7 +298,7 @@
              here is the only part that is this window's - the width of the button cluster
              above on one side and of the system's caption buttons on the other, so the two
              clusters sit flush against what they continue. The left figure moves with that
-             cluster, the same way TitleBarDragArea's does.
+             cluster.
              ═══════════════════════════════════════════════════════════════════ -->
         <core:ModuleOverlayTitleBar x:Name="ModuleTitleBar"
                                     Margin="128,-3,138,0" />

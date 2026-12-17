@@ -215,6 +215,43 @@ public sealed partial class MainWindow
         ModuleTitleBar.Strip = null;
     }
 
+    /// <summary>Space left between the drag region and the nearest titlebar button on either side.</summary>
+    private const double TitleBarDragGap = 3;
+
+    /// <summary>
+    /// Fits <c>TitleBarDragArea</c> between whatever buttons the titlebar is showing: from just past
+    /// the last button on the left - MainWindow's own cluster, or the open module's strip after it -
+    /// to just short of the module's return button on the right, or to the window's edge with no
+    /// module open.
+    ///
+    /// <para><b>The drag region is native, so overlapping it is not harmless.</b>
+    /// <c>SetTitleBar</c> hands this element's bounds to the window manager as caption area, and a
+    /// button drawn over it still gets the system's caption behaviour - a quick double click
+    /// maximizes the window, a press-and-move drags it. The region therefore has to end where the
+    /// buttons begin, and it is recomputed rather than fixed because a module adds buttons on both
+    /// sides. <c>SetTitleBar</c> follows the element as its layout changes, so setting the
+    /// margins is all it takes.</para>
+    /// </summary>
+    private void FitTitleBarDragArea()
+    {
+        var layer = TitleBarLayer;
+
+        // The cluster's own edge sits a border's width past its last button, so measure the buttons.
+        var left = 0.0;
+        if (TitleBarActions.Child is Panel cluster)
+            foreach (var child in cluster.Children)
+                if (child is FrameworkElement { Visibility: Visibility.Visible } element)
+                    left = Math.Max(left, element.TransformToVisual(layer).TransformPoint(new Windows.Foundation.Point(element.ActualWidth, 0)).X);
+        if (ModuleTitleBar.StripRightEdge(layer) is double stripEnd) left = Math.Max(left, stripEnd);
+
+        var right = ModuleTitleBar.ReturnLeftEdge(layer) is double returnStart
+            ? Math.Max(0, layer.ActualWidth - returnStart) + TitleBarDragGap
+            : 0;
+
+        var margin = TitleBarDragArea.Margin;
+        TitleBarDragArea.Margin = new Thickness(left + TitleBarDragGap, margin.Top, right, margin.Bottom);
+    }
+
     /// <summary>
     /// Fades the module frame - <c>ModuleOverlayHost</c>, the acrylic panel a module is shown
     /// inside - in or out.
