@@ -153,7 +153,7 @@ public sealed partial class SettingsOverlay
                 ItemsSource = options.Select(o => o.Label).ToList(),
                 SelectedIndex = Math.Max(0, options.FindIndex(o => o.Value == entry.Subpack)),
             };
-            ToolTipService.SetToolTip(combo, "Which of this pack's subpacks to activate. \"Match base pack\" picks the one made for whichever Vanilla RTX pack gets activated with it.");
+            ToolTipService.SetToolTip(combo, "Which subpack to activate. \"Match base pack\" picks the one made for the Vanilla RTX pack activated with it.");
             combo.SelectionChanged += (_, _) =>
             {
                 if (combo.SelectedIndex < 0) return;
@@ -164,7 +164,7 @@ public sealed partial class SettingsOverlay
             grid.Children.Add(combo);
         }
 
-        AddRowButton(grid, 3, "", "Move up - a higher pack takes priority over the ones below it.", index > 0, () => Move(index, -1));
+        AddRowButton(grid, 3, "", "Move up. Higher packs take priority.", index > 0, () => Move(index, -1));
         AddRowButton(grid, 4, "", "Move down.", index < _activationEntries.Count - 1, () => Move(index, +1));
         AddRowButton(grid, 5, "", "Remove from the list. Launching then leaves this pack as the game has it.", true, () =>
         {

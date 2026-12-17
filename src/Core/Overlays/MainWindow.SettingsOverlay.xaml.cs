@@ -755,28 +755,28 @@ public sealed partial class SettingsOverlay : UserControl
             new UrlField
             {
                 Box = DocumentationBox, ResetButton = DocumentationResetButton, Hint = DocumentationHint,
-                Description = $"The markdown file the help page renders.",
+                Description = "The markdown file the Help button shows.",
                 Fallback = Defaults.DocumentationUrl, Kind = LinkKind.Markdown,
                 Read = () => Persistent.DocumentationUrl, Write = v => Persistent.DocumentationUrl = v
             },
             new UrlField
             {
                 Box = BugTrackerBox, ResetButton = BugTrackerResetButton, Hint = BugTrackerHint,
-                Description = "The markdown file the bugs list page renders.",
+                Description = "The markdown file the Bugs button shows.",
                 Fallback = Defaults.BugTrackerUrl, Kind = LinkKind.Markdown,
                 Read = () => Persistent.BugTrackerUrl, Write = v => Persistent.BugTrackerUrl = v
             },
             new UrlField
             {
                 Box = DlssProviderBox, ResetButton = DlssProviderResetButton, Hint = DlssProviderHint,
-                Description = "The page the DLSS swapper's \"Download DLSS files\" button browses to. Feel free to change to any other website that you can get DLSS .dll files from.",
+                Description = "Where the DLSS swapper's \"Download more DLSS files\" button goes. Any site offering DLSS .dll files works.",
                 Fallback = Defaults.DlssProviderUrl, Kind = LinkKind.WebPage,
                 Read = () => Persistent.DlssProviderUrl, Write = v => Persistent.DlssProviderUrl = v
             },
             new UrlField
             {
                 Box = BetterRtxCreatorBox, ResetButton = BetterRtxCreatorResetButton, Hint = BetterRtxCreatorHint,
-                Description = "The page the shader mod manager's \"Create your own preset\" button browses to. Feel free to change to any other website that you can download `.rtpack` files from.",
+                Description = "Where the shader mod manager's \"Customize a BetterRTX preset\" button goes. Any site offering .rtpack files works.",
                 Fallback = Defaults.BetterRtxCreatorUrl, Kind = LinkKind.WebPage,
                 Read = () => Persistent.BetterRtxCreatorUrl, Write = v => Persistent.BetterRtxCreatorUrl = v
             },

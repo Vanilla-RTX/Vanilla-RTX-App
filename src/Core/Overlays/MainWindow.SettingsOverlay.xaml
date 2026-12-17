@@ -293,7 +293,7 @@
                         <!-- A switch row's description is the row's tooltip. The transparent
                              background makes the whole row hoverable, not just its two controls. -->
                         <Grid Background="Transparent"
-                              ToolTipService.ToolTip="Reduced animations and unique effects throughout the app.">
+                              ToolTipService.ToolTip="Turns off most animations and visual effects across the app.">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -327,7 +327,7 @@
                             distinction, which is the less important of the two. -->
                         <TextBlock Text="Game installations"
                                    Style="{StaticResource SettingsSectionHeaderStyle}"
-                                   ToolTipService.ToolTip="Where Minecraft itself is installed. The RTX LUT manager, shader mod manager and DLSS swapper write into these folders. The app may have found the default locations automatically.&#x0a;Paths you select will be rejected it if it is not a real Minecraft installation directory. Only change if you know what you're doing." />
+                                   ToolTipService.ToolTip="Where Minecraft is installed. The RTX LUT manager, shader mod manager and DLSS swapper write here. Usually found automatically.&#x0a;A folder that isn't a real Minecraft installation is rejected. Only change these if you know what you're doing." />
 
                         <!-- The rows are spelled out rather than generated so they stay editable
                             in XAML hot reload; the wiring that fills and drives them is
@@ -367,7 +367,7 @@
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="ReleaseInstallButton_Click"
                                         Content="Select"
-                                        ToolTipService.ToolTip="Pick the folder holding Minecraft.Windows.exe, or the &quot;Minecraft for Windows&quot; folder one level above it." />
+                                        ToolTipService.ToolTip="The folder holding Minecraft.Windows.exe, or the &quot;Minecraft for Windows&quot; folder above it." />
                             </Grid>
                             <TextBlock x:Name="ReleaseInstallHint"
                                        Visibility="Collapsed"
@@ -409,7 +409,7 @@
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="PreviewInstallButton_Click"
                                         Content="Select"
-                                        ToolTipService.ToolTip="Same, under &quot;Minecraft Preview for Windows&quot;. The app reads the game's own config file and makes sure it isn't the regular Release version by mistake." />
+                                        ToolTipService.ToolTip="The folder holding Minecraft.Windows.exe, or the &quot;Minecraft Preview for Windows&quot; folder above it. A Release installation is rejected here." />
                             </Grid>
                             <TextBlock x:Name="PreviewInstallHint"
                                        Visibility="Collapsed"
@@ -421,7 +421,7 @@
                         <!-- ═══ Game user data ═══════════════════════════════════════════ -->
                         <TextBlock Text="Game user data"
                                    Style="{StaticResource SettingsSectionHeaderStyle}"
-                                   ToolTipService.ToolTip="Where the game keeps your worlds, settings and resource packs. Pack selection, tuning, importing, exporting and the Launch button all need this one, and it only exists once you've played the game at least once." />
+                                   ToolTipService.ToolTip="Where the game keeps your worlds, settings and resource packs. Pack selection, tuning, importing, exporting and launching all need it. It only exists once you've played the game." />
 
                         <StackPanel Spacing="4">
                             <TextBlock Text="Minecraft User Data (Release)"
@@ -458,7 +458,7 @@
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="ReleaseDataButton_Click"
                                         Content="Select"
-                                        ToolTipService.ToolTip="Pick the folder named &quot;Minecraft Bedrock&quot; - the one with a &quot;Users&quot; subfolder inside it. Usually under %appdata%." />
+                                        ToolTipService.ToolTip="The &quot;Minecraft Bedrock&quot; folder, with a &quot;Users&quot; folder inside. Usually under %appdata%." />
                             </Grid>
                             <TextBlock x:Name="ReleaseDataHint"
                                        Visibility="Collapsed"
@@ -500,7 +500,7 @@
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="PreviewDataButton_Click"
                                         Content="Select"
-                                        ToolTipService.ToolTip="Same, but named &quot;Minecraft Bedrock Preview&quot; instead." />
+                                        ToolTipService.ToolTip="The &quot;Minecraft Bedrock Preview&quot; folder, with a &quot;Users&quot; folder inside. Usually under %appdata%." />
                             </Grid>
                             <TextBlock x:Name="PreviewDataHint"
                                        Visibility="Collapsed"
@@ -512,7 +512,7 @@
                         <!-- ═══ Launch options ═══════════════════════════════════════════ -->
                         <TextBlock Text="Launch options"
                                    Style="{StaticResource SettingsSectionHeaderStyle}"
-                                   ToolTipService.ToolTip="Settings written into every account's options.txt just before the `Launch Minecraft RTX` button or vanillartx:// protocols start the game. The defaults turn ray tracing on, allow switching graphics modes in-game, and disable VSync." />
+                                   ToolTipService.ToolTip="Written into every account's options.txt just before the app launches the game. The defaults turn ray tracing on, allow switching graphics modes in-game, and turn VSync off." />
 
                         <!-- Rows are built in code - there is no fixed number of them. -->
                         <StackPanel x:Name="LaunchOptionRows"
@@ -535,7 +535,7 @@
                                     Style="{ThemeResource AccentButtonStyle}"
                                     Click="AddLaunchOptionButton_Click"
                                     IsTextScaleFactorEnabled="False"
-                                    ToolTipService.ToolTip="Add another options.txt setting to write before launching.">
+                                    ToolTipService.ToolTip="Add another options.txt setting.">
                                 <Button.Shadow>
                                     <ThemeShadow />
                                 </Button.Shadow>
@@ -568,7 +568,7 @@
                         </Grid>
                         
                         <Grid Background="Transparent"
-                              ToolTipService.ToolTip="Sometimes Minecraft's executable remains active after manual closure and prevents the game from being launched by the app, enable for the app to terminate Minecraft before opening it.">
+                              ToolTipService.ToolTip="Closes Minecraft before launching it. Turn on if the game sometimes keeps running after you close it and then won't launch.">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -605,7 +605,7 @@
                             </Border.Shadow>
                             <StackPanel Spacing="8">
                                 <Grid Background="Transparent"
-                                      ToolTipService.ToolTip="Activates these packs as global resource packs in every account just before launching. The top pack takes priority; drag to reorder. Only the highest ordered Vanilla RTX variant is activated, since the three are mutually exclusive.">
+                                      ToolTipService.ToolTip="Activates these packs in every account just before launching. Higher packs take priority; drag to reorder. Only the highest Vanilla RTX variant is activated, since the three can't be used together.">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
@@ -629,7 +629,7 @@
                                 </Grid>
 
                                 <Grid Background="Transparent"
-                                      ToolTipService.ToolTip="Off puts this list beneath whatever you activated yourself instead, so your own packs keep priority.">
+                                      ToolTipService.ToolTip="Off puts these beneath the packs you activated yourself, so yours keep priority.">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
@@ -637,7 +637,7 @@
                                     <TextBlock Grid.Column="0"
                                                Margin="0,0,10,0"
                                                VerticalAlignment="Center"
-                                               Text="Place above packs already-activated packs"
+                                               Text="Place above already-activated packs"
                                                    TextWrapping="Wrap"
                                                    IsTextScaleFactorEnabled="False" />
                                     <ToggleSwitch x:Name="ActivateAboveSwitch"
@@ -689,7 +689,7 @@
                                         </Grid.Shadow>
                                         <DropDownButton x:Name="AddActivationPackButton"
                                                         IsTextScaleFactorEnabled="False"
-                                                        ToolTipService.ToolTip="Add one of the packs installed for the edition the app is targeting.">
+                                                        ToolTipService.ToolTip="Add a pack installed for the edition the app is targeting.">
                                             <StackPanel Orientation="Horizontal"
                                                         Spacing="8">
                                                 <FontIcon Glyph="&#xE710;"
@@ -711,7 +711,7 @@
                                             Style="{ThemeResource SubtleButtonStyle}"
                                             Click="ResetActivationPacksButton_Click"
                                             IsTextScaleFactorEnabled="False"
-                                            ToolTipService.ToolTip="Put the three Vanilla RTX packs back as the only packs on the list.">
+                                            ToolTipService.ToolTip="Reset the list to the three Vanilla RTX packs.">
                                         <StackPanel Orientation="Horizontal"
                                                     Spacing="8">
                                             <FontIcon Glyph="&#xE777;"
@@ -736,7 +736,7 @@
                                 Translation="0,0,32"
                                 Style="{StaticResource SettingsActionButtonStyle}"
                                 Click="HardResetButton_Click"
-                                ToolTipService.ToolTip="Deletes everything the app has stored on this device, leaving it as if freshly installed. You may be asked to approve several admin prompts so your game's Default RTX and LUT files can be restored before the app's copies of them are gone.">
+                                ToolTipService.ToolTip="Deletes everything the app has stored, as if freshly installed. You may get a few admin prompts first, to restore your game's default RTX and LUT files.">
                             <!-- Lightweight styling: the accent template reads these keys for each
                                  visual state, so overriding them recolours hover and press too. A local
                                  Background would cover the rest state only. The shades follow the accent
@@ -768,7 +768,7 @@
                                 Translation="0,0,32"
                                 Style="{StaticResource SettingsActionButtonStyle}"
                                 Click="CopyLogsButton_Click"
-                                ToolTipService.ToolTip="Copies a full diagnostic report to your clipboard - system info, the app's log, every setting and the state of every control. Paste it into a bug report.">
+                                ToolTipService.ToolTip="Copies a diagnostic report - system info, the app's log and every setting. Paste it into a bug report.">
                             <Button.Shadow>
                                 <ThemeShadow />
                             </Button.Shadow>
@@ -800,7 +800,7 @@
                                 FontWeight="Medium"
                                 IsTextScaleFactorEnabled="False"
                                 Click="ShowAdvancedButton_Click"
-                                ToolTipService.ToolTip="Where the app gets some of its content and other internal variables. Changing these can break things, tweak only if you know what you're doing.">
+                                ToolTipService.ToolTip="Content sources and internal values the app normally decides for itself. Changing these can break things - only touch them if you know what you're doing.">
                             <Button.Shadow>
                                 <ThemeShadow />
                             </Button.Shadow>
@@ -827,7 +827,7 @@
                                 ever stops validating, which is what makes these safe to expose. -->
                             <TextBlock Text="Content sources"
                                        Style="{StaticResource SettingsSectionHeaderStyle}"
-                                       ToolTipService.ToolTip="Where the app gets some of the things it doesn't ship by itself. Change one and that feature goes to your address instead." />
+                                       ToolTipService.ToolTip="Where the app gets things it doesn't ship. Change one and that feature uses your address instead." />
 
                             <TextBlock Text="Documentation page"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
@@ -945,7 +945,7 @@
 
                             <TextBlock Text="Internal values"
                                        Style="{StaticResource SettingsSectionHeaderStyle}"
-                                       ToolTipService.ToolTip="The dials behind RTX Reactor's generation, the water and glass passes, and a few timeouts. A changed value is marked, and the arrow beside it puts the built-in one back." />
+                                       ToolTipService.ToolTip="The dials behind RTX Reactor's generation, its water and glass passes, and a few timeouts. Changed values are marked; the arrow puts the built-in one back." />
 
                             <!-- Built in code, one group per Tunable.Section. -->
                             <StackPanel x:Name="TunableRows"
