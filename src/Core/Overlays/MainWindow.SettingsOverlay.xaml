@@ -12,9 +12,9 @@
 
     <UserControl.Resources>
 
-        <!-- The faint one-liner under a control saying what it is for. Small and low-contrast
-             on purpose: there are a lot of them, and at full strength they would out-shout the
-             settings they explain. -->
+        <!-- Small, faint text under a control: a row's state ("Not installed", "changed") or an
+             empty list's placeholder. What a setting is for goes in its tooltip instead, so the
+             panel reads as a list of settings rather than a page of prose. -->
         <Style x:Key="SettingsHintTextStyle"
                TargetType="TextBlock">
             <Setter Property="FontSize" Value="11" />
@@ -24,10 +24,10 @@
             <Setter Property="IsTextScaleFactorEnabled" Value="False" />
         </Style>
 
-        <!-- A hint saying why an address, or a picked folder, was rejected. A style rather than a
-             colour set from code, because a brush looked up in code resolves against Windows'
-             theme rather than the app's and never follows a change to either - so it was the
-             one hint in the panel still drawn in dark-theme colours on the light theme. -->
+        <!-- Says why an address, or a picked folder, was rejected. Collapsed until there is a
+             rejection to show. The colour is a ThemeResource in a style rather than a brush set
+             from code: a brush looked up in code resolves against Windows' theme rather than the
+             app's, and never follows a change to either. -->
         <Style x:Key="SettingsHintRejectedTextStyle"
                TargetType="TextBlock"
                BasedOn="{StaticResource SettingsHintTextStyle}">
@@ -35,12 +35,12 @@
             <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
         </Style>
 
-        <!-- The label that opens a section. -->
+        <!-- The label that opens a section, at full text colour: it carries the section's
+             description as a tooltip, and a faded label reads as something not to touch. -->
         <Style x:Key="SettingsSectionHeaderStyle"
                TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Opacity" Value="0.6" />
             <Setter Property="IsTextScaleFactorEnabled" Value="False" />
         </Style>
 
@@ -290,21 +290,21 @@
                             </Border>
                         </Grid>
 
-                        <Grid>
+                        <!-- A switch row's description is the row's tooltip. The transparent
+                             background makes the whole row hoverable, not just its two controls. -->
+                        <Grid Background="Transparent"
+                              ToolTipService.ToolTip="Reduced animations and unique effects throughout the app.">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Column="0"
-                                        Margin="0,0,10,0"
-                                        VerticalAlignment="Center">
-                                <TextBlock Text="Disable UI Visual Effects"
-                                           TextWrapping="Wrap"
-                                           IsTextScaleFactorEnabled="False" />
-                                <TextBlock Text="Reduced animations and unique effects throughout the app."
-                                           Style="{StaticResource SettingsHintTextStyle}" />
-                            </StackPanel>
+                            <TextBlock Grid.Column="0"
+                                       Margin="0,0,10,0"
+                                       VerticalAlignment="Center"
+                                       Text="Disable UI Visual Effects"
+                                       TextWrapping="Wrap"
+                                       IsTextScaleFactorEnabled="False" />
 
                             <ToggleSwitch x:Name="SuspendAnimationsSwitch"
                                           Grid.Column="1"
@@ -326,11 +326,8 @@
                             paths under one heading made "Release vs Preview" the only visible
                             distinction, which is the less important of the two. -->
                         <TextBlock Text="Game installations"
-                                   Style="{StaticResource SettingsSectionHeaderStyle}" />
-
-                        <TextBlock Text="Where Minecraft itself is installed. The RTX LUT manager, shader mod manager and DLSS swapper write into these folders. The app may have found the default locations automatically.
-                                   &#x0a;Paths you select will be rejected it if it is not a real Minecraft installation directory. Only change if you know what you're doing."
-                                   Style="{StaticResource SettingsHintTextStyle}" />
+                                   Style="{StaticResource SettingsSectionHeaderStyle}"
+                                   ToolTipService.ToolTip="Where Minecraft itself is installed. The RTX LUT manager, shader mod manager and DLSS swapper write into these folders. The app may have found the default locations automatically.&#x0a;Paths you select will be rejected it if it is not a real Minecraft installation directory. Only change if you know what you're doing." />
 
                         <!-- The rows are spelled out rather than generated so they stay editable
                             in XAML hot reload; the wiring that fills and drives them is
@@ -369,11 +366,12 @@
                                         Grid.Column="2"
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="ReleaseInstallButton_Click"
-                                        Content="Select" />
+                                        Content="Select"
+                                        ToolTipService.ToolTip="Pick the folder holding Minecraft.Windows.exe, or the &quot;Minecraft for Windows&quot; folder one level above it." />
                             </Grid>
                             <TextBlock x:Name="ReleaseInstallHint"
-                                       Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Pick the folder holding Minecraft.Windows.exe, or the &quot;Minecraft for Windows&quot; folder one level above it." />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
                         </StackPanel>
 
                         <StackPanel Spacing="4">
@@ -410,21 +408,20 @@
                                         Grid.Column="2"
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="PreviewInstallButton_Click"
-                                        Content="Select" />
+                                        Content="Select"
+                                        ToolTipService.ToolTip="Same, under &quot;Minecraft Preview for Windows&quot;. The app reads the game's own config file and makes sure it isn't the regular Release version by mistake." />
                             </Grid>
                             <TextBlock x:Name="PreviewInstallHint"
-                                       Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Same, under &quot;Minecraft Preview for Windows&quot;. The app reads the game's own config file and makes sure it isn't the regular Release version by mistake." />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
                         </StackPanel>
 
                         <Border Style="{StaticResource SettingsSeparatorStyle}" />
 
                         <!-- ═══ Game user data ═══════════════════════════════════════════ -->
                         <TextBlock Text="Game user data"
-                                   Style="{StaticResource SettingsSectionHeaderStyle}" />
-
-                        <TextBlock Text="Where the game keeps your worlds, settings and resource packs. Pack selection, tuning, importing, exporting and the Launch button all need this one, and it only exists once you've played the game at least once."
-                                   Style="{StaticResource SettingsHintTextStyle}" />
+                                   Style="{StaticResource SettingsSectionHeaderStyle}"
+                                   ToolTipService.ToolTip="Where the game keeps your worlds, settings and resource packs. Pack selection, tuning, importing, exporting and the Launch button all need this one, and it only exists once you've played the game at least once." />
 
                         <StackPanel Spacing="4">
                             <TextBlock Text="Minecraft User Data (Release)"
@@ -460,11 +457,12 @@
                                         Grid.Column="2"
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="ReleaseDataButton_Click"
-                                        Content="Select" />
+                                        Content="Select"
+                                        ToolTipService.ToolTip="Pick the folder named &quot;Minecraft Bedrock&quot; - the one with a &quot;Users&quot; subfolder inside it. Usually under %appdata%." />
                             </Grid>
                             <TextBlock x:Name="ReleaseDataHint"
-                                       Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Pick the folder named &quot;Minecraft Bedrock&quot; - the one with a &quot;Users&quot; subfolder inside it. Usually under %appdata%." />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
                         </StackPanel>
 
                         <StackPanel Spacing="4">
@@ -501,21 +499,20 @@
                                         Grid.Column="2"
                                         Style="{StaticResource SettingsPathButtonStyle}"
                                         Click="PreviewDataButton_Click"
-                                        Content="Select" />
+                                        Content="Select"
+                                        ToolTipService.ToolTip="Same, but named &quot;Minecraft Bedrock Preview&quot; instead." />
                             </Grid>
                             <TextBlock x:Name="PreviewDataHint"
-                                       Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Same, but named &quot;Minecraft Bedrock Preview&quot; instead." />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
                         </StackPanel>
 
                         <Border Style="{StaticResource SettingsSeparatorStyle}" />
 
                         <!-- ═══ Launch options ═══════════════════════════════════════════ -->
                         <TextBlock Text="Launch options"
-                                   Style="{StaticResource SettingsSectionHeaderStyle}" />
-
-                        <TextBlock Text="Settings written into every account's options.txt just before the `Launch Minecraft RTX` button or vanillartx:// protocols start the game. The defaults turn ray tracing on, allow switching graphics modes in-game, and disable VSync."
-                                   Style="{StaticResource SettingsHintTextStyle}" />
+                                   Style="{StaticResource SettingsSectionHeaderStyle}"
+                                   ToolTipService.ToolTip="Settings written into every account's options.txt just before the `Launch Minecraft RTX` button or vanillartx:// protocols start the game. The defaults turn ray tracing on, allow switching graphics modes in-game, and disable VSync." />
 
                         <!-- Rows are built in code - there is no fixed number of them. -->
                         <StackPanel x:Name="LaunchOptionRows"
@@ -570,21 +567,19 @@
                             </Button>
                         </Grid>
                         
-                        <Grid>
+                        <Grid Background="Transparent"
+                              ToolTipService.ToolTip="Sometimes Minecraft's executable remains active after manual closure and prevents the game from being launched by the app, enable for the app to terminate Minecraft before opening it.">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Column="0"
-                                        Margin="0,0,10,0"
-                                        VerticalAlignment="Center">
-                                <TextBlock Text="Try to close the game if already open"
+                            <TextBlock Grid.Column="0"
+                                       Margin="0,0,10,0"
+                                       VerticalAlignment="Center"
+                                       Text="Try to close the game if already open"
                                            TextWrapping="Wrap"
                                            IsTextScaleFactorEnabled="False" />
-                                <TextBlock Text="Sometimes Minecraft's executable remains active after manual closure and prevents the game from being launched by the app, enable for the app to terminate Minecraft before opening it."
-                                           Style="{StaticResource SettingsHintTextStyle}" />
-                            </StackPanel>
 
                             <ToggleSwitch x:Name="CloseGameBeforeLaunchSwitch"
                                           Grid.Column="1"
@@ -609,21 +604,19 @@
                                 <ThemeShadow />
                             </Border.Shadow>
                             <StackPanel Spacing="8">
-                                <Grid>
+                                <Grid Background="Transparent"
+                                      ToolTipService.ToolTip="Activates these packs as global resource packs in every account just before launching. The top pack takes priority; drag to reorder. Only the highest ordered Vanilla RTX variant is activated, since the three are mutually exclusive.">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
 
-                                    <StackPanel Grid.Column="0"
-                                                Margin="0,0,10,0"
-                                                VerticalAlignment="Center">
-                                        <TextBlock Text="Activate packs on launch"
+                                    <TextBlock Grid.Column="0"
+                                               Margin="0,0,10,0"
+                                               VerticalAlignment="Center"
+                                               Text="Activate packs on launch"
                                                    Style="{StaticResource SettingsItemLabelStyle}"
                                                    TextWrapping="Wrap" />
-                                        <TextBlock Text="Activates these packs as global resource packs in every account just before launching. The top pack takes priority; drag to reorder. Only the highest ordered Vanilla RTX variant is activated, since the three are mutually exclusive."
-                                                   Style="{StaticResource SettingsHintTextStyle}" />
-                                    </StackPanel>
 
                                     <ToggleSwitch x:Name="ActivatePacksSwitch"
                                                   Grid.Column="1"
@@ -635,20 +628,18 @@
                                                   IsTextScaleFactorEnabled="False" />
                                 </Grid>
 
-                                <Grid>
+                                <Grid Background="Transparent"
+                                      ToolTipService.ToolTip="Off puts this list beneath whatever you activated yourself instead, so your own packs keep priority.">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0"
-                                                Margin="0,0,10,0"
-                                                VerticalAlignment="Center">
-                                        <TextBlock Text="Place above packs already-activated packs"
+                                    <TextBlock Grid.Column="0"
+                                               Margin="0,0,10,0"
+                                               VerticalAlignment="Center"
+                                               Text="Place above packs already-activated packs"
                                                    TextWrapping="Wrap"
                                                    IsTextScaleFactorEnabled="False" />
-                                        <TextBlock Text="Off puts this list beneath whatever you activated yourself instead, so your own packs keep priority."
-                                                   Style="{StaticResource SettingsHintTextStyle}" />
-                                    </StackPanel>
                                     <ToggleSwitch x:Name="ActivateAboveSwitch"
                                                   Grid.Column="1"
                                                   OnContent="On"
@@ -741,63 +732,57 @@
                         <TextBlock Text="Maintenance"
                                    Style="{StaticResource SettingsSectionHeaderStyle}" />
 
-                        <StackPanel Spacing="5">
-                            <Button x:Name="HardResetButton"
-                                    Translation="0,0,32"
-                                    Style="{StaticResource SettingsActionButtonStyle}"
-                                    Click="HardResetButton_Click">
-                                <!-- Lightweight styling: the accent template reads these keys for each
-                                     visual state, so overriding them recolours hover and press too. A local
-                                     Background would cover the rest state only. The shades follow the accent
-                                     button's own: full, then 90% and 80% opacity. Disabled keeps the stock
-                                     grey. -->
-                                <Button.Resources>
-                                    <SolidColorBrush x:Key="AccentButtonBackground" Color="#C42B1C" />
-                                    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#E6C42B1C" />
-                                    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#CCC42B1C" />
-                                    <SolidColorBrush x:Key="AccentButtonForeground" Color="White" />
-                                    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="White" />
-                                    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#B3FFFFFF" />
-                                </Button.Resources>
-                                <Button.Shadow>
-                                    <ThemeShadow />
-                                </Button.Shadow>
-                                <StackPanel Orientation="Horizontal"
-                                            Spacing="10">
-                                    <FontIcon Glyph="&#xE7BA;"
-                                              FontSize="16"
-                                              VerticalAlignment="Center" />
-                                    <TextBlock Text="Wipe all app data"
-                                               VerticalAlignment="Center"
-                                               IsTextScaleFactorEnabled="False" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Deletes everything the app has stored on this device, leaving it as if freshly installed. You may be asked to approve several admin prompts so your game's Default RTX and LUT files can be restored before the app's copies of them are gone." />
-                        </StackPanel>
+                        <Button x:Name="HardResetButton"
+                                Translation="0,0,32"
+                                Style="{StaticResource SettingsActionButtonStyle}"
+                                Click="HardResetButton_Click"
+                                ToolTipService.ToolTip="Deletes everything the app has stored on this device, leaving it as if freshly installed. You may be asked to approve several admin prompts so your game's Default RTX and LUT files can be restored before the app's copies of them are gone.">
+                            <!-- Lightweight styling: the accent template reads these keys for each
+                                 visual state, so overriding them recolours hover and press too. A local
+                                 Background would cover the rest state only. The shades follow the accent
+                                 button's own: full, then 90% and 80% opacity. Disabled keeps the stock
+                                 grey. -->
+                            <Button.Resources>
+                                <SolidColorBrush x:Key="AccentButtonBackground" Color="#C42B1C" />
+                                <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#E6C42B1C" />
+                                <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#CCC42B1C" />
+                                <SolidColorBrush x:Key="AccentButtonForeground" Color="White" />
+                                <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="White" />
+                                <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#B3FFFFFF" />
+                            </Button.Resources>
+                            <Button.Shadow>
+                                <ThemeShadow />
+                            </Button.Shadow>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+                                <FontIcon Glyph="&#xE7BA;"
+                                          FontSize="16"
+                                          VerticalAlignment="Center" />
+                                <TextBlock Text="Wipe all app data"
+                                           VerticalAlignment="Center"
+                                           IsTextScaleFactorEnabled="False" />
+                            </StackPanel>
+                        </Button>
 
-                        <StackPanel Spacing="5">
-                            <Button x:Name="CopyLogsButton"
-                                    Translation="0,0,32"
-                                    Style="{StaticResource SettingsActionButtonStyle}"
-                                    Click="CopyLogsButton_Click">
-                                <Button.Shadow>
-                                    <ThemeShadow />
-                                </Button.Shadow>
-                                <StackPanel Orientation="Horizontal"
-                                            Spacing="10">
-                                    <FontIcon Glyph="&#xE8C8;"
-                                              FontSize="16"
-                                              VerticalAlignment="Center" />
-                                    <TextBlock x:Name="CopyLogsButtonText"
-                                               Text="Copy debug logs"
-                                               VerticalAlignment="Center"
-                                               IsTextScaleFactorEnabled="False" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Copies a full diagnostic report to your clipboard - system info, the app's log, every setting and the state of every control. Paste it into a bug report." />
-                        </StackPanel>
+                        <Button x:Name="CopyLogsButton"
+                                Translation="0,0,32"
+                                Style="{StaticResource SettingsActionButtonStyle}"
+                                Click="CopyLogsButton_Click"
+                                ToolTipService.ToolTip="Copies a full diagnostic report to your clipboard - system info, the app's log, every setting and the state of every control. Paste it into a bug report.">
+                            <Button.Shadow>
+                                <ThemeShadow />
+                            </Button.Shadow>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+                                <FontIcon Glyph="&#xE8C8;"
+                                          FontSize="16"
+                                          VerticalAlignment="Center" />
+                                <TextBlock x:Name="CopyLogsButtonText"
+                                           Text="Copy debug logs"
+                                           VerticalAlignment="Center"
+                                           IsTextScaleFactorEnabled="False" />
+                            </StackPanel>
+                        </Button>
 
                         <Border Style="{StaticResource SettingsSeparatorStyle}" />
 
@@ -808,31 +793,28 @@
                         <TextBlock Text="Advanced"
                                    Style="{StaticResource SettingsSectionHeaderStyle}" />
 
-                        <StackPanel Spacing="5">
-                            <Button x:Name="ShowAdvancedButton"
-                                    Translation="0,0,32"
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    FontWeight="Medium"
-                                    IsTextScaleFactorEnabled="False"
-                                    Click="ShowAdvancedButton_Click">
-                                <Button.Shadow>
-                                    <ThemeShadow />
-                                </Button.Shadow>
-                                <StackPanel Orientation="Horizontal"
-                                            Spacing="10">
-                                    <FontIcon Glyph="&#xE713;"
-                                              FontSize="16"
-                                              VerticalAlignment="Center" />
-                                    <TextBlock x:Name="ShowAdvancedButtonText"
-                                               Text="Show advanced settings"
-                                               VerticalAlignment="Center"
-                                               IsTextScaleFactorEnabled="False" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock Style="{StaticResource SettingsHintTextStyle}"
-                                       Text="Where the app gets some of its content and other internal variables. Changing these can break things, tweak only if you know what you're doing." />
-                        </StackPanel>
+                        <Button x:Name="ShowAdvancedButton"
+                                Translation="0,0,32"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                FontWeight="Medium"
+                                IsTextScaleFactorEnabled="False"
+                                Click="ShowAdvancedButton_Click"
+                                ToolTipService.ToolTip="Where the app gets some of its content and other internal variables. Changing these can break things, tweak only if you know what you're doing.">
+                            <Button.Shadow>
+                                <ThemeShadow />
+                            </Button.Shadow>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+                                <FontIcon Glyph="&#xE713;"
+                                          FontSize="16"
+                                          VerticalAlignment="Center" />
+                                <TextBlock x:Name="ShowAdvancedButtonText"
+                                           Text="Show advanced settings"
+                                           VerticalAlignment="Center"
+                                           IsTextScaleFactorEnabled="False" />
+                            </StackPanel>
+                        </Button>
 
                         <StackPanel x:Name="AdvancedPanel"
                                     Spacing="14"
@@ -844,10 +826,8 @@
                                 built-in address always comes back on its own if what is stored
                                 ever stops validating, which is what makes these safe to expose. -->
                             <TextBlock Text="Content sources"
-                                       Style="{StaticResource SettingsSectionHeaderStyle}" />
-
-                            <TextBlock Text="Where the app gets some of the things it doesn't ship by itself. Change one and that feature goes to your address instead."
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Style="{StaticResource SettingsSectionHeaderStyle}"
+                                       ToolTipService.ToolTip="Where the app gets some of the things it doesn't ship by itself. Change one and that feature goes to your address instead." />
 
                             <TextBlock Text="Documentation page"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
@@ -874,7 +854,8 @@
                             </Grid>
                             <TextBlock x:Name="DocumentationHint"
                                        Margin="0,-10,0,0"
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
 
                             <TextBlock Text="Minecraft RTX bug list"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
@@ -901,7 +882,8 @@
                             </Grid>
                             <TextBlock x:Name="BugTrackerHint"
                                        Margin="0,-10,0,0"
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
 
                             <TextBlock Text="DLSS downloads"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
@@ -928,7 +910,8 @@
                             </Grid>
                             <TextBlock x:Name="DlssProviderHint"
                                        Margin="0,-10,0,0"
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
 
                             <TextBlock Text="BetterRTX preset creator"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
@@ -955,14 +938,14 @@
                             </Grid>
                             <TextBlock x:Name="BetterRtxCreatorHint"
                                        Margin="0,-10,0,0"
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Visibility="Collapsed"
+                                       Style="{StaticResource SettingsHintRejectedTextStyle}" />
 
                             <Border Style="{StaticResource SettingsSeparatorStyle}" />
 
                             <TextBlock Text="Internal values"
-                                       Style="{StaticResource SettingsSectionHeaderStyle}" />
-                            <TextBlock Text="The dials behind RTX Reactor's generation, the water and glass passes, and a few timeouts. A changed value is marked, and the arrow beside it puts the built-in one back."
-                                       Style="{StaticResource SettingsHintTextStyle}" />
+                                       Style="{StaticResource SettingsSectionHeaderStyle}"
+                                       ToolTipService.ToolTip="The dials behind RTX Reactor's generation, the water and glass passes, and a few timeouts. A changed value is marked, and the arrow beside it puts the built-in one back." />
 
                             <!-- Built in code, one group per Tunable.Section. -->
                             <StackPanel x:Name="TunableRows"

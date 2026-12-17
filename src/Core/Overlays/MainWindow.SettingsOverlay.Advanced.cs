@@ -91,12 +91,16 @@ public sealed partial class SettingsOverlay
         title.Children.Add(new TextBlock { Text = tunable.Label, FontSize = 13, TextWrapping = TextWrapping.Wrap, IsTextScaleFactorEnabled = false });
         title.Children.Add(changed);
 
+        // The description is the label's tooltip, like every other setting in the panel. The
+        // transparent background lets the whole label area take the hover; the box and the reset
+        // button carry tooltips of their own.
         var description = tunable.Description
             + $" Built-in: {Tunables.Format(tunable, tunable.Default)}."
             + (tunable.NeedsRestart ? " Takes effect after the app restarts." : "");
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        var text = new Grid { VerticalAlignment = VerticalAlignment.Stretch, Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent) };
+        title.VerticalAlignment = VerticalAlignment.Center;
         text.Children.Add(title);
-        text.Children.Add(new TextBlock { Text = description, Style = (Style)Resources["SettingsHintTextStyle"] });
+        ToolTipService.SetToolTip(text, description);
         grid.Children.Add(text);
 
         var box = new NumberBox

@@ -368,8 +368,8 @@ public sealed partial class SettingsOverlay : UserControl
 
     /// <summary>
     /// One (edition x kind) location: the clickable path, the Select/Change button, the seam
-    /// between them, the line under them, and the two operations that differ per kind - how to
-    /// read the current path, and how to ask the user for a new one.
+    /// between them, the rejection line under them, and the two operations that differ per kind -
+    /// how to read the current path, and how to ask the user for a new one.
     /// </summary>
     private sealed class PathRow
     {
@@ -380,13 +380,6 @@ public sealed partial class SettingsOverlay : UserControl
         public required TextBlock Hint { get; init; }
         public required Func<string?> Current { get; init; }
         public required Func<Task<LocationPick>> Pick { get; init; }
-
-        /// <summary>
-        /// The hint's own text as written in XAML, read once at build time so the markup stays
-        /// the place to edit it - see <see cref="ShowPathHint"/>, which swaps it out for a
-        /// rejection and back.
-        /// </summary>
-        public string Description { get; set; } = string.Empty;
     }
 
     private void BuildPathRows()
@@ -431,8 +424,6 @@ public sealed partial class SettingsOverlay : UserControl
 
         foreach (var row in _pathRows)
         {
-            row.Description = row.Hint.Text;
-
             // The seam is drawn from the button's accent, so it has to follow that button's
             // enabled state the way MainWindow's Preview toggle bevels follow theirs - an
             // accent stripe glued to a greyed-out button reads as a rendering bug. Subscribing
@@ -521,10 +512,9 @@ public sealed partial class SettingsOverlay : UserControl
     /// cosmetic: a second picker opened on top of the first resolves against the same cached
     /// field, and whichever finishes last silently wins.
     ///
-    /// <para>The hint under the row then describes this pick: a rejection replaces it with
-    /// why, anything else puts the description back. A cancel counts as "anything else" - the
-    /// user backed out, and a warning about the attempt before that is no longer about what
-    /// they are doing.</para>
+    /// <para>The line under the row then describes this pick: a rejection shows why, anything
+    /// else hides it. A cancel counts as "anything else" - the user backed out, and a warning
+    /// about the attempt before that is no longer about what they are doing.</para>
     /// </summary>
     private async Task RunPickerAsync(PathRow row)
     {
@@ -548,16 +538,14 @@ public sealed partial class SettingsOverlay : UserControl
     }
 
     /// <summary>
-    /// The same two styles the content-source hints swap between (<see cref="ShowUrlFieldHint"/>),
-    /// so a rejected folder reads exactly like a rejected address. Says the stored path was left
-    /// alone, because the path shown above the hint is still the old one and would otherwise read
-    /// as the app having ignored the pick.
+    /// Shows or hides the row's rejection line, styled like a rejected address
+    /// (<see cref="ShowUrlFieldHint"/>). It says the pick was refused because the path above it
+    /// is still the old one and would otherwise read as the app having ignored the pick.
     /// </summary>
-    private void ShowPathHint(PathRow row, string? rejection)
+    private static void ShowPathHint(PathRow row, string? rejection)
     {
-        var rejected = rejection is not null;
-        row.Hint.Text = rejected ? $"Invalid path. {rejection}" : row.Description;
-        row.Hint.Style = (Style)Resources[rejected ? "SettingsHintRejectedTextStyle" : "SettingsHintTextStyle"];
+        row.Hint.Text = rejection is null ? string.Empty : $"Invalid path. {rejection}";
+        row.Hint.Visibility = rejection is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async Task<LocationPick> PickInstallPathAsync(bool isPreview)
@@ -744,9 +732,9 @@ public sealed partial class SettingsOverlay : UserControl
     // =========================================================================
 
     /// <summary>
-    /// One editable address: its box, its revert button, the line under it, and the things that
-    /// differ per field - what it must look like, what the built-in value is, and how to read
-    /// and write the stored one.
+    /// One editable address: its box (whose tooltip is <see cref="Description"/>), its revert
+    /// button, the rejection line under it, and the things that differ per field - what it must
+    /// look like, what the built-in value is, and how to read and write the stored one.
     /// </summary>
     private sealed class UrlField
     {
@@ -797,6 +785,7 @@ public sealed partial class SettingsOverlay : UserControl
         foreach (var field in _urlFields)
         {
             var captured = field;
+            ToolTipService.SetToolTip(captured.Box, captured.Description);
 
             // Committed on focus loss and on Enter, never per keystroke: a half-typed address
             // is invalid for most of the time it is being typed, and rejecting it letter by
@@ -894,15 +883,11 @@ public sealed partial class SettingsOverlay : UserControl
         ShowUrlFieldHint(field, accepted);
     }
 
-    /// <summary>
-    /// Swaps the hint between its two styles rather than setting a colour: both are declared
-    /// in markup, so both follow the app's theme - including a theme changed from this same
-    /// panel while the hint is on screen.
-    /// </summary>
-    private void ShowUrlFieldHint(UrlField field, bool accepted)
+    /// <summary>Shows the field's rejection line, or hides it once what is stored is what the box says.</summary>
+    private static void ShowUrlFieldHint(UrlField field, bool accepted)
     {
-        field.Hint.Text = accepted ? field.Description : LinkRejectionReason(field.Kind);
-        field.Hint.Style = (Style)Resources[accepted ? "SettingsHintTextStyle" : "SettingsHintRejectedTextStyle"];
+        field.Hint.Text = accepted ? string.Empty : LinkRejectionReason(field.Kind);
+        field.Hint.Visibility = accepted ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // =========================================================================
