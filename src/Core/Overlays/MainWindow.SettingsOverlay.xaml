@@ -789,7 +789,7 @@
                         <!-- ═══ Advanced ═════════════════════════════════════════════════
                              Behind three clicks on purpose: everything in here is something the
                              app gets right on its own. The internal values are built in code from
-                             Core/Tweakables.cs - see TweakableRows. -->
+                             Core/InternalValues.cs - see InternalValueRows. -->
                         <TextBlock Text="Advanced"
                                    Style="{StaticResource SettingsSectionHeaderStyle}" />
 
@@ -947,16 +947,16 @@
                                        Style="{StaticResource SettingsSectionHeaderStyle}"
                                        ToolTipService.ToolTip="The dials behind RTX Reactor's generation, its water and glass passes, and a few timeouts. Changed values are marked; the arrow puts the built-in one back." />
 
-                            <!-- Built in code, one group per Tweakable.Section. -->
-                            <StackPanel x:Name="TweakableRows"
+                            <!-- Built in code, one group per InternalValue.Section. -->
+                            <StackPanel x:Name="InternalValueRows"
                                         Spacing="14" />
 
                             <Border Style="{StaticResource SettingsSeparatorStyle}" />
 
-                            <Button x:Name="ResetTweakablesButton"
+                            <Button x:Name="ResetInternalValuesButton"
                                     Style="{ThemeResource SubtleButtonStyle}"
                                     HorizontalAlignment="Left"
-                                    Click="ResetTweakablesButton_Click"
+                                    Click="ResetInternalValuesButton_Click"
                                     IsTextScaleFactorEnabled="False">
                                 <StackPanel Orientation="Horizontal"
                                             Spacing="8">
