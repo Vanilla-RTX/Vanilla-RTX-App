@@ -789,7 +789,7 @@
                         <!-- ═══ Advanced ═════════════════════════════════════════════════
                              Behind three clicks on purpose: everything in here is something the
                              app gets right on its own. The internal values are built in code from
-                             Core/Tunables.cs - see TunableRows. -->
+                             Core/Tweakables.cs - see TweakableRows. -->
                         <TextBlock Text="Advanced"
                                    Style="{StaticResource SettingsSectionHeaderStyle}" />
 
@@ -947,21 +947,23 @@
                                        Style="{StaticResource SettingsSectionHeaderStyle}"
                                        ToolTipService.ToolTip="The dials behind RTX Reactor's generation, its water and glass passes, and a few timeouts. Changed values are marked; the arrow puts the built-in one back." />
 
-                            <!-- Built in code, one group per Tunable.Section. -->
-                            <StackPanel x:Name="TunableRows"
+                            <!-- Built in code, one group per Tweakable.Section. -->
+                            <StackPanel x:Name="TweakableRows"
                                         Spacing="14" />
 
-                            <Button x:Name="ResetTunablesButton"
+                            <Border Style="{StaticResource SettingsSeparatorStyle}" />
+
+                            <Button x:Name="ResetTweakablesButton"
                                     Style="{ThemeResource SubtleButtonStyle}"
                                     HorizontalAlignment="Left"
-                                    Click="ResetTunablesButton_Click"
+                                    Click="ResetTweakablesButton_Click"
                                     IsTextScaleFactorEnabled="False">
                                 <StackPanel Orientation="Horizontal"
                                             Spacing="8">
                                     <FontIcon Glyph="&#xE777;"
                                               FontSize="14"
                                               VerticalAlignment="Center" />
-                                    <TextBlock Text="Put every internal value back"
+                                    <TextBlock Text="Reset every internal value back to default"
                                                VerticalAlignment="Center"
                                                IsTextScaleFactorEnabled="False" />
                                 </StackPanel>

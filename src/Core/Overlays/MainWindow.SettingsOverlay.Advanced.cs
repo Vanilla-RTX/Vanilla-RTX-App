@@ -7,15 +7,15 @@ namespace Vanilla_RTX_App.Core.Overlays;
 
 /// <summary>
 /// The settings panel's Advanced section: the content source addresses and every value in
-/// <see cref="Tunables"/>, behind a button that takes three clicks.
+/// <see cref="Tweakables"/>, behind a button that takes three clicks.
 ///
 /// <para><b>The three clicks are the resistance the section is meant to have</b>: nothing in here
 /// is needed to use the app, and most of it can make generated packs worse. The count lives for the
 /// session - once someone has asked for it they aren't made to ask again until the app restarts.</para>
 ///
-/// <para><b>Rows are built from <see cref="Tunables.All"/></b>, grouped by section in registry
+/// <para><b>Rows are built from <see cref="Tweakables.All"/></b>, grouped by section in registry
 /// order, so a value added there appears here with no XAML. Each edit writes straight through
-/// <see cref="Tunables.Set"/>, which clamps and saves, so there is nothing to apply. A changed
+/// <see cref="Tweakables.Set"/>, which clamps and saves, so there is nothing to apply. A changed
 /// value says so beside its label, and its reset button is live only while it differs.</para>
 /// </summary>
 public sealed partial class SettingsOverlay
@@ -25,7 +25,7 @@ public sealed partial class SettingsOverlay
     private static bool AdvancedRevealed => _advancedClicks >= ClicksToRevealAdvanced;
     private static bool _advancedHidden;
 
-    private bool _suppressTunableEvents;
+    private bool _suppressTweakableEvents;
 
     private void ShowAdvancedButton_Click(object sender, RoutedEventArgs e)
     {
@@ -49,31 +49,34 @@ public sealed partial class SettingsOverlay
 
         var visible = AdvancedRevealed && !_advancedHidden;
         AdvancedPanel.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-        if (visible) BuildTunableRows();
+        if (visible) BuildTweakableRows();
     }
 
-    private void BuildTunableRows()
+    private void BuildTweakableRows()
     {
-        _suppressTunableEvents = true;
+        _suppressTweakableEvents = true;
         try
         {
-            TunableRows.Children.Clear();
-            foreach (var group in Tunables.All.GroupBy(t => t.Section))
+            TweakableRows.Children.Clear();
+            foreach (var group in Tweakables.All.GroupBy(t => t.Section))
             {
+                // A rule between groups; the first sits right under the section header.
+                if (TweakableRows.Children.Count > 0)
+                    TweakableRows.Children.Add(new Border { Style = (Style)Resources["SettingsSeparatorStyle"] });
                 var section = new StackPanel { Spacing = 10 };
                 section.Children.Add(new TextBlock { Text = group.Key, Style = (Style)Resources["SettingsItemLabelStyle"] });
-                foreach (var tunable in group)
-                    section.Children.Add(BuildTunableRow(tunable));
-                TunableRows.Children.Add(section);
+                foreach (var tweakable in group)
+                    section.Children.Add(BuildTweakableRow(tweakable));
+                TweakableRows.Children.Add(section);
             }
         }
         finally
         {
-            _suppressTunableEvents = false;
+            _suppressTweakableEvents = false;
         }
     }
 
-    private Grid BuildTunableRow(Tunable tunable)
+    private Grid BuildTweakableRow(Tweakable tweakable)
     {
         var grid = new Grid { ColumnSpacing = 6 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -85,18 +88,18 @@ public sealed partial class SettingsOverlay
             Text = "changed",
             Style = (Style)Resources["SettingsHintTextStyle"],
             VerticalAlignment = VerticalAlignment.Bottom,
-            Visibility = tunable.IsModified ? Visibility.Visible : Visibility.Collapsed,
+            Visibility = tweakable.IsModified ? Visibility.Visible : Visibility.Collapsed,
         };
         var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-        title.Children.Add(new TextBlock { Text = tunable.Label, FontSize = 13, TextWrapping = TextWrapping.Wrap, IsTextScaleFactorEnabled = false });
+        title.Children.Add(new TextBlock { Text = tweakable.Label, FontSize = 13, TextWrapping = TextWrapping.Wrap, IsTextScaleFactorEnabled = false });
         title.Children.Add(changed);
 
         // The description is the label's tooltip, like every other setting in the panel. The
         // transparent background lets the whole label area take the hover; the box and the reset
         // button carry tooltips of their own.
-        var description = tunable.Description
-            + $" Built-in: {Tunables.Format(tunable, tunable.Default)}."
-            + (tunable.NeedsRestart ? " Takes effect after the app restarts." : "");
+        var description = tweakable.Description
+            + $" Built-in: {Tweakables.Format(tweakable, tweakable.Default)}."
+            + (tweakable.NeedsRestart ? " Takes effect after the app restarts." : "");
         var text = new Grid { VerticalAlignment = VerticalAlignment.Stretch, Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent) };
         title.VerticalAlignment = VerticalAlignment.Center;
         text.Children.Add(title);
@@ -105,11 +108,11 @@ public sealed partial class SettingsOverlay
 
         var box = new NumberBox
         {
-            Minimum = tunable.Min,
-            Maximum = tunable.Max,
-            Value = tunable.Value,
-            SmallChange = tunable.IsInteger ? 1 : StepFor(tunable),
-            LargeChange = tunable.IsInteger ? Math.Max(1, Math.Round((tunable.Max - tunable.Min) / 10)) : StepFor(tunable) * 10,
+            Minimum = tweakable.Min,
+            Maximum = tweakable.Max,
+            Value = tweakable.Value,
+            SmallChange = tweakable.IsInteger ? 1 : StepFor(tweakable),
+            LargeChange = tweakable.IsInteger ? Math.Max(1, Math.Round((tweakable.Max - tweakable.Min) / 10)) : StepFor(tweakable) * 10,
             Width = 112,
             SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact,
             ValidationMode = NumberBoxValidationMode.InvalidInputOverwritten,
@@ -118,7 +121,7 @@ public sealed partial class SettingsOverlay
             Translation = new System.Numerics.Vector3(0, 0, 24),
             Shadow = new Microsoft.UI.Xaml.Media.ThemeShadow(),
         };
-        ToolTipService.SetToolTip(box, $"{Tunables.Format(tunable, tunable.Min)} to {Tunables.Format(tunable, tunable.Max)}");
+        ToolTipService.SetToolTip(box, $"{Tweakables.Format(tweakable, tweakable.Min)} to {Tweakables.Format(tweakable, tweakable.Max)}");
         Grid.SetColumn(box, 1);
         grid.Children.Add(box);
 
@@ -127,34 +130,34 @@ public sealed partial class SettingsOverlay
             Content = new FontIcon { Glyph = "", FontSize = 13 },
             Padding = new Thickness(8, 6, 8, 6),
             VerticalAlignment = VerticalAlignment.Center,
-            IsEnabled = tunable.IsModified,
+            IsEnabled = tweakable.IsModified,
         };
         if (Application.Current.Resources.TryGetValue("SubtleButtonStyle", out var subtle) && subtle is Style style)
             reset.Style = style;
-        ToolTipService.SetToolTip(reset, $"Put back the built-in {Tunables.Format(tunable, tunable.Default)}.");
+        ToolTipService.SetToolTip(reset, $"Put back the built-in {Tweakables.Format(tweakable, tweakable.Default)}.");
         Grid.SetColumn(reset, 2);
         grid.Children.Add(reset);
 
         void Reflect()
         {
-            changed.Visibility = tunable.IsModified ? Visibility.Visible : Visibility.Collapsed;
-            reset.IsEnabled = tunable.IsModified;
+            changed.Visibility = tweakable.IsModified ? Visibility.Visible : Visibility.Collapsed;
+            reset.IsEnabled = tweakable.IsModified;
         }
 
         box.ValueChanged += (_, args) =>
         {
-            if (_suppressTunableEvents) return;
+            if (_suppressTweakableEvents) return;
             // NaN is what a NumberBox holds while its text is empty; that is no value at all, not zero.
             if (double.IsNaN(args.NewValue)) return;
-            Tunables.Set(tunable, args.NewValue);
+            Tweakables.Set(tweakable, args.NewValue);
             Reflect();
         };
         reset.Click += (_, _) =>
         {
-            Tunables.Reset(tunable);
-            _suppressTunableEvents = true;
-            box.Value = tunable.Value;
-            _suppressTunableEvents = false;
+            Tweakables.Reset(tweakable);
+            _suppressTweakableEvents = true;
+            box.Value = tweakable.Value;
+            _suppressTweakableEvents = false;
             Reflect();
         };
 
@@ -162,16 +165,16 @@ public sealed partial class SettingsOverlay
     }
 
     /// <summary>A spin step that moves a value visibly without taking dozens of clicks across its range.</summary>
-    private static double StepFor(Tunable t)
+    private static double StepFor(Tweakable t)
     {
         var span = t.Max - t.Min;
         return span <= 1 ? 0.01 : span <= 10 ? 0.05 : span <= 50 ? 0.5 : 1;
     }
 
-    private void ResetTunablesButton_Click(object sender, RoutedEventArgs e)
+    private void ResetTweakablesButton_Click(object sender, RoutedEventArgs e)
     {
-        Tunables.ResetAll();
-        BuildTunableRows();
+        Tweakables.ResetAll();
+        BuildTweakableRows();
         MainWindow.Log("Every internal value is back to its built-in setting.", MainWindow.LogLevel.Reset);
         _ = _host?.BlinkingLamp(true, true, 0.0);
     }
