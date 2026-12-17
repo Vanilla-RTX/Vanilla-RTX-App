@@ -174,7 +174,7 @@ public static class Tunables
         60, 10, 600, integer: true);
     public static readonly Tunable PackIndexCooldownMinutes = Add("updates.index_cooldown_minutes", Network,
         "Re-check pack releases after (min)", "How long Get latest RTX packs reuses what it last learned about the latest releases. Installing always checks.",
-        10, 5, 1440, integer: true, restart: true);
+        5, 5, 1440, integer: true, restart: true);
     public static readonly Tunable LaunchCloseTimeoutSeconds = Add("launch.close_timeout_seconds", Network,
         "Wait for the game to close (s)", "With Try to close the game turned on, how long a launch waits for the old game to exit before going ahead.",
         5, 1, 60, integer: true);
