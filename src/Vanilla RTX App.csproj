@@ -58,7 +58,7 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
-    <PackageReference Include="WinUIEx" Version="2.9.3" />
+    <PackageReference Include="WinUIEx" Version="2.10.0" />
   </ItemGroup>
   <ItemGroup>
     <TrimmerRootAssembly Include="Magick.NET-Q16-AnyCPU" />
