@@ -46,7 +46,7 @@ The Vanilla RTX App ensures ray tracing is accessible and frictionless to new an
 
 <!-- Second Cover Image -->
 <p align="center">
-  <img alt="vanilla-rtx-app-cover" src="https://github.com/user-attachments/assets/64882d50-a751-4e6b-a46d-5becb9fe190a" />
+  <img alt="vanilla-rtx-app-cover" src=".github/assets/vanilla-rtx-app-store-ui-images-1.jpg" />
 </p>
 
 # Quick start
@@ -72,7 +72,9 @@ Features fall into two groups by what they touch:
 
 > The app finds both Minecraft installations and their user data on its own. If it can't, see [Troubleshooting](#troubleshooting), or set them yourself in [Settings](#settings).
 
-<img alt="Vanilla RTX App UI Images" src="https://github.com/user-attachments/assets/fe39284b-4275-4fb6-9339-26dec8057e5b" />
+<p align="center">
+  <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-2.jpg" />
+</p>
 
 ## Title bar
 
@@ -103,7 +105,9 @@ The **Preview** toggle points the whole app at Minecraft Preview instead of the 
 
 Installs, updates and reinstalls the three Vanilla RTX packs and their add-ons, straight from the latest releases of the [Vanilla RTX](https://github.com/vanilla-rtx/Vanilla-RTX) and [Vanilla RTX Extras](https://github.com/Vanilla-RTX/Vanilla-RTX-Extras) repositories.
 
-<img alt="Vanilla RTX App UI Images" src="https://github.com/user-attachments/assets/a5aa871a-468e-4bfc-9c58-d7283e25b58e" />
+<p align="center">
+  <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-3.jpg" />
+</p>
 
 - **[Vanilla RTX](https://www.curseforge.com/minecraft-bedrock/texture-packs/vanilla-rtx)** - the default ray-traced look, covering everything, uses 16x heightmaps.
 - **[Vanilla RTX Normals](https://www.curseforge.com/minecraft-bedrock/texture-packs/truly-vanilla-rtx)** - features handcrafted 16x normal maps instead, which simulate curvature by defining the direction each pixel in the texture is facing.
@@ -156,7 +160,9 @@ The Tuner adjusts the look of Vanilla RTX, or any other ray-traced or Vibrant Vi
 
 **Tuning changes a pack's files permanently, and each pass stacks on the one before.** For Vanilla RTX, going back is one click: Reinstall it from [Get latest RTX packs](#get-latest-rtx-packs). For anything else, export it first so you have a copy to re-import.
 
-<img alt="Vanilla RTX UI Screenshots" src="https://github.com/user-attachments/assets/3daab14b-12f5-4a14-8a5a-34c8dc8d2aad" />
+<p align="center">
+  <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-4.jpg" />
+</p>
 
 ## Choosing what to tune
 
@@ -241,8 +247,9 @@ RTX Reactor used to be an independent premium project, but it is now free to use
 
 Installs shader mods - replacements for Minecraft RTX's own shaders that change how ray tracing looks. It offers two: **Supervanilla RTX**, and presets of [BetterRTX](https://bedrock.graphics), an unofficial third-party mod. The first time you open it you'll see a notice about where these files come from; accept it to continue.
 
-<img alt="Vanilla RTX App UI Images" src="https://github.com/user-attachments/assets/022acfe7-6b5e-4135-a11d-acfaea4d9f11" />
-
+<p align="center">
+  <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-5.jpg" />
+</p>
 The list has three sections:
 
 - **Default** - **Default RTX**, a backup of your game's own shader files. Click it to roll back to the unmodded look at any time.
@@ -279,6 +286,10 @@ It's a safety net, not a guarantee:
 # DLSS swapper
 
 Keeps your collection of DLSS versions and swaps the one Minecraft uses.
+
+<p align="center">
+  <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-6.jpg" />
+</p>
 
 - The version your game has now is added to the collection automatically, so you can always go back to it. It's highlighted in the list.
 - Click any version to swap to it.
@@ -356,7 +367,7 @@ Two links launch the game without opening the app, handy as desktop shortcuts:
 | `vanillartx://launchminecraftrtx` | Launches Minecraft with your launch options, like [Launch Minecraft RTX](#launch-minecraft-rtx). |
 | `vanillartx://launchminecraftrtxpreview` | The same, for Minecraft Preview. |
 
-If something goes wrong - the game's user data can't be found, say - the app opens to tell you why.
+If something goes wrong - say, the game's user data can't be found - the app opens to tell you why.
 
 # Settings
 
@@ -376,7 +387,7 @@ Where Minecraft and Minecraft Preview are installed, and where each keeps your w
 The `options.txt` settings written before [Launch Minecraft RTX](#launch-minecraft-rtx) starts the game. Edit a value, **Add option** for any other setting, or remove a row to leave that setting as the game has it. **Defaults** puts the original three back. **Try to close the game if already open** closes the game first, for when it keeps running after you close it and won't launch again.
 > For example, add `raytracing_viewdistance` to go past the 24 chunk ray tracing view distance cap. Minecraft sometimes reverts its settings, so launching through the app makes sure yours are applied every time.
 
-**Activate packs on launch** (off by default) activates a list of packs in every account each time the game is launched. It starts with the three Vanilla RTX packs. **Add pack** adds any installed pack at the top, and dragging rows (or the arrows) sets the order - the top pack takes priority. Only the highest Vanilla RTX pack you have installed is activated, since they don't stack, so you can keep all three listed. Faded rows won't be activated, and say why. For a pack with subpacks you can pick which one activates; add-ons like Glowing Ores can **Match base pack** to follow the Vanilla RTX pack being activated. Packs you activated yourself stay active, beneath the list - or above it, with **Place above already-activated packs** turned off.
+**Activate packs on launch** (off by default) activates a list of packs in every account each time the game is launched. For a pack with subpacks you can pick which one activates; add-ons like Glowing Ores can **Match base pack** to follow the Vanilla RTX pack being activated. Packs you activated yourself stay active, beneath the list or above it, decided by **Place above already-activated packs**.
 
 #### Maintenance
 
@@ -402,9 +413,9 @@ For almost everyone the app finds both on its own. If it doesn't, it guides you 
 
 **User data:** this folder only exists once you've played the game at least once. If it can't be found, the **Select other packs** button turns into a highlighted **Locate user data** button. Click it and pick the `Minecraft Bedrock` folder (or `Minecraft Bedrock Preview`), the one with a `Users` folder inside, usually under `%appdata%`. If it isn't there, an unofficial launcher may keep it elsewhere. You can also set it in Settings, under **Game user data**. Pack selection, tuning, installing, importing, exporting, RTX Reactor and launching all need this.
 
-### The game doesn't start after Launch Minecraft RTX
+### The game doesn't start after Launch(ing) Minecraft RTX
 
-Your computer may be missing the link Minecraft uses to be launched. Start the game yourself - the settings were most likely already written, which is the part that matters.
+Your computer may be missing the link Minecraft uses to be launched. Just start the game yourself, because the settings are likely already written, which is the part that matters.
 
 ### Minecraft crashes after installing a shader preset
 
