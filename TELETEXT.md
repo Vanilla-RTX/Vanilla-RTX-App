@@ -7,10 +7,10 @@ Maybe you'll find your name here next time!?
 # LogAnnouncements
 
 ### PSA 1
-❄️ Vanilla RTX will cover Minecraft's Deep Freeze update later this month.
+❄️ Initial Minecraft's Deep Freeze update has arrived! Have fun!
 
 ### PSA 1 [minver:"4.0.0.0"] 
-📢 In the latest 1.27.0.20 Preview, DLSS is broken! Resizing the window while in-game fixes it.
+📢 In Minecraft 1.27.0.20 Preview and newer, DLSS is broken! Resizing the window while in-game fixes it.
 > Vote for MCPE-244706, link is in the bug-tracking menu, access it from app's title bar, top-left.
 
 # PackUpdateInfo
@@ -21,11 +21,9 @@ You can now view the changelogs for every update, including new ones as they arr
 
 
 # PackUpdateExtraInfo
-Other optional Vanilla RTX Add-Ons and Extensions aren't managed by app and can be downloaded and imported manually, they must be activated above one of the three primary Vanilla RTX resource packs in-game. Their limited scope makes them usually forward-compatible.
-## [cd:"9999999"] [glyph:"E81C"] Update Notice
-All Vanilla RTX Add-Ons and Extensions have been refreshed for the release of Supervanilla RTX. (07/11/2026)
-It is time to update (if you haven't already!) Simply hover their images, and click their names to be taken to their respective CurseForge download pages.
-*You can also download all additional packs related to Vanilla RTX as a single bundle from [github.com/vanilla-rtx/Vanilla-RTX-Extras](https://github.com/vanilla-rtx/Vanilla-RTX-Extras).*
+
+### Update Notice
+FYI, Vanilla RTX Extras are delivered from [github.com/vanilla-rtx/Vanilla-RTX-Extras](https://github.com/vanilla-rtx/Vanilla-RTX-Extras).
 
 # ShaderModsInfo
 ## [glyph:"E7BA"] [cd:"9999999"] Guide Text
