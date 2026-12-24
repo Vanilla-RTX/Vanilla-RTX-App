@@ -14,7 +14,7 @@ namespace Vanilla_RTX_App.Core.Overlays;
 
 /// <summary>
 /// Drag-to-reorder for a short vertical list, where the row itself is what moves: it lifts off the
-/// surface with a border and a shadow, follows the pointer up and down only, the other rows slide
+/// surface with a shadow, follows the pointer up and down only, the other rows slide
 /// out of its way, and it settles back into the surface when let go.
 ///
 /// <para><b>Why this exists beside ListView's own reordering:</b> that one is an OS drag-and-drop,

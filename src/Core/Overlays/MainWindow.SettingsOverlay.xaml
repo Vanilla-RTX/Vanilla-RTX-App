@@ -170,30 +170,22 @@
         <Border x:Name="PanelSurface"
                 Grid.Column="0"
                 HorizontalAlignment="Stretch"
-                Opacity="0"
-                Translation="0,0,64">
-            <!-- A RenderTransform rather than the composition Translation this Border
-                 already carries: that property is spoken for by the Z offset the ThemeShadow
-                 below needs, and the two compose without either having to know about the
-                 other. -->
+                Background="Transparent"
+                Opacity="0">
+            <!-- No background of its own: everything behind the panel is clipped away along its
+                 edge as it slides (see ClipBehind), which leaves the window's desktop acrylic.
+                 An AcrylicBrush here would blur the app's own content into a flat grey. -->
             <Border.RenderTransform>
                 <TranslateTransform x:Name="PanelSlide" />
             </Border.RenderTransform>
-            <Border.Background>
-                <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                              TintOpacity="0.9"
-                              TintLuminosityOpacity="0.9"
-                              FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-            </Border.Background>
-            <Border.Shadow>
-                <ThemeShadow />
-            </Border.Shadow>
 
             <Grid>
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto"
-                              Padding="18,0,30,0">
+                              VerticalScrollBarVisibility="Auto">
+                    <!-- The side padding is on the content, not the ScrollViewer, which clips at
+                         its own padding and would cut off the shadows of everything touching it. -->
                     <StackPanel Spacing="14"
+                                Padding="18,0,30,0"
                                 Tapped="PanelBody_Tapped">
 
                         <!-- ═══ Appearance ═══════════════════════════════════════════════

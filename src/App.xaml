@@ -61,15 +61,12 @@
                 <Setter Property="BorderBrush"
                         Value="{ThemeResource CardStrokeColorDefaultBrush}" />
             </Style>
-            <!-- A row lifted by RowReorder. Opaque, unlike a card: other rows pass underneath it. -->
+            <!-- A row lifted by RowReorder. Opaque, unlike a card: other rows pass underneath it.
+                 No border: the shadow and the button-like fill are what lift it. -->
             <Style x:Key="ThemedLiftedRowStyle"
                    TargetType="Border">
                 <Setter Property="Background"
-                        Value="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}" />
-                <Setter Property="BorderBrush"
-                        Value="{ThemeResource SurfaceStrokeColorDefaultBrush}" />
-                <Setter Property="BorderThickness"
-                        Value="1" />
+                        Value="{ThemeResource SolidBackgroundFillColorQuinaryBrush}" />
                 <Setter Property="CornerRadius"
                         Value="6" />
             </Style>
