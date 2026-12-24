@@ -456,7 +456,7 @@
                         </StackPanel>
 
                         <StackPanel Spacing="4">
-                            <TextBlock Text="Minecraft User Data Preview"
+                            <TextBlock Text="Minecraft User Data (Preview)"
                                        Style="{StaticResource SettingsItemLabelStyle}" />
                             <Grid CornerRadius="6,4,4,6"
                                   Translation="0,0,32">
@@ -994,13 +994,13 @@
                             <HyperlinkButton x:Name="KoFiLink"
                                              Grid.Column="1"
                                              Grid.Row="1"
-                                             Content="Support the developer (Ko-Fi)"
+                                             Content="Support the developer (Ko-fi)"
                                              HorizontalAlignment="Center"
                                              Padding="6,2,6,2"
                                              FontWeight="Medium"
                                              Click="KoFiLink_Click"
                                              IsTextScaleFactorEnabled="False"
-                                             ToolTipService.ToolTip="Buy the developer some coffee - Vanilla RTX is free and continued, help keep it that way!" />
+                                             ToolTipService.ToolTip="Buy the developer some coffee - Vanilla RTX is free and still being developed. Help keep it that way!" />
                         </Grid>
 
                         <TextBlock x:Name="CreditsText"

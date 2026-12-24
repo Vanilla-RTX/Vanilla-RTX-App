@@ -7,11 +7,11 @@ Maybe you'll find your name here next time!?
 # LogAnnouncements
 
 ### PSA 1
-❄️ Initial Minecraft's Deep Freeze update has arrived! Have fun!
+❄️ Initial support for Minecraft's Deep Freeze update has arrived! Have fun!
 
 ### PSA 1 [minver:"4.0.0.0"] 
 📢 In Minecraft 1.27.0.20 Preview and newer, DLSS is broken! Resizing the window while in-game fixes it.
-> Vote for MCPE-244706, link is in the bug-tracking menu, access it from app's title bar, top-left.
+> Vote for MCPE-244706: the link is in the bug-tracking menu, at the top left of the app's title bar.
 
 # PackUpdateInfo
 ### Known Issue
@@ -30,7 +30,7 @@ FYI, Vanilla RTX Extras are delivered from [github.com/vanilla-rtx/Vanilla-RTX-E
 Resource packs other than `Vanilla RTX` and `Vanilla RTX Normals` (and their Add-Ons/Extras) are not guaranteed to work correctly with Supervanilla RTX (third-party packs must adhere to [creator docs](https://vanillartx.net/supervanilla-rtx-docs)).
 
 # LutManagerInfo 
-Look up tables provide a simple way to improve or further customize Minecraft RTX, which works across all game versions reliably and without a performance hit as opposed to heavier modifications such as BetterRTX. Select from the list of available presets and hit install. You can always revert back to defaults by installing the default preset.
+Look-up tables provide a simple way to improve or further customize Minecraft RTX, which works across all game versions reliably and without a performance hit as opposed to heavier modifications such as BetterRTX. Select from the list of available presets and hit install. You can always revert back to defaults by installing the default preset.
 ## [glyph:"E7BA"] [cd:"40000"] Warning
 Shader mod compatibility: this feature will not work with a BetterRTX preset installed. Use Supervanilla RTX or Defaults if you want to use a LUT preset to switch things up.
 

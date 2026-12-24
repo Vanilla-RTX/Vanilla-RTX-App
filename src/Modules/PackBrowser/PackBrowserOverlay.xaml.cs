@@ -245,8 +245,8 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
             {
                 EmptyStatePanel.Visibility = Visibility.Visible;
                 EmptyStateText.Text = EnvironmentVariables.Persistent.IsTargetingPreview
-                    ? "No packs found in Minecraft Preview data directory."
-                    : "No packs found in Minecraft data directory.";
+                    ? "No packs found in the Minecraft Preview data directory."
+                    : "No packs found in the Minecraft data directory.";
                 RebuildSelectAllDropdown();
                 return;
             }

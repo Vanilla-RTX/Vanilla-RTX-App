@@ -191,7 +191,7 @@
                         IsTextScaleFactorEnabled="False"
                         Translation="0,0,32"
                         CornerRadius="0"
-                        Content="I have read and agreed to the terms and conditions of RTX Reactor"
+                        Content="I have read and agree to the terms and conditions of RTX Reactor"
                         Click="AgreeButton_Click">
                     <Button.Shadow>
                         <ThemeShadow x:Name="AgreeShadow" />
@@ -350,7 +350,7 @@
                                                                 ToolTipService.ToolTip="None: all textures will appear flat.
                                                                 &#x0a;Automatic: automatically picks between Normal map and Heightmap depending on texture resolution.
                                                                 &#x0a;Normal map: fakes depth on textures by defining how light bounces off of each individual pixel on textures + Parallax Occlusion Mapping data when supported.
-                                                                &#x0a;Heightmap: uses height information to create depth perception on textures specifically for low resolution textures (Recommended only for texture packs lower than 32x).">
+                                                                &#x0a;Heightmap: uses height information to create depth perception on textures specifically for low-resolution textures (recommended only for texture packs that are 32x or lower).">
                                                     <DropDownButton.Flyout>
                                                         <MenuFlyout Placement="Bottom" />
                                                     </DropDownButton.Flyout>
@@ -362,8 +362,8 @@
                                                           IsOn="True"
                                                           Margin="0,4,0,0"
                                                           IsTextScaleFactorEnabled="False"
-                                                          ToolTipService.ToolTip="Adds detailed per-biome fog settings to packs provided by Vanilla RTX, this may override their existing per-biome configurations.
-                                                          &#x0a;&#x0a;This is generally recommended for most packs, otherwise there likely won't be any fog, light shafts or other unique atmospheric treats across biomes such as different water colors." />
+                                                          ToolTipService.ToolTip="Adds Vanilla RTX's detailed per-biome fog settings to packs. This may override their existing per-biome configurations.
+                                                          &#x0a;&#x0a;This is generally recommended for most packs, otherwise there likely won't be any fog, light shafts or other unique atmospheric traits across biomes, such as different water colors." />
 
                                             <ToggleSwitch x:Name="DeleteOriginalToggle"
                                                           Header="Uninstall the original pack"
@@ -371,7 +371,7 @@
                                                           Margin="0,-8,0,0"
                                                           IsTextScaleFactorEnabled="False"
                                                           ToolTipService.ToolTip="Deletes each pack from your installed packs once its RTX version is finished and installed.
-                                                          &#x0a;&#x0a;Nothing is deleted if generation fails or is otherwise stopped mid operation." />
+                                                          &#x0a;&#x0a;Nothing is deleted if generation fails or is otherwise stopped mid-operation." />
                                         </StackPanel>
 
                                         <!-- ── Bevel: light rule then dark rule, the same pairing
@@ -617,7 +617,7 @@
                                                 ToolTipService.ToolTip="Opens ko-fi.com/cubeir in your default browser.">
                                             <StackPanel Orientation="Horizontal"
                                                         Spacing="8">
-                                                <TextBlock Text="Become an Insider on Ko-Fi"
+                                                <TextBlock Text="Become an Insider on Ko-fi"
                                                            IsTextScaleFactorEnabled="False"
                                                            FontWeight="Medium"/>
                                             </StackPanel>

@@ -471,7 +471,7 @@ public sealed partial class MainWindow : Window
             // Warning if MC is running
             if (Helpers.IsMinecraftRunning() && RuntimeFlags.Set("Has_Told_User_To_Close_The_Game"))
             {
-                Log($"Please close Minecraft while using the app. Once finished, launch the game using {LaunchButtonText.Text} button.", LogLevel.Warning);
+                Log($"Please close Minecraft while using the app. Once finished, launch the game using the {LaunchButtonText.Text} button.", LogLevel.Warning);
             }
 
 
@@ -679,15 +679,15 @@ public sealed partial class MainWindow : Window
 
         if (!_requiredUpdateAccepted)
         {
-            Log("An important app update is waiting in the Microsoft Store. Installing it is strongly recommended, older versions may run into issues.", LogLevel.Warning);
+            Log("An important app update is waiting in the Microsoft Store. Installing it is strongly recommended - older versions may run into issues.", LogLevel.Warning);
             return;
         }
 
-        Log("Installing the app update through the Microsoft Store, the app will reopen when it's done...", LogLevel.Informational);
+        Log("Installing the app update through the Microsoft Store. The app will reopen when it's done...", LogLevel.Informational);
         SaveSettings();
         if (!await StoreServices.InstallUpdatesAsync(updates))
         {
-            Log("The update didn't install from here, opening its Microsoft Store page instead.", LogLevel.Warning);
+            Log("The update didn't install from here - opening its Microsoft Store page instead.", LogLevel.Warning);
             await StoreServices.OpenStorePageAsync();
         }
     }
@@ -956,14 +956,14 @@ public sealed partial class MainWindow : Window
         _ = BlinkingLamp(true, true, 1.0, 0.05);
 
         if (RuntimeFlags.Set("Lamp_Hint_Given?"))
-            Log("Hold shift and the lamp to launch PBR Alchemist, or Ctrl+Alt click it to open a chess minigame!", LogLevel.VanillaRTX);
+            Log("Shift-click the lamp to open PBR Alchemist, or Ctrl+Alt-click it to open a chess minigame!", LogLevel.VanillaRTX);
 
         lampSecretMessageCounter++;
         if (lampSecretMessageCounter > (DateTime.Now.Year - 2005)) // it amounts to having to click 1 more time every year, starting in 2026, 21 times
         {
             if (RuntimeFlags.Set("Has_said_the_Thing_about_Debug_Logs_something_2"))
             {
-                Log("What? you're expecting some kind of hidden message?? Believe me I've crammed enough of those throughout the app already.", LogLevel.VanillaRTX);
+                Log("What? You're expecting some kind of hidden message?? Believe me, I've crammed enough of those throughout the app already.", LogLevel.VanillaRTX);
                 Task.Run(async () =>
                 {
                     await Task.Delay(5666);
@@ -977,14 +977,14 @@ public sealed partial class MainWindow : Window
                     await Task.Delay(delay: TimeSpan.FromHours(7));
                     Log("This was Cubeir, creator of Vanilla RTX, this app, and everything else around it...", LogLevel.VanillaRTX);
                     await Task.Delay(2718);
-                    Log("If people knew the amount of love, effort, time I had to put in and the difficulties I had to push through to keep this up, maybe they'd appreciate it.. just a tiny bit more", LogLevel.Error);
+                    Log("If people knew the amount of love, effort, and time I had to put in and the difficulties I had to push through to keep this up, maybe they'd appreciate it... just a tiny bit more", LogLevel.Error);
                     await Task.Delay(2718);
-                    Log("Despite everything, I continued; Out of necessity. Never wavered. That is how good things are made after all!", LogLevel.Warning);
+                    Log("Despite everything, I continued, out of necessity. Never wavered. That is how good things are made after all!", LogLevel.Warning);
 
                     int iteration = 0;
                     var rng = Random.Shared;
-                    string[] baseMsgs = { "If people knew the amount of love, effort, time I had to put in and the difficulties I had to push through to keep this up, maybe they'd appreciate it.. just a tiny bit more",
-                                             "Despite everything, I continued; Out of necessity. Never wavered. That is how good things are made after all!" };
+                    string[] baseMsgs = { "If people knew the amount of love, effort, and time I had to put in and the difficulties I had to push through to keep this up, maybe they'd appreciate it... just a tiny bit more",
+                                             "Despite everything, I continued, out of necessity. Never wavered. That is how good things are made after all!" };
                     LogLevel[] levels = { LogLevel.Warning, LogLevel.Error, LogLevel.Teletext, LogLevel.Lengthy };
                     string[] spookyEmojis = { "👁️" };
 
@@ -1332,7 +1332,7 @@ public sealed partial class MainWindow : Window
         var editionName = MinecraftUserDataLocator.GetVersionDisplayName(targetingPreview);
         var lead = outdatedCount > 1 ? "Vanilla RTX updates are" : "A Vanilla RTX update is";
 
-        Log($"{lead} available for {editionName}, check the '{menuName}' menu.", LogLevel.Package);
+        Log($"{lead} available for {editionName} - check the '{menuName}' menu.", LogLevel.Package);
     }
 
 
@@ -1490,13 +1490,13 @@ public sealed partial class MainWindow : Window
         {
             rejection ??= "That folder isn't a Minecraft user data folder.";
             Log($"That isn't a valid {versionName} data folder: {rejection} " +
-                $"Please select the folder named \"{expectedName}\", it should be the one that contains a \"Users\" subfolder.",
+                $"Please select the folder named \"{expectedName}\" - it should be the one that contains a \"Users\" subfolder.",
                 LogLevel.Error);
             return LocationPick.Rejected(rejection);
         }
 
         Log($"{versionName} data folder set: {acceptedPath}\n\n" +
-            $"💾 The app is going to remember this location, you can now continue to use features that relied on user data.\n" +
+            $"💾 The app is going to remember this location. You can now continue to use features that relied on user data.\n" +
             $"If you picked the wrong folder, you can change it again from Settings at any time.", LogLevel.Success);
 
         // Only the targeted edition drives this window's pack list and button states; setting
@@ -1519,7 +1519,7 @@ public sealed partial class MainWindow : Window
         {
             PackVM.SetLabelOverride(null);
             ToolTipService.SetToolTip(BrowsePacksButton,
-                "Select resource packs that you'd want to tune, export, or delete, you can also import more packs into Minecraft from this menu.");
+                "Select resource packs to tune, export, or delete. You can also import more packs into Minecraft from this menu.");
 
             BrowsePacksButton.Style = (Style)Application.Current.Resources["DefaultButtonStyle"];
             ApplyLocateUserDataColors(RightEdgeOfLocateButton.ActualTheme);
@@ -1535,14 +1535,14 @@ public sealed partial class MainWindow : Window
 
             PackVM.SetLabelOverride($"Locate {editionLabel} user data");
             ToolTipService.SetToolTip(BrowsePacksButton,
-                $"The app couldn't find {versionName} data folder automatically - click to locate it manually." +
+                $"The app couldn't find the {versionName} data folder automatically - click to locate it manually." +
                 $"\n\nYou can also set it, and the Preview one, from the Settings menu under Game user data.");
 
             BrowsePacksButton.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
             ApplyLocateUserDataColors(RightEdgeOfLocateButton.ActualTheme);
 
-            Log($"Couldn't find {versionName} user data folder automatically. Here's what to do:\n" +
-                $"Click \"Locate {editionLabel} user data\" button above, find and select the folder named \"{expectedFolderName}\" " +
+            Log($"Couldn't find the {versionName} user data folder automatically. Here's what to do:\n" +
+                $"Click the \"Locate {editionLabel} user data\" button above, then find and select the folder named \"{expectedFolderName}\" " +
                 $"- It's the one with a \"Users\" subfolder inside it.\n" +
                 $"If you don't have {versionName} installed, you can ignore this warning. Also make sure you've played the game at least once if you've installed or reinstalled recently.\n" +
                 $"Both editions' folders also live in the Settings menu, under Game user data - that's where to go if you pick the wrong one and want to change it again.",
@@ -1669,7 +1669,7 @@ public sealed partial class MainWindow : Window
 
         if (RuntimeFlags.Set("Said_Extra_Resetting_Information"))
         {
-            Log($"Note:\nThis does not restore the packs to their default state!\nTo reset packs back to original you can quickly reinstall the latest versions of Vanilla RTX using the '{UpdateVanillaRTXButtonText.Text}' button. Other packs will require manual reinstallation. Use Export to back them up and quickly reimport them as you need.", LogLevel.Informational);
+            Log($"Note:\nThis does not restore the packs to their default state!\nTo return packs to their original state, you can quickly reinstall the latest versions of Vanilla RTX using the '{UpdateVanillaRTXButtonText.Text}' button. Other packs will require manual reinstallation. Use Export to back them up and quickly reimport them as you need.", LogLevel.Informational);
         }
         Log("Tuning environment reset.", LogLevel.Reset);
     }
@@ -1698,7 +1698,7 @@ public sealed partial class MainWindow : Window
         else if (hadVanillaRTX)
             Log("Deselected all Vanilla RTX packs.", LogLevel.Cleaning);
         else
-            Log("You haven't selected any resource pack to clear.", LogLevel.Cleaning);
+            Log("You haven't selected any resource packs to clear.", LogLevel.Cleaning);
     }
 
     private async void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -1749,7 +1749,7 @@ public sealed partial class MainWindow : Window
         var result = await dialog.ShowAsync();
         if (result != ContentDialogResult.Primary)
         {
-            Log($"Deleting selected pack{(toDelete.Count > 1 ? "s" : string.Empty)} was cancelled by user.", LogLevel.Warning);
+            Log($"Deleting the selected pack{(toDelete.Count > 1 ? "s" : string.Empty)} was cancelled.", LogLevel.Warning);
             return;
         }
 
@@ -1936,7 +1936,7 @@ public sealed partial class MainWindow : Window
         ];
 
         if (Helpers.IsMinecraftRunning() && RuntimeFlags.Set("Has_Told_User_To_Close_The_Game"))
-            Log($"Please close Minecraft while using the app. Once finished, launch the game using {LaunchButtonText.Text} button.", LogLevel.Warning);
+            Log($"Please close Minecraft while using the app. Once finished, launch the game using the {LaunchButtonText.Text} button.", LogLevel.Warning);
 
         string OriginalTooltip = (string)ToolTipService.GetToolTip(TuneSelectionButton);
 
@@ -2018,7 +2018,7 @@ public sealed partial class MainWindow : Window
 
         if (Helpers.IsMinecraftRunning() && RuntimeFlags.Set("Has_Told_User_To_Close_The_Game"))
         {
-            Log($"Please close Minecraft while using the app. Once finished, launch the game using {LaunchButtonText.Text} button.", LogLevel.Warning);
+            Log($"Please close Minecraft while using the app. Once finished, launch the game using the {LaunchButtonText.Text} button.", LogLevel.Warning);
         }
 
         OpenModule(() => new Modules.PackUpdater.PackUpdaterOverlay(this), ToDisable, _unused =>
@@ -2066,7 +2066,7 @@ public sealed partial class MainWindow : Window
         {
             if (RuntimeFlags.Set("Has Already Said the thing about what RTX Reactor does to packs in the button click menu"))
             {
-                Log($"RTX Reactor adds RTX support to regular texture packs, it works best on packs tagged as an `{PackBrowserOverlay.AlchitexCandidateTag}`.", LogLevel.Alchitex);
+                Log($"RTX Reactor adds RTX support to regular texture packs. It works best on packs tagged `{PackBrowserOverlay.AlchitexCandidateTag}`.", LogLevel.Alchitex);
             }
 #if DEBUG
             Log("No packs selected - opening RTX Reactor anyway (Debug build).", LogLevel.Alchitex);

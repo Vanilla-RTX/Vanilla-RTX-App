@@ -963,9 +963,9 @@ public sealed partial class SettingsOverlay : UserControl
         {
             var dialog = new ContentDialog
             {
-                Title = "You're about to completely wipe all of app's data.",
-                Content = $"This will delete all of application's data across your device, including Default RTX & LUT files which the app obtained from your actual game files!" +
-                $"\nAs such, you may be prompted to accept multiple admin privilege requests in order to let the app restore your game's default files before they're gone from app's data.",
+                Title = "You're about to completely wipe all of the app's data.",
+                Content = $"This will delete all of the app's data across your device, including Default RTX & LUT files, which the app obtained from your actual game files!" +
+                $"\nAs such, you may be prompted to accept multiple admin privilege requests in order to let the app restore your game's default files before they're gone from the app's data.",
                 PrimaryButtonText = "Confirm",
                 CloseButtonText = "Cancel",
                 DefaultButton = ContentDialogButton.Close,
@@ -976,7 +976,7 @@ public sealed partial class SettingsOverlay : UserControl
             var result = await dialog.ShowAsync();
             if (result != ContentDialogResult.Primary)
             {
-                MainWindow.Log("Wiping app's data was cancelled by user.", MainWindow.LogLevel.Warning);
+                MainWindow.Log("Wiping the app's data was cancelled.", MainWindow.LogLevel.Warning);
                 return;
             }
 
@@ -999,7 +999,7 @@ public sealed partial class SettingsOverlay : UserControl
     {
         try
         {
-            MainWindow.Log("Starting hard reset, this will wipe all of app's storage and temporary files...", MainWindow.LogLevel.Warning);
+            MainWindow.Log("Starting hard reset - this will wipe all of the app's storage and temporary files...", MainWindow.LogLevel.Warning);
             await Task.Delay(250);
 
             await GuardActivePresetsBeforeWipeAsync();

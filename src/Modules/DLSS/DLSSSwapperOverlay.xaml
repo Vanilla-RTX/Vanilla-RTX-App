@@ -31,7 +31,7 @@
                             Style="{ThemeResource AccentButtonStyle}"
                             Click="ManualSelectionButton_Click">
                         <StackPanel Spacing="10">
-                            <TextBlock Text="We couldn't auto-locate your game files using conventional tactics&#x0a;A system-wide scan is in progress, there is a high chance it will find your game given enough time."
+                            <TextBlock Text="We couldn't auto-locate your game files using conventional tactics.&#x0a;A system-wide scan is in progress. There is a high chance it will find your game given enough time."
                                        FontSize="14"
                                        TextAlignment="Center"
                                        FontWeight="Medium"
@@ -40,7 +40,7 @@
                         </StackPanel>
                     </Button>
                     <TextBlock x:Name="ManualSelectionText"
-                               Text="Taking far too long? Click above and manually navigate to the folder where the game is installed to, it should have a file called Minecraft.Windows.exe inside of it. You could do the same from the settings menu, but if you're still having trouble finding out where your game is installed to, join the Vanilla RTX Discord server and ask for help, or try to find out online."
+                               Text="Taking far too long? Click above and manually navigate to the folder where the game is installed. It should have a file called Minecraft.Windows.exe inside it. You can do the same from the Settings menu, but if you're still having trouble finding out where your game is installed, join the Vanilla RTX Discord server and ask for help, or try to find out online."
                                FontSize="13"
                                Opacity="0.75"
                                FontWeight="Normal"
@@ -192,7 +192,7 @@
                             DragEnter="AddDllButton_DragEnter"
                             DragLeave="AddDllButton_DragLeave"
                             Drop="AddDllButton_Drop"
-                            ToolTipService.ToolTip="Drag and drop or browse for a DLSS DLL file to add (.dll or .zip with the dlls)">
+                            ToolTipService.ToolTip="Drag and drop or browse for DLSS files to add (.dll, or a .zip containing them)">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="96" />
@@ -220,7 +220,7 @@
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            IsTextScaleFactorEnabled="False" />
-                                <TextBlock Text="Drag and drop or browse for a DLSS DLL file to add (.dll or .zip with the dlls)"
+                                <TextBlock Text="Drag and drop or browse for DLSS files to add (.dll, or a .zip containing them)"
                                            FontSize="12"
                                            Opacity="0.75"
                                            Margin="0,2,0,0"

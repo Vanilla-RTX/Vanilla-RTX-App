@@ -232,7 +232,7 @@ The packs you selected wait in a queue at the top and move across as they're wor
 ### Options
 
 - **Secondary PBR texture** - how surface depth is generated:
-  - **Automatic** (default) - heightmaps for low-resolution packs (below 32x), normal maps for everything else.
+  - **Automatic** (default) - heightmaps for low-resolution packs (32x and below), normal maps for everything else.
   - **Normal map** - works at any resolution.
   - **Heightmap** - best for low-resolution packs. Packs above 64x get normal maps anyway, because the game's heightmap effect becomes too thin to see.
   - **None (flat)** - no depth, only the metalness, emissive, roughness and subsurface scattering materials.
@@ -250,6 +250,7 @@ Installs shader mods - replacements for Minecraft RTX's own shaders that change 
 <p align="center">
   <img alt="vanilla-rtx-app-ui-images" src=".github/assets/vanilla-rtx-app-store-ui-images-5.jpg" />
 </p>
+
 The list has three sections:
 
 - **Default** - **Default RTX**, a backup of your game's own shader files. Click it to roll back to the unmodded look at any time.
@@ -305,7 +306,7 @@ A simpler, more reliable way to change how RTX looks, and one that keeps working
 Pick a preset from the dropdown to see a preview, then click **Install**.
 
 - **Default** - a backup of your game's own files. Always there to roll back to.
-- **Default (MCPE-138222 Fix)** - same as the default look, with a corrected sky texture (Fixes [MCPE-138222](https://bugs.mojang.com/browse/MCPE/issues/MCPE-138222))
+- **Default (MCPE-138222 Fix)** - same as the default look, with a corrected sky texture (fixes [MCPE-138222](https://bugs.mojang.com/browse/MCPE/issues/MCPE-138222)).
 - **Gamescom 2019 Demo V2** - looks closer to Minecraft RTX's early public demos; an alternative default.
 - **Gaming** - its own sky, water, underwater light and color grading.
 - **Inverted Day-Night Cycle** - day becomes night, and night becomes day.
@@ -385,7 +386,7 @@ Where Minecraft and Minecraft Preview are installed, and where each keeps your w
 #### Launch options
 
 The `options.txt` settings written before [Launch Minecraft RTX](#launch-minecraft-rtx) starts the game. Edit a value, **Add option** for any other setting, or remove a row to leave that setting as the game has it. **Defaults** puts the original three back. **Try to close the game if already open** closes the game first, for when it keeps running after you close it and won't launch again.
-> For example, add `raytracing_viewdistance` to go past the 24 chunk ray tracing view distance cap. Minecraft sometimes reverts its settings, so launching through the app makes sure yours are applied every time.
+> For example, add `raytracing_viewdistance` to go past the 24-chunk ray tracing view distance cap. Minecraft sometimes reverts its settings, so launching through the app makes sure yours are applied every time.
 
 **Activate packs on launch** (off by default) activates a list of packs in every account each time the game is launched. For a pack with subpacks you can pick which one activates; add-ons like Glowing Ores can **Match base pack** to follow the Vanilla RTX pack being activated. Packs you activated yourself stay active, beneath the list or above it, decided by **Place above already-activated packs**.
 
@@ -399,7 +400,7 @@ The `options.txt` settings written before [Launch Minecraft RTX](#launch-minecra
 **Show advanced settings** takes three clicks, on purpose: nothing in here is needed to use the app.
 
 - **Content sources** - the addresses behind Help, Bugs, the DLSS download page and the BetterRTX preset creator. Change one and that feature uses yours instead; emptying a box goes back to the built-in one. Help and Bugs need `.md` files.
-- **Internal values** - numbers the app normally decides for itself, mostly RTX Reactor's generation dials, plus a few timeouts. They can make generated packs worse, so change one at a time and compare. The arrow beside a value, or **Put every internal value back**, restores the built-in ones.
+- **Internal values** - numbers the app normally decides for itself, mostly RTX Reactor's generation dials, plus a few timeouts. They can make generated packs worse, so change one at a time and compare. The arrow beside a value, or **Reset every internal value back to default**, restores the built-in ones.
 
 At the very bottom are links to **[this repo](https://github.com/vanilla-rtx/Vanilla-RTX-App/)**, **[Discord](https://discord.gg/A4wv4wwYud)**, **Ko-fi** and the **[official website](https://vanillartx.net)**, and the list of Vanilla RTX Insiders - the supporters who make this project possible. **[Please consider joining them!](https://ko-fi.com/cubeir)**
 

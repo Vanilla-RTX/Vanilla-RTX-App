@@ -454,7 +454,7 @@ public class MinecraftLauncher
         }
         catch (Exception ex)
         {
-            messages.Add($"❗ Failed to remove readonly attribute [{ownerLabel}]: {ex.Message}");
+            messages.Add($"❗ Failed to remove read-only attribute [{ownerLabel}]: {ex.Message}");
             return (false, false, messages);
         }
 
@@ -586,14 +586,14 @@ public class MinecraftLauncher
         {
             allStatusMessages.Add($"Failed to launch {versionName}: {ex.Message}");
             if (anyModificationsMade)
-                allStatusMessages.Add("⚠️ Settings were updated successfully — you should now launch the game manually.");
+                allStatusMessages.Add("⚠️ Settings were updated successfully - you should now launch the game manually.");
             return false;
         }
         catch (Exception ex)
         {
             allStatusMessages.Add($"Unexpected error launching {versionName}: {ex.Message}");
             if (anyModificationsMade)
-                allStatusMessages.Add("⚠️ Settings were updated successfully — you should now launch the game manually.");
+                allStatusMessages.Add("⚠️ Settings were updated successfully - you should now launch the game manually.");
             return false;
         }
     }

@@ -286,7 +286,7 @@
                             CornerRadius="0"
                             FontSize="16"
                             Click="HelpButton_Click"
-                            ToolTipService.ToolTip="Open app's documentation and guide."
+                            ToolTipService.ToolTip="Open the app's documentation and guide."
                             IsTextScaleFactorEnabled="False" />
                 </Grid>
         </Border>
@@ -345,7 +345,7 @@
                         CornerRadius="6,0,0,6"
                         BorderThickness="0"
                         IsTextScaleFactorEnabled="False"
-                        ToolTipService.ToolTip="Select resource packs that you'd want to tune, export, or delete, you can also import more packs into Minecraft from this menu.">
+                        ToolTipService.ToolTip="Select resource packs to tune, export, or delete. You can also import more packs into Minecraft from this menu.">
                     <StackPanel Orientation="Horizontal"
                                 HorizontalAlignment="Center">
                         <FontIcon Glyph="&#xF78B;"
@@ -392,7 +392,7 @@
                               Checked="TargetPreviewToggle_Checked"
                               Unchecked="TargetPreviewToggle_Unchecked"
                               IsTextScaleFactorEnabled="False"
-                              ToolTipService.ToolTip="If enabled, all functionalities of the app target Minecraft Preview instead of stable Minecraft Release.">
+                              ToolTipService.ToolTip="If enabled, all of the app's features target Minecraft Preview instead of stable Minecraft Release.">
                     <StackPanel Orientation="Horizontal"
                                 HorizontalAlignment="Center">
                         <FontIcon Glyph="&#xE98F;"
@@ -434,7 +434,7 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderThickness="0"
                         CornerRadius="0,6,6,0"
-                        ToolTipService.ToolTip="Select which Vanilla RTX packs to process.&#x0a;&#x0a;If a checkbox isn't selectable, it means that pack currently not installed, begin installing Vanilla RTX resource packs by clicking the Get latest RTX packs button.">
+                        ToolTipService.ToolTip="Select which Vanilla RTX packs to process.&#x0a;&#x0a;If a checkbox isn't selectable, that pack isn't currently installed. Install Vanilla RTX resource packs by clicking the Get latest RTX packs button.">
                     <Grid HorizontalAlignment="Stretch"
                           BorderThickness="0">
                         <Grid.ColumnDefinitions>
@@ -760,7 +760,7 @@
                                    &#x0a;0.2–0.8 for lighter fog
                                    &#x0a;1.5-3.0 for dense fog
                                    &#x0a;0.0 to disable air fog
-                                   &#x0a;&#x0a;Advanced tip: The value of the multiplier will be treated as, and applied, as a literal density value if fog density is already too small (like 0) to multiply." />
+                                   &#x0a;&#x0a;Advanced tip: The value of the multiplier will be treated as, and applied as, a literal density value if fog density is already too small (like 0) to multiply." />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <!-- Slider room -->
@@ -838,8 +838,8 @@
                         <TextBlock Text="Increase ambient lighting"
                                    FontWeight="SemiBold"
                                    IsTextScaleFactorEnabled="False"
-                                   ToolTipService.ToolTip="Modifies ambient lighting when emissivity is adjusted, higher emissive multipliers strengthen the effect.
-                                   &#x0a;&#x0a;Note: Applying this option to a resource pack will block Emissive multiplier from being applied to that resource pack ever again unless the resource pack is reset/reintalled freshly." />
+                                   ToolTipService.ToolTip="Modifies ambient lighting when emissivity is adjusted. Higher emissive multipliers strengthen the effect.
+                                   &#x0a;&#x0a;Note: Applying this option to a resource pack will block the Emissive strength multiplier from being applied to that resource pack ever again, unless the resource pack is reset or freshly reinstalled." />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"
@@ -862,8 +862,8 @@
                                        Margin="0,0,14,0"
                                        Visibility="Collapsed"
                                        IsTextScaleFactorEnabled="False"
-                                       ToolTipService.ToolTip="Enabling this option while tuning a resource pack will cause future tuning attempts to skip applying the Emissivity Multiplier slider to that pack, this intentional guardrail keeps PBR from appearing broken.
-                                       &#x0a;Furthermore, this option is intended for RTX resource packs only, do not enable for Vibrant Visuals resource packs. Use this option sparingly or as the last step in tuning a resource pack to your taste." />
+                                       ToolTipService.ToolTip="Enabling this option while tuning a resource pack will cause future tuning attempts to skip applying the Emissive strength multiplier slider to that pack. This intentional guardrail keeps PBR from appearing broken.
+                                       &#x0a;Furthermore, this option is intended for RTX resource packs only; do not enable it for Vibrant Visuals resource packs. Use this option sparingly or as the last step in tuning a resource pack to your taste." />
                         </Grid>
                     </StackPanel>
 
@@ -875,7 +875,7 @@
                         <TextBlock Text="Surface 3D effect intensity"
                                    FontWeight="SemiBold"
                                    IsTextScaleFactorEnabled="False"
-                                   ToolTipService.ToolTip="Adjust intensity of normal maps, heightmaps, and parralax occlusion mapping in percentage, if available.
+                                   ToolTipService.ToolTip="Adjusts the intensity of normal maps, heightmaps, and parallax occlusion mapping as a percentage, if available.
                                    &#x0a;&#x0a;0% = flattens all textures
                                    &#x0a;100% = default (no change)
                                    &#x0a;Higher values = stronger 3D effects on surfaces."/>
@@ -916,7 +916,7 @@
                         <TextBlock Text="Material grain offset"
                                    FontWeight="SemiBold"
                                    IsTextScaleFactorEnabled="False"
-                                   ToolTipService.ToolTip="Adds additional detail to PBR textures and reduces uniformity by adding a layer of noise to PBR textures, impacts mid-range values harder and extreme values less. Impacts emissives less than roughness and metalness properties.
+                                   ToolTipService.ToolTip="Adds additional detail to PBR textures and reduces uniformity by adding a layer of noise. Impacts mid-range values harder and extreme values less. Impacts emissives less than roughness and metalness properties.
                                    &#x0a;Your input determines the maximum possible deviation from the original values." />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -955,8 +955,8 @@
                         <TextBlock Text="Roughness control"
                                    FontWeight="SemiBold"
                                    IsTextScaleFactorEnabled="False"
-                                   ToolTipService.ToolTip="Adjusts overall balance of roughness and metalness of materials.
-                                   &#x0a;&#x0a;Higher values result in overall fewer or weaker glossy surfaces and metallic metals
+                                   ToolTipService.ToolTip="Adjusts the overall balance of roughness and metalness of materials.
+                                   &#x0a;&#x0a;Higher values result in fewer or weaker glossy and metallic surfaces overall.
                                    &#x0a;Negative values strengthen glossy or metallic surfaces.
                                    &#x0a;Uses a smart decaying curve to impact extreme values that are relevant. Keeps each texture's composition/relative values intact.
                                    &#x0a;Like every other tuning option here, this does not 'invent' materials and strictly adjusts what's already there. " />
@@ -997,10 +997,10 @@
                         <TextBlock Text="Lazify surface normals"
                                    FontWeight="SemiBold"
                                    IsTextScaleFactorEnabled="False"
-                                   ToolTipService.ToolTip="Lazifies heightmaps and normal maps (including POM) by reducing refinedness.
+                                   ToolTipService.ToolTip="Lazifies heightmaps and normal maps (including POM) by making them less refined.
                                    &#x0a;&#x0a;0 = no change
                                    &#x0a;255 = fully lazy
-                                   &#x0a;Reresource packs that are already shoddy might see no change or even slight improvements, while higher quality packs can receive an additional layer of organic detail, for which a small value under 20 is generally recommended." />
+                                   &#x0a;Resource packs that are already shoddy might see no change or even slight improvements, while higher-quality packs can receive an additional layer of organic detail, for which a small value under 20 is generally recommended." />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"
@@ -1074,7 +1074,7 @@
                             CornerRadius="6,0,0,6"
                             BorderThickness="0"
                             IsTextScaleFactorEnabled="False"
-                            ToolTipService.ToolTip="Begins permanently modifying all of the selected packs using the current set of parameters above.&#x0a;&#x0a;Ensure Minecraft is closed while packs are being tuned to avoid issues; Or at the very least reload your world to see the changes take effect.">
+                            ToolTipService.ToolTip="Begins permanently modifying all of the selected packs using the current set of parameters above.&#x0a;&#x0a;Ensure Minecraft is closed while packs are being tuned to avoid issues, or at the very least reload your world to see the changes take effect.">
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
                             <FontIcon x:Name="TuneSelectionButtonIcon"
@@ -1098,7 +1098,7 @@
                             CornerRadius="0,0,0,0"
                             BorderThickness="0"
                             IsTextScaleFactorEnabled="False"
-                            ToolTipService.ToolTip="Exports selected packages as .mcpack for creating backups or easy sharing.">
+                            ToolTipService.ToolTip="Exports the selected packs as .mcpack files for creating backups or easy sharing.">
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
                             <FontIcon Glyph="&#xEDE2;"
@@ -1121,8 +1121,8 @@
                             CornerRadius="0,6,6,0"
                             BorderThickness="0"
                             IsTextScaleFactorEnabled="False"
-                            ToolTipService.ToolTip="Physically delete the files of the selected packages from game's data directory.
-                            &#x0a;&#x0a;WARNING FOR ADVANCED USERS: This functionality walks up to the parent directory of the selected resource pack, as to not leave orphaned empty folders behind, if you keep other files inside a resource pack, or keep multiple resource packs inside one folder for whatever the reason, steer clear of this button.">
+                            ToolTipService.ToolTip="Physically deletes the files of the selected packs from the game's data directory.
+                            &#x0a;&#x0a;WARNING FOR ADVANCED USERS: This functionality walks up to the parent directory of the selected resource pack, so as not to leave orphaned empty folders behind. If you keep other files inside a resource pack, or keep multiple resource packs inside one folder for whatever reason, steer clear of this button.">
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
                             <FontIcon Glyph="&#xE74D;"
@@ -1236,7 +1236,7 @@
                             BorderThickness="0"
                             IsTextScaleFactorEnabled="False"
                             ToolTipService.ToolTip="RTX Reactor can generate RTX support for any regular Minecraft Bedrock Edition texture pack.
-                            &#x0a;It does so by generating PBR texture sets for each texture, adding RTX-specific configurations, and making adjustments to textures where needed for them to work better with ray tacing.
+                            &#x0a;It does so by generating PBR texture sets for each texture, adding RTX-specific configurations, and making adjustments to textures where needed for them to work better with ray tracing.
                             &#x0a;Packs tagged as 'RTX Reactor Candidate' are more likely to benefit from this feature.">
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
@@ -1372,7 +1372,7 @@
                             CornerRadius="0, 0, 6, 0"
                             BorderThickness="0"
                             IsTextScaleFactorEnabled="False"
-                            ToolTipService.ToolTip="Provides simpler, more reliable alternative to BetterRTX that works across all game versions by modifying RTX's default color look up tables.">
+                            ToolTipService.ToolTip="Provides a simpler, more reliable alternative to BetterRTX that works across all game versions by modifying RTX's default color look-up tables.">
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
                             <FontIcon Glyph="&#xEF3C;"

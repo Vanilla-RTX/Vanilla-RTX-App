@@ -43,7 +43,7 @@
                             Style="{ThemeResource AccentButtonStyle}"
                             Click="ManualSelectionButton_Click">
                         <StackPanel Spacing="10">
-                            <TextBlock Text="We couldn't auto-locate your game files using conventional tactics&#x0a;A system-wide scan is in progress, there is a high chance it will find your game given enough time."
+                            <TextBlock Text="We couldn't auto-locate your game files using conventional tactics.&#x0a;A system-wide scan is in progress. There is a high chance it will find your game given enough time."
                                        FontSize="14"
                                        TextAlignment="Center"
                                        FontWeight="Medium"
@@ -52,7 +52,7 @@
                         </StackPanel>
                     </Button>
                     <TextBlock x:Name="ManualSelectionText"
-                               Text="Taking far too long? Click above and manually navigate to the folder where the game is installed to, it should have a file called Minecraft.Windows.exe inside of it. You could do the same from the settings menu, but if you're still having trouble finding out where your game is installed to, join the Vanilla RTX Discord server and ask for help, or try to find out online."
+                               Text="Taking far too long? Click above and manually navigate to the folder where the game is installed. It should have a file called Minecraft.Windows.exe inside it. You can do the same from the Settings menu, but if you're still having trouble finding out where your game is installed, join the Vanilla RTX Discord server and ask for help, or try to find out online."
                                FontSize="13"
                                Opacity="0.75"
                                FontWeight="Normal"
@@ -393,8 +393,8 @@
                         Click="RefreshButton_Click"
                         IsTextScaleFactorEnabled="False"
                         ToolTipService.ToolTip="Resets the preset cache: clears every downloaded and imported preset and fetches the Supervanilla RTX and BetterRTX lists again. A source that can't be reached is left exactly as it was.
-                        &#x0a;&#x0a;Note: This happens automatically whenever Minecraft is updated, and whenever the app notices either source has published something new - hence this button exists for when an update hasn't been picked up yet, such as BetterRTX shipping new files without its list changing.
-                        &#x0a;&#x0a;Note 2: This button won't clear your Default RTX preset, which is backed up the first time you open this manager. Only game updates can trigger a reset of Default preset, so ultimately the app can pick up the new defaults fresh from the new update of your game.">
+                        &#x0a;&#x0a;Note: This happens automatically whenever Minecraft is updated, and whenever the app notices either source has published something new - this button is for when an update hasn't been picked up yet, such as BetterRTX shipping new files without its list changing.
+                        &#x0a;&#x0a;Note 2: This button won't clear your Default RTX preset, which is backed up the first time you open this manager. Only game updates can trigger a reset of the Default preset, so the app can pick up the new defaults from the updated game.">
                     <Grid>
                         <FontIcon x:Name="RefreshIcon"
                                   Glyph="&#xE72C;"

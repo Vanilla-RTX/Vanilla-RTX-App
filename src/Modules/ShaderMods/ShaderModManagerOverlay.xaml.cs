@@ -318,8 +318,8 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             "Shader mods replace Minecraft RTX's own shader files. The app provides two types:\n" +
             "- Supervanilla RTX, from the maker of Vanilla RTX (vanillartx.net).\n" +
             "- BetterRTX, provided by https://bedrock.graphics/api\n\n" +
-            "Either can break with Minecraft updates. Vanilla RTX App takes extensive measures to mitigate that: it backs up your game's default shader files so you can always put them back, " +
-            "and before installing a preset it checks it against your game & repackaging shaders made for an older version so it is likelier to continue to work with future Minecraft updates.\n\n" +
+            "Either can break with Minecraft updates. The Vanilla RTX App takes extensive measures to mitigate that: it backs up your game's default shader files so you can always put them back, " +
+            "and before installing a preset it checks it against your game and repackages shaders made for an older version, so it is likelier to continue to work with future Minecraft updates.\n\n" +
             "That process needs two more downloads the first time it's used, about 30 MB together, kept in the app's own data folder managed entirely by the app:\n" +
             "- A private copy of Python, from python.org. A Python you may already have installed is not used or changed.\n" +
             "- Lazurite, an open-source tool for Minecraft's shader files (github.com/veka0/lazurite), from PyPI.");
@@ -704,8 +704,8 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         {
             if (!await ShowDisclaimerDialogAsync())
             {
-                StatusMessage = "Dismissed the shader mod notice. You should understand the risks before you can use this feature.\n" +
-                    $"If you wish to change up the look of RTX without a shader mod, try out \"RTX LUT manager\" instead.";
+                StatusMessage = "Dismissed the shader mod notice. You need to accept it before you can use this feature.\n" +
+                    $"If you wish to change up the look of RTX without a shader mod, try out the \"RTX LUT manager\" instead.";
                 this.Close();
                 return;
             }
@@ -956,7 +956,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         {
             return File.Exists(_manager.ApiCachePath)
                 // Cache exists but is empty/corrupt
-                ? "No BetterRTX presets available. The preset list may be corrupted, try clicking the Refresh button in the top left corner."
+                ? "No BetterRTX presets available. The preset list may be corrupted; try clicking the Refresh button in the top left corner."
                 // No cache, probably offline
                 : "No BetterRTX presets available. An internet connection is required to fetch BetterRTX preset information.\n" +
                   "You may still import and install custom presets (.rtpack) even without an internet connection.";
@@ -1232,7 +1232,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             description = isCurrent
                 ? Helpers.SanitizePathForDisplay(localPreset.PresetPath ?? "")
                 : isDefault
-                    ? "Click to rollback" + (Helpers.RuntimeFlags.Set("Already_Informed_About_How_Default_RTX_Preset_Is_Made") ? ": this preset was automatically created from your game files" : "")
+                    ? "Click to roll back" + (Helpers.RuntimeFlags.Set("Already_Informed_About_How_Default_RTX_Preset_Is_Made") ? ": this preset was automatically created from your game files" : "")
                     : "Click to install";
         }
         else if (presetData is DisplayPresetData displayPreset)
@@ -1612,7 +1612,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             url: Links.BetterRtxCreator,
             title: "Create your own preset",
             glyph: "",
-            guideText: "Once you've customized your preset, click Export, build and export as .rtpack. Once it downloads, click Done; It'll auto-import & you can install it.",
+            guideText: "Once you've customized your preset, click Export, then build and export it as .rtpack. Once it downloads, click Done; it'll auto-import & you can install it.",
             stagingTag: "BetterRTX",
             watchedExtensions: ShaderModManager.SupportedCustomPresetExtensions,
             onFilesReady: files => ImportCustomPresetsAsync(files));

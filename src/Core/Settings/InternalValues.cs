@@ -128,7 +128,7 @@ public static class InternalValues
         "Clustering radius", "How far, in pixels, each pass looks around a pixel. Wider can blur mortar into the bricks beside it.",
         1, 1, 4, integer: true);
     public static readonly InternalValue HeightSpatialSigma = Add("reactor.height.spatial_sigma", Heightmaps,
-        "Clustering distance falloff", "How quickly a neighbour's influence fades with distance inside that radius.",
+        "Clustering distance falloff", "How quickly a neighbor's influence fades with distance inside that radius.",
         2.5, 0.5, 10);
     public static readonly InternalValue HeightTransparencyOverlay = Add("reactor.height.transparency_overlay", Heightmaps,
         "Darkening under transparency", "How strongly transparent areas of a texture are pushed down in its heightmap.",
@@ -147,7 +147,7 @@ public static class InternalValues
         "Strongest blend", "How much of a recursive pass a fully dominant pixel takes, out of 255. 128 is a half-and-half tint.",
         128, 0, 255);
     public static readonly InternalValue RecursiveChromaExponent = Add("reactor.recursive.chroma_exponent", Recursion,
-        "Grey penalty", "How hard washed-out colours are punished when judging whether a pixel belongs to a pass's colour.",
+        "Gray penalty", "How hard washed-out colors are punished when judging whether a pixel belongs to a pass's color.",
         3.0, 0.5, 8);
     public static readonly InternalValue RecursiveShareExponent = Add("reactor.recursive.share_exponent", Recursion,
         "Shared-hue penalty", "How hard a pixel is punished for sharing its hue with another channel.",
@@ -161,13 +161,13 @@ public static class InternalValues
         "Water: reflection curve", "Above 1 gives more of the water sharper reflections; 1 maps brightness to opacity in a straight line.",
         1.75, 0.2, 5);
     public static readonly InternalValue WaterWhitePull = Add("reactor.water.white_pull", WaterGlass,
-        "Water: brightening", "How far the water's flat grey is pulled toward white. Dark water reads as murky.",
+        "Water: brightening", "How far the water's flat gray is pulled toward white. Dark water reads as murky.",
         0.5, 0, 1);
     public static readonly InternalValue GlassMinTransmission = Add("reactor.glass.min_transmission", WaterGlass,
         "Glass: least light let through", "How much light the darkest saturated glass is lifted to let through, keeping its hue.",
         0.4, 0, 1);
     public static readonly InternalValue GlassChromaBias = Add("reactor.glass.chroma_bias", WaterGlass,
-        "Glass: colour sensitivity", "How strongly that lift favours saturated glass over grey glass.",
+        "Glass: color sensitivity", "How strongly that lift favors saturated glass over gray glass.",
         0.3, 0, 2);
 
     // ── Downloads and launching ─────────────────────────────────────────────

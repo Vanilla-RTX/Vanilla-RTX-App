@@ -1079,7 +1079,7 @@ public static class MinecraftUserDataLocator
                                  : MinecraftUserDataLocator.StableRootFolderName;
 
         MainWindow.Log($"You can't use this feature without first telling the app where your {versionName} user data folder is located. " +
-                       $"Click \"Locate {editionLabel} user data\" above, find and select the folder named \"{expectedFolderName}\" " +
+                       $"Click \"Locate {editionLabel} user data\" above, then find and select the folder named \"{expectedFolderName}\" " +
                        $"- It's the one with a \"Users\" subfolder inside it.\n" +
                        $"The same folder can be set from the Settings menu, under Game user data, which is also where to change it later.", LogLevel.Warning);
 

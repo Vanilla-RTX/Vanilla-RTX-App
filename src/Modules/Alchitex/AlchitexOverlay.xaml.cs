@@ -1508,7 +1508,7 @@ public sealed partial class Alchitex : ModuleOverlay
                 Title = $"{packName} might already have PBR textures!",
                 Content =
                     $"\"{packName}\" declares itself as {packType} compatible, so it may already have its own PBR textures. " +
-                    "RTX Reactor can delete all of them and generate a complete new set from the pack's color " +
+                    "RTX Reactor can delete all of them and generate a completely new set from the pack's color " +
                     "textures. Your installed copy is never modified - all of this happens on a copy, which becomes " +
                     "a separate RTX pack.\n\n" +
                     "This is worth doing for packs that declare Vibrant Visuals or RTX support but barely ship any " +
@@ -1588,13 +1588,13 @@ public sealed partial class Alchitex : ModuleOverlay
         {
             string pronouns = _succeededPackNames.Count == 1 ? "it" : "them";
             sb.AppendLine();
-            sb.Append($"ℹ️ You can now activate {pronouns} in-game, you may also select {pronouns} from the Select other packs menu to Export or Tune {pronouns} from the main menu.");
+            sb.Append($"ℹ️ You can now activate {pronouns} in-game. You may also select {pronouns} from the Select other packs menu to export or tune {pronouns} from the main menu.");
         }
 
         if (_removedOriginalNames.Count > 0)
         {
             if (sb.Length > 0) sb.AppendLine();
-            sb.AppendLine($"🗑️ Uninstalled the original pack{(_removedOriginalNames.Count == 1 ? "" : "s")} they were generated from:");
+            sb.AppendLine($"🗑️ Uninstalled the original pack{(_removedOriginalNames.Count == 1 ? "" : "s")}:");
             foreach (var name in _removedOriginalNames)
                 sb.AppendLine($"{Helpers.StripMinecraftFormatting(name)}");
         }

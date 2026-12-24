@@ -40,7 +40,7 @@ public sealed partial class TeletextCard : UserControl
     /// its own the next time the fetch works.
     /// </summary>
     private static readonly TeletextItem RetrievalFailedNotice = new(
-        "An error occurred when trying to retrieve text contents for this module, please relaunch the app " +
+        "An error occurred when trying to retrieve text contents for this module. Please relaunch the app " +
         "and make sure it has internet access. Some features will be limited without internet.",
         TeletextKind.Pinned,
         Glyph: "EB5E");

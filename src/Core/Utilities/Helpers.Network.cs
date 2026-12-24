@@ -340,11 +340,11 @@ public static partial class Helpers
                 }
 
                 response.EnsureSuccessStatusCode();
-                Report("Starting Download.", LogLevel.Lengthy);
+                Report("Starting download.", LogLevel.Lengthy);
 
                 var totalBytes = response.Content.Headers.ContentLength;
                 if (!totalBytes.HasValue)
-                    Report("Total file size unknown. Progress will be logged as total downloaded (in MegaBytes).", LogLevel.Informational);
+                    Report("Total file size unknown. Progress will be logged as total downloaded (in megabytes).", LogLevel.Informational);
 
                 // === FILENAME EXTRACTION AND SANITIZATION ===
                 string fileName;

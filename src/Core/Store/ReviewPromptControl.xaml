@@ -41,14 +41,14 @@
                            FontWeight="Medium"
                            Foreground="{ThemeResource TextFillColorPrimaryBrush}">
                     <Run Text="A message from the developer:"/>
-                    <Run Text="&#x0a;&#x0a;If you've enjoyed the Vanilla RTX App and have found it helpful so far, &#x0a;you can sponsor me through my"/>
+                    <Run Text="&#x0a;&#x0a;If you've enjoyed the Vanilla RTX App and have found it helpful so far, &#x0a;you can support me through my"/>
                     <Hyperlink UnderlineStyle="Single"
                                NavigateUri="https://ko-fi.com/cubeir">
-                        <Run Text="Ko-Fi page."
+                        <Run Text="Ko-fi page"
                              FontWeight="SemiBold"/>
                     </Hyperlink>
-                    <Run Text="&#x0a;...or simply by leaving an honest review!&#x0a;&#x0a;Anything helps, and encourages me to continue my projects." />
-                    <Run Text="&#x0a;All of which I've released, then upkept for years, free of charge, ads," />
+                    <Run Text="&#x0a;...or simply by leaving an honest review!&#x0a;&#x0a;Anything helps, and encourages me to continue my projects," />
+                    <Run Text="&#x0a;all of which I've released and maintained for years, free of charge, ads," />
                     <Run Text="&#x0a;microtransactions, or other things that ruin an otherwise good experience." />
                     <Run Text="&#x0a;" />
                     <Run Text="&#x0a;I just ask anyone who believes this is a good thing to help me continue it." />

@@ -137,7 +137,7 @@ public sealed partial class MainWindow
 
             Log(succeeded == paths.Count
                 ? $"Finished importing {succeeded} pack{(paths.Count == 1 ? "" : "s")}."
-                : $"Imported {succeeded} out of {paths.Count} pack{(paths.Count == 1 ? "" : "s")} - Use '{BrowsePacksButtonText.Text}' menu to import it manually, and see what it says.",
+                : $"Imported {succeeded} out of {paths.Count} pack{(paths.Count == 1 ? "" : "s")} - Use the '{BrowsePacksButtonText.Text}' menu to import the rest manually and see what it says.",
                 succeeded == paths.Count ? LogLevel.Success : LogLevel.Warning);
 
             // If the user already has PackBrowserOverlay open, its list was built before this
@@ -203,8 +203,8 @@ public sealed partial class MainWindow
             }
 
             Log(succeeded == total
-                ? $"Finished importing {succeeded} BetterRTX preset{(succeeded == 1 ? "" : "s")}.\nOpen BetterRTX Manager to install {(succeeded == 1 ? "it" : "one")}."
-                : $"Imported {succeeded} out of {total} shader mod preset{(total == 1 ? "" : "s")} - Use Shader mod manager's own Add button to import manually instead.",
+                ? $"Finished importing {succeeded} shader mod preset{(succeeded == 1 ? "" : "s")}.\nOpen the Shader mod manager to install {(succeeded == 1 ? "it" : "one")}."
+                : $"Imported {succeeded} out of {total} shader mod preset{(total == 1 ? "" : "s")} - Use the Shader mod manager's own import button to import the rest manually.",
                 succeeded == total ? LogLevel.Success : LogLevel.Warning);
 
             // If the user already has ShaderModManagerOverlay open, its list was built before

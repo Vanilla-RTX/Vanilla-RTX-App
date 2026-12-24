@@ -769,7 +769,7 @@
                                                        TextWrapping="Wrap"
                                                        IsTextScaleFactorEnabled="False" />
 
-                                            <TextBlock Text="Replaces Element block textures with high definition, exotic materials for creative builds with RTX!"
+                                            <TextBlock Text="Replaces Element block textures with high-definition, exotic materials for creative builds with RTX!"
                                                        FontSize="13"
                                                        Foreground="{ThemeResource OverlayTextBrush}"
                                                        Opacity="0.9"

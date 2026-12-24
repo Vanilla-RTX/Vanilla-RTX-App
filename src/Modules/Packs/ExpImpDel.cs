@@ -367,7 +367,7 @@ public static class ExpImpDel
 
         if (manifestEntry == null)
         {
-            ReportStatus($"'{fileName}' has no manifest — not a valid resource pack, skipped.");
+            ReportStatus($"'{fileName}' has no manifest - not a valid resource pack, skipped.");
             return false;
         }
 
@@ -1008,7 +1008,7 @@ public static class ImportDialogs
                 var dialog = new ContentDialog
                 {
                     Title = "Not a resource pack",
-                    Content = $"\"{packName}\" does not appear to be a resource pack, no module of type \"resources\" was found in its manifest.\n\nImport it anyway?",
+                    Content = $"\"{packName}\" does not appear to be a resource pack - no module of type \"resources\" was found in its manifest.\n\nImport it anyway?",
                     PrimaryButtonText = "Import anyway",
                     CloseButtonText = "Skip",
                     DefaultButton = ContentDialogButton.Close,

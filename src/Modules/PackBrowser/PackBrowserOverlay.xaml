@@ -94,7 +94,7 @@
                               IsTextScaleFactorEnabled="False"
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                     <TextBlock x:Name="EmptyStateText"
-                               Text="You don't seem to have any resource pack installed! Begin importing your packs here, or install Vanilla RTX from the main menu."
+                               Text="You don't seem to have any resource packs installed! Begin importing your packs here, or install Vanilla RTX from the main menu."
                                FontSize="14"
                                IsTextScaleFactorEnabled="False"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -184,7 +184,7 @@
                                 BorderThickness="0"
                                 CornerRadius="0,0,0,0"
                                 IsTextScaleFactorEnabled="False"
-                                ToolTipService.ToolTip="Confirm selection and return to main menu">
+                                ToolTipService.ToolTip="Confirm selection and return to the main menu">
                             <StackPanel Orientation="Horizontal"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
@@ -211,7 +211,7 @@
                                 CornerRadius="0"
                                 BorderThickness="0"
                                 IsTextScaleFactorEnabled="False"
-                                ToolTipService.ToolTip="Allows you to import your resource packs in bulk, supports .zip and .mcpacks formats, multiple packs bundled inside .mcaddon, as well as bulk import from packs inside a folder.">
+                                ToolTipService.ToolTip="Allows you to import your resource packs in bulk. Supports .zip and .mcpack formats, multiple packs bundled inside .mcaddon, as well as bulk import from packs inside a folder.">
                             <StackPanel HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Spacing="4">

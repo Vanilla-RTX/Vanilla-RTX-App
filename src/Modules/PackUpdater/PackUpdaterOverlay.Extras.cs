@@ -155,7 +155,7 @@ public sealed partial class PackUpdaterOverlay
         var outdated = PackUpdater.IsOutdated(pack, installed);
         var versions = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
         versions.Children.Add(VersionLine("Installed:", installed?.VersionDisplay ?? "Not installed"));
-        versions.Children.Add(VersionLine("Available:", installed is not null && !outdated ? $"{pack.VersionDisplay} (You're up-to-date)" : pack.VersionDisplay));
+        versions.Children.Add(VersionLine("Available:", installed is not null && !outdated ? $"{pack.VersionDisplay} (You're up to date)" : pack.VersionDisplay));
         Grid.SetColumn(versions, 1);
         row.Children.Add(versions);
 
@@ -224,7 +224,7 @@ public sealed partial class PackUpdaterOverlay
 
         if (_extrasIndex is null || toGet.Count == 0)
         {
-            ExtrasGetAllButton.Content = _extrasIndex is null ? "Get all" : "All up-to-date";
+            ExtrasGetAllButton.Content = _extrasIndex is null ? "Get all" : "All up to date";
             ExtrasGetAllButton.IsEnabled = false;
             return;
         }

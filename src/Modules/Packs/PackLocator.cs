@@ -38,7 +38,7 @@ public class PackLocator
             var versionName = MinecraftUserDataLocator.GetVersionDisplayName(isTargetingPreview);
 
             if (!MinecraftUserDataLocator.IsDataValid(isTargetingPreview))
-                return $"❌ {versionName} data folder not found, is the correct version installed?";
+                return $"❌ {versionName} data folder not found. Is the correct version installed?";
 
             var allManifestFiles = new List<string>();
 
@@ -50,7 +50,7 @@ public class PackLocator
             }
 
             if (allManifestFiles.Count == 0)
-                return $"❌ Resource pack directory not found, is the correct version of {versionName} installed?";
+                return $"❌ Resource pack directory not found. Is the correct version of {versionName} installed?";
 
             // Track latest version for each pack type
             (string path, int[] version)? latestVanillaRTX = null;
@@ -78,7 +78,7 @@ public class PackLocator
                     var data = PackManifest.FromFile(file);
                     if (data == null)
                     {
-                        results.Add("⚠️ Detected a package with a malformed manifest (likely from a third-party, you can ignore this warning).");
+                        results.Add("⚠️ Detected a package with a malformed manifest (likely from a third party; you can ignore this warning).");
                         continue;
                     }
 
@@ -116,7 +116,7 @@ public class PackLocator
                 catch (Exception ex)
                 {
                     System.Diagnostics.Trace.WriteLine($"[PACK_LOCATOR] Parsed a malformed manifest.json, reason:\n{ex.ToString}\nat file: {file}");
-                    results.Add("⚠️ Detected a package with a malformed manifest (likely from a third-party, you can ignore this warning).");
+                    results.Add("⚠️ Detected a package with a malformed manifest (likely from a third party; you can ignore this warning).");
                 }
             }
 

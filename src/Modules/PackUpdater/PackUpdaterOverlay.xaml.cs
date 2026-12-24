@@ -356,7 +356,7 @@ public sealed partial class PackUpdaterOverlay : ModuleOverlay
             card.Available.Visibility = Visibility.Visible;
             card.Available.Text = pack is null
                 ? "Failed to check"
-                : installed == pack.VersionDisplay ? $"{pack.VersionDisplay} (You're up-to-date!)" : pack.VersionDisplay;
+                : installed == pack.VersionDisplay ? $"{pack.VersionDisplay} (You're up to date!)" : pack.VersionDisplay;
 
             var outdated = pack is not null && PackUpdater.IsNewer(installed, pack.VersionDisplay);
             SetLabel(card.Button, string.IsNullOrEmpty(installed) ? "Install" : outdated ? "Update" : "Reinstall");
