@@ -30,9 +30,9 @@ FYI, Vanilla RTX Extras are delivered from [github.com/vanilla-rtx/Vanilla-RTX-E
 Resource packs other than `Vanilla RTX` and `Vanilla RTX Normals` (and their Add-Ons/Extras) are not guaranteed to work correctly with Supervanilla RTX (third-party packs must adhere to [creator docs](https://vanillartx.net/supervanilla-rtx-docs)).
 
 # LutManagerInfo 
-Look up tables provide a simple way to improve or further customize Minecraft RTX, which works across all game versions reliably and without a performance hit as oppposed to heavier modifications such as BetterRTX. Select from the list of available presets and hit install. You can always revert back to defaults by installing the default preset.
+Look up tables provide a simple way to improve or further customize Minecraft RTX, which works across all game versions reliably and without a performance hit as opposed to heavier modifications such as BetterRTX. Select from the list of available presets and hit install. You can always revert back to defaults by installing the default preset.
 ## [glyph:"E7BA"] [cd:"40000"] Warning
-Shader mod compatability: this feature will not work with a BetterRTX preset installed. Use Supervanilla RTX or Defaults if you want to use a LUT preset to switch things up.
+Shader mod compatibility: this feature will not work with a BetterRTX preset installed. Use Supervanilla RTX or Defaults if you want to use a LUT preset to switch things up.
 
 
 # DLSSInfo
@@ -59,7 +59,7 @@ Difference of Secondary PBR texture options:
 - Heightmap: Suitable only for low-resolution texture packs, fakes depth by providing relief around some pixels. Can only be selected for texture packs that are 32x or lower, otherwise it falls back to generating Normal map.
 ### [glyph:"E946"] Guide 2
 Add per-biome RTX atmospheric configs: if toggled on, adds the same per-biome atmospheric variation as Vanilla RTX into the packs.
-This is needed for fog, light shafts, and unique per-biome water color and atmospher colors to appear, since most packs don't define these features (especially not for RTX) it is recommended that you leave this on.
+This is needed for fog, light shafts, and unique per-biome water color and atmosphere colors to appear, since most packs don't define these features (especially not for RTX) it is recommended that you leave this on.
 If it causes issues for a certain texture pack or takes away from its art direction, turn it off.
 
 You can temporarily dismiss any resource pack from the queue by clicking it.
