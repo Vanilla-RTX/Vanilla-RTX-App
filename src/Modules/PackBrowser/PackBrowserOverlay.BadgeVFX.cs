@@ -386,18 +386,14 @@ internal static class PackBrowserBadgeVFX
     //      the point of this effect.
     //    - Every cell is one quad filled from one of seven shared brushes, and a
     //      single slow timer steps a handful of cells per tick across every live
-    //      badge at once. The storyboard version this replaced ran 96 ColorAnimations
-    //      per badge, each evaluated every frame for as long as the window was open.
-    //
-    //  The cadence is unchanged – a cell still moves about as often as it used to.
-    //  Only the smoothness is gone, deliberately.
+    //      badge at once. A ColorAnimation per cell would be 96 per badge, each evaluated
+    //      every frame for as long as the browser is open.
     //
     //  What it does NOT take from the backdrop is dispersion. Out there the field has to
     //  stop somewhere and cells thinning out toward the top is how it ends without a cut
     //  edge. Here the field fills the badge exactly, corner to corner, over a flat blue
     //  that shows through at 50% - there is no edge to dissolve, so cells winking on and
-    //  off just read as a fault in the badge. The rows, the falloff curve, the fade ladder
-    //  and the per-cell rung state all existed to serve it and went with it.
+    //  off would just read as a fault in the badge.
     // ════════════════════════════════════════════════════════════════════
 
     /// <summary>Palette entries below this form the ordered ramp a cell steps along; anything
@@ -411,8 +407,7 @@ internal static class PackBrowserBadgeVFX
     private const double ReactorTickMs = 100;
 
     /// <summary>How often a given cell takes a step, which is what sets how many of them each
-    /// tick touches. Matched to the half-cycle of the ColorAnimation this replaced, so the
-    /// effect turns over at the speed it always did.</summary>
+    /// tick touches.</summary>
     private const double ReactorCellStepSeconds = 1.2;
 
     /// <summary>
@@ -887,14 +882,13 @@ internal static class PackBrowserBadgeVFX
     //  The one tag here that says nothing about the pack, so its effect says as
     //  little as it can get away with: no colour, no travel, no shine – just the
     //  badge intermittently failing. It is the least important thing in the row and
-    //  is meant to look it. The sweep it used to carry now belongs to RTX, where
-    //  looking special is the entire point.
+    //  is meant to look it. A sweep belongs to RTX, where looking special is the entire
+    //  point.
     //
-    //  It used to be the whole badge fading in and out together, which reads as one
-    //  wash rather than a fault. Cut into a handful of random-width vertical bars —
-    //  a barcode – each with its own independent cycle, so only some of the badge
-    //  drops out at a time and no two bars stutter in step. That is what makes it
-    //  read as a signal failing rather than a light flickering.
+    //  A handful of random-width vertical bars - a barcode - each with its own independent
+    //  cycle, so only some of the badge drops out at a time and no two bars stutter in step.
+    //  The whole badge fading together would read as a light flickering rather than a signal
+    //  failing.
     // ════════════════════════════════════════════════════════════════════
     private const int UnknownGlitchMinBars = 3;
     private const int UnknownGlitchMaxBars = 6;

@@ -40,11 +40,9 @@ public class WindowControlsManager
     /// nothing, so <see cref="MainWindow.LockControls"/> can take it away for the duration.</para>
     /// </summary>
     /// <remarks>
-    /// Exclusions are matched by name, and every feature module is now a control inside
-    /// MainWindow rather than a window of its own - so a blanket or targeted toggle started
-    /// from MainWindow walks into an open module's subtree too. Nothing collides today
-    /// (checked name by name), and a module naming a control after one of MainWindow's would
-    /// find itself disabled alongside it.
+    /// Exclusions are matched by name, and every feature module is a control inside MainWindow, so
+    /// a toggle started from MainWindow walks into an open module's subtree too. A module naming a
+    /// control after one of MainWindow's finds itself disabled alongside it.
     /// </remarks>
     private static readonly HashSet<string> _globalExclusions = new()
     {
@@ -54,8 +52,8 @@ public class WindowControlsManager
 
     // Reference-counted lock state, keyed by control INSTANCE (identity-based dictionary —
     // Control doesn't override Equals/GetHashCode, so this is safe). A control's IsEnabled is
-    // restored only once its lock count returns to zero, so overlapping disable sessions
-    // (multiple feature windows open at once) can no longer stomp on each other.
+    // restored only once its lock count returns to zero, so overlapping disable sessions can't
+    // stomp on each other.
     private static readonly Dictionary<Control, int> _lockCounts = new();
     private static readonly Dictionary<Control, bool> _preLockState = new();
 

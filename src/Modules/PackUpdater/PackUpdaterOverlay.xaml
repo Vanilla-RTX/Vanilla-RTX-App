@@ -5,9 +5,8 @@
                         IsTextScaleFactorEnabled="False">
 
     <Grid>
-        <!-- Main Layout - one flat scrollable area. There is no titlebar or light-theme tint
-             here any more: this is a ModuleOverlay, so MainWindow's own titlebar sits above it
-             and MainWindow's tint covers it. -->
+        <!-- Main Layout - one flat scrollable area. MainWindow's titlebar sits above it and
+             MainWindow's light-theme tint is behind it. -->
         <Grid>
             <!-- Scrollable Content Area -->
             <ScrollViewer x:Name="ContentScrollViewer"

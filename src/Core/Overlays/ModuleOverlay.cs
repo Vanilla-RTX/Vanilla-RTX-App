@@ -6,27 +6,23 @@ using WinRT.Interop;
 namespace Vanilla_RTX_App.Core.Overlays;
 
 /// <summary>
-/// What a feature module is instead of a <see cref="Window"/>: a control that MainWindow puts
-/// inside <c>ModuleOverlayHost</c>, the acrylic frame over its body.
+/// What a feature module is: a control that MainWindow puts inside <c>ModuleOverlayHost</c>, over
+/// its body.
 ///
 /// <para><b>This class is the lifecycle and nothing else.</b> The frame, where it sits and how
 /// it fades belong to the window that owns them, and are declared in MainWindow's own markup
 /// beside the rest of its furniture; a module is only ever the thing inside.</para>
 ///
 /// <para><b>Its lifecycle is a window's lifecycle, deliberately.</b> Opening constructs one and
-/// puts it in the tree; closing tears it down and takes it out again. The alternative - keeping
-/// every module alive and merely hidden - was considered and is the wrong trade here: a hidden
-/// module still holds its control locks, so the settings panel a module disables would stay
-/// disabled for the rest of the session, and six resident modules means six live WebView2s,
-/// timers and decoded preset-icon sets held in graphics memory all session. Background work
-/// a module started still outlives it, exactly as it did when these were windows.</para>
+/// puts it in the tree; closing tears it down and takes it out again. Keeping every module alive
+/// and merely hidden is the wrong trade: a hidden module still holds its control locks, so the
+/// settings panel it disables would stay disabled for the rest of the session, and six resident
+/// modules means six live WebView2s, timers and decoded preset-icon sets held in graphics memory
+/// all session. Background work a module started outlives it.</para>
 ///
-/// <para><b>Everything a module used to get from <see cref="Window"/> is here under the same
-/// name</b>, so the hundreds of call sites inside them did not have to change:
-/// <see cref="Close"/> for <c>this.Close()</c>, <see cref="Closed"/> for the host's own handler,
-/// <see cref="WindowHandle"/> for <c>WindowNative.GetWindowHandle(this)</c>. What is *not* here
-/// is anything a control genuinely cannot have - an AppWindow, a system backdrop, a titlebar of
-/// its own - and those are the places each module actually changed.</para>
+/// <para><b>What a module would ask of a <see cref="Window"/> has the same name here:</b>
+/// <see cref="Close"/>, <see cref="Closed"/>, and <see cref="WindowHandle"/> for the pickers. An
+/// AppWindow, a system backdrop and a titlebar are MainWindow's.</para>
 ///
 /// <para><b>It is concrete rather than abstract only because it is a XAML root element.</b>
 /// Each module's markup declares <c>&lt;overlays:ModuleOverlay x:Class="..."&gt;</c>, which is
@@ -34,8 +30,8 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// it could construct. Nothing ever constructs one directly.</para>
 ///
 /// <para><b>Both results are read after <see cref="Closed"/>, not during.</b>
-/// <see cref="OperationSuccessful"/> and <see cref="StatusMessage"/> are the same contract every
-/// one of these had as a window, and MainWindow logs them from its close handler.</para>
+/// MainWindow logs <see cref="OperationSuccessful"/> and <see cref="StatusMessage"/> from its close
+/// handler.</para>
 /// </summary>
 public class ModuleOverlay : UserControl
 {
@@ -54,11 +50,10 @@ public class ModuleOverlay : UserControl
     public event EventHandler? Closed;
 
     /// <summary>
-    /// The window every module now lives inside, and what a module reaches the titlebar lamp
-    /// through - <see cref="MainWindow.BlinkingLamp"/>, called with the arguments the event
-    /// wants, the same way MainWindow and the settings panel call it. Modules could not touch
-    /// it as windows, because a window covered it; it is on screen for all of them now, and it
-    /// is the only feedback a module has that survives being closed a second later.
+    /// The window every module lives inside, and how a module reaches the titlebar lamp -
+    /// <see cref="MainWindow.BlinkingLamp"/>, called with the arguments the event wants, the same way
+    /// MainWindow and the settings panel call it. The lamp is the only feedback a module has that
+    /// survives being closed a second later.
     /// </summary>
     protected static MainWindow Host => MainWindow.Instance!;
 

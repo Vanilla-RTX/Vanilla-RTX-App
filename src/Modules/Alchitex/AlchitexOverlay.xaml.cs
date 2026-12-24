@@ -105,9 +105,8 @@ public sealed partial class Alchitex : ModuleOverlay
     /// disables the Preview toggle for as long as this module is open, so today the two can
     /// never diverge; the snapshot is what keeps that from being load-bearing.
     ///
-    /// It defaults to the current target instead of to false, so opening the module is
-    /// enough - this used to require MainWindow to remember to assign it, and it never did,
-    /// which left every Preview user's sweep looking in the stable folders.
+    /// It defaults to the current target rather than to false, so opening the module is enough
+    /// and there is nothing for MainWindow to remember to assign.
     /// </summary>
     public bool IsTargetingPreview { get; set; } = EnvironmentVariables.Persistent.IsTargetingPreview;
 
@@ -190,13 +189,11 @@ public sealed partial class Alchitex : ModuleOverlay
 
     protected override void OnClosing()
     {
-        // SaveSettings() only ever persists whatever's currently sitting in
-        // AlchitexVariables.Persistent's static fields - those used to only get updated
-        // when Generate was clicked (ReadOptionsFromUI), so changing a toggle/dropdown and
-        // closing without generating silently lost the change. Sync from the live
-        // controls first. Guarded on MainGrid actually being shown, so closing during the
-        // license screen (controls never touched, still at XAML defaults) doesn't stomp
-        // whatever was already saved from a previous session.
+        // SaveSettings() only persists what is sitting in AlchitexVariables.Persistent's static
+        // fields, so sync from the live controls first - otherwise changing a toggle and closing
+        // without generating silently loses the change. Guarded on MainGrid actually being shown,
+        // so closing during the license screen (controls never touched, still at XAML defaults)
+        // doesn't stomp whatever was already saved from a previous session.
         if (MainGrid.Visibility == Visibility.Visible)
             SyncPersistentSettingsFromControls();
 
@@ -342,7 +339,7 @@ public sealed partial class Alchitex : ModuleOverlay
     /// lines and only those two lines. Adding a new control after the license screen needs
     /// nothing here: put it inside either container and it comes along for free. Please
     /// keep it that way rather than collapsing new controls individually and re-showing
-    /// them here, which is what this used to do.
+    /// them here.
     ///
     /// The only things that still belong in this method are ones that aren't about license
     /// state at all: title text, restoring persisted control values, and the debug-only
@@ -397,14 +394,11 @@ public sealed partial class Alchitex : ModuleOverlay
                 else _reactor?.BeginPressHold();
             }), handledEventsToo: true);
 
-        // Release leaves the pointer sitting on the button, so the abort stance stays up -
-        // only the idle wind-up ends here. That "leaves the pointer sitting on the button"
-        // is exactly the case EndPressHold alone doesn't handle: it settles to rest
-        // unconditionally, so releasing without actually leaving used to require a real
-        // exit-then-re-enter before hovering read as hovering again. PointerEntered/Exited
-        // are the only place this module actually knows where the pointer is, so that's
-        // where _isGenerateButtonPointerOver is tracked - resuming the hover dance here on
-        // release is then just acting on it.
+        // Release leaves the pointer sitting on the button, so the abort stance stays up - only
+        // the idle wind-up ends here. EndPressHold settles to rest unconditionally, so on its own
+        // it would take a real exit and re-enter before hovering read as hovering again.
+        // PointerEntered/Exited are the only place this module knows where the pointer is, which
+        // is what _isGenerateButtonPointerOver tracks, and the hover dance resumes from that.
         GenerateButton.AddHandler(UIElement.PointerReleasedEvent,
             new PointerEventHandler((s, e) =>
             {
@@ -464,21 +458,15 @@ public sealed partial class Alchitex : ModuleOverlay
     // Cancels a pending "revert the title back to RTX Reactor" when something else wants
 
     /// <summary>
-    /// Records where a run has got to. It has no surface of its own: the titlebar it used to
-    /// be written into belongs to MainWindow now and cannot say anything about one module,
-    /// and what a run looks like is already carried by the reactor's own stances and by
-    /// <c>GenerateProgressBar</c> under the button. Trace keeps the detail for diagnosis.
-    ///
-    /// <para>Kept as a method rather than deleted at its thirty-odd call sites because those
-    /// lines are the clearest description of the pipeline's stages there is, and because
-    /// giving this a surface again is then one edit in one place.</para>
+    /// Records where a run has got to, to Trace. It has no surface of its own: what a run looks
+    /// like is already carried by the reactor's stances and by <c>GenerateProgressBar</c> under the
+    /// button. The calls are also the clearest description of the pipeline's stages there is.
     /// </summary>
     private void SetStatus(string? text) => Trace.WriteLine($"[Alchitex] {text ?? DefaultTitleText}");
 
     /// <summary>
-    /// <see cref="SetStatus"/> for a run's final line. The revert it used to schedule went
-    /// with the titlebar; the delay parameter stays so the call sites keep reading as the
-    /// intent they were written with.
+    /// <see cref="SetStatus"/> for a run's final line. The delay is unused while there is no
+    /// surface to revert.
     /// </summary>
     private void SetStatusThenRevert(string text, int millisecondsBeforeRevert = 8000) => SetStatus(text);
 
@@ -1053,10 +1041,10 @@ public sealed partial class Alchitex : ModuleOverlay
             return;
         }
 
-        // Every selected pack is eligible now, not just the ones tagged as candidates (see
-        // the confirmation phase below) - EXCEPT the ones dismissed from the queue, which
-        // is the whole point of the discard button. This has to read the same list the
-        // queue renders from, or the two disagree about what a click does.
+        // Every selected pack is eligible, not just the ones tagged as candidates (see the
+        // confirmation phase below) - EXCEPT the ones dismissed from the queue, which is the
+        // whole point of the discard button. This has to read the same list the queue renders
+        // from, or the two disagree about what a click does.
         var selected = EnvironmentVariables.SelectedPacks
             .Where(p => !string.IsNullOrEmpty(p.Location))
             .Where(p => !_dismissedLocations.Contains(p.Location))
@@ -1628,7 +1616,7 @@ public sealed partial class Alchitex : ModuleOverlay
     }
 
     /// <summary>Stops the run in progress. Reached by clicking the reactor while it's
-    /// showing the abort stance - there's no separate Abort button any more.</summary>
+    /// showing the abort stance.</summary>
     private void AbortGeneration()
     {
         if (_generateCts == null || _generateCts.IsCancellationRequested) return;
@@ -1636,8 +1624,7 @@ public sealed partial class Alchitex : ModuleOverlay
         SetStatus("Aborting...");
         _generateCts.Cancel();
 
-        // Drop the red X now, no grace period: the click landed, so it isn't a warning
-        // about something that might happen any more.
+        // Back to blue now, no grace period: the click landed, so the warning has done its job.
         _reactor?.EndAbortHintImmediate();
     }
 
@@ -1758,9 +1745,8 @@ public sealed partial class Alchitex : ModuleOverlay
         {
             var result = await WhileWaitingAsync(
                 () => Task.Run(() => MaterialsBootstrapper.GenerateFromExistingPack(sourceFolder, outputPath)));
-            // ExistingEntries is in the message on purpose: a merge that silently found
-            // nothing to merge into is exactly the failure this tool used to have, and
-            // "into 0 existing" says so at a glance.
+            // ExistingEntries is in the message on purpose: a merge that silently found nothing to
+            // merge into is the failure worth catching, and "into 0 existing" says so at a glance.
             SetStatusThenRevert($"materials.json: {result.EntriesWritten} new entries merged into " +
                                 $"{result.ExistingEntries} existing ({result.Skipped} skipped, " +
                                 $"{result.Failed} failed) -> {result.OutputPath}");
@@ -2021,16 +2007,14 @@ public sealed partial class Alchitex : ModuleOverlay
 
 /* ### BACKLOG/TODO OF ALCHITEX (HIGHLY CONFIDENTIAL)
 
-- New stance idea to happen during long-running generation:
-A brief, more deliberate-feeling switch-up, some colors moving around/swapping positions instead of changing randomly. Could replace the random sweeps during generation
-making sweeps exlcusive to "scanning" stance and eject/insert waves which are their own thing
+For a dedicated session, both are engineering problems rather than tuning:
 
-- Plan the next Major steps besides the stuff below.
-Mostly having to do with expanding what RTX Reactor can do, for Vibrant Visuals
-And maybe exposing the dev tools as creator tools, having More in store for creators would not be bad.
-The old idea of RTX Creator could materialize, with 3D live view
-As for Vibrant Visuals, various presets of configurations could exist to dump besides any pack, but it'll be a lot more work. A lot.
-And alternative pipeline has to be reintroduced for VV, which would be doable, these are the big long term plans.
-For now the app sticks to RTX as its main obligation.
+- Low-contrast textures draw the harshest normal map response curve, and they are the ones least able to afford it.
+GetNoiseIndex measures raw grey, so a washed-out texture reads as clean. Measuring the contrast-maximized image instead,
+or only real-colour pixels, both cost doors, grates and foliage their relief. A measure of the gradient distribution's
+shape rather than its size is the direction.
+
+- Brightness is only a stand-in for height, so a dark raised detail (an iron band on a light barrel) comes out sunken.
+Height relative to the local neighbourhood gets those right, but needs something that tells grooves from grain first.
 
 */

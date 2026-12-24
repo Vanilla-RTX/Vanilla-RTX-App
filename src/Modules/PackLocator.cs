@@ -162,11 +162,9 @@ public class PackLocator
     }
 
 
-    // Manifest reading (tolerant parse, header/module UUIDs, the strict triplet version our
-    // three tracked packs always ship) now lives in PackManifest, shared with every other
-    // module that reads a manifest. The semantic this class relies on is unchanged and is
-    // baked into that class: a manifest we can't read, or one whose version isn't a plain
-    // three-integer array, definitively isn't one of ours - skip it, never throw.
+    // Manifests are read through PackManifest. What this class relies on is that a manifest we
+    // can't read, or one whose version isn't a plain three-integer array, definitively isn't one of
+    // ours - skip it, never throw.
 
 
     /// <summary>

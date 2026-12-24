@@ -55,11 +55,9 @@ public static class PostProcess
     // ordinary painted water texture into "brightness encoded as alpha over a flat bright
     // fill", which is the only shape that renders as good water.
 
-    // TODO(tuning): visual knobs for water-to-grey conversion.
-
     /// <summary>Floor opacity. Below this Bedrock RTX starts casting shadows *underneath*
     /// the water surface - nonsensical, but it is what the renderer does, so the encoded
-    /// range is 129-255 rather than 0-255. Ported unchanged from legacy RTX Reactor.</summary>
+    /// range is 129-255 rather than 0-255.</summary>
     private static int MinWaterOpacity => (int)InternalValues.WaterMinOpacity.Value;
 
     /// <summary>
@@ -94,12 +92,9 @@ public static class PostProcess
     ///   water per biome by multiplying this texture, so any colour baked in here would
     ///   double up with every biome's own. "Grey" in the vanilla file name is literal.
     ///
-    /// **The stretch used to be a shift, and that was a real bug.** The old code added
-    /// (129 - darkest) to every pixel and clamped, so a texture whose brightness already
-    /// spanned 0-255 had everything above 126 clamped flat to 255 - half the composition
-    /// gone, on exactly the well-drawn textures that had the most to lose. A stretch maps
-    /// darkest to 129 and brightest to 255 with everything in between kept in proportion,
-    /// which is what the floor was always meant to do.
+    /// It has to be a stretch. Shifting everything up by (129 - darkest) and clamping would
+    /// flatten to 255 everything above 126 in a texture whose brightness spans 0-255 - half the
+    /// composition gone, on exactly the well-drawn textures that have the most to lose.
     /// </summary>
     public static void ConvertWaterToGrey(string imagePath)
     {
@@ -420,17 +415,9 @@ public static class PostProcess
     // Opaque pixels are spared by all three. Alpha at or above BlendOpaqueThreshold was set
     // deliberately, reads as solid in Fancy, and should read as solid here too.
     //
-    // -- WHAT THIS REPLACED, AND WHY IT WAS BACKWARDS --------------------------------------
-    //
-    // The legacy pass (two of them, actually - a "glass" modifier and a "basic glass" one,
-    // dispatched by substring-matching the file name) did the opposite of the above on both
-    // counts. It forced `value = 1.0` on every translucent pixel, erasing the difference
-    // between clear, grey, smoked and black glass outright; and it *added* 0.1 saturation,
-    // which by the paragraph above makes glass strictly more absorptive - the single change
-    // most guaranteed to darken it. It also whited out every pixel below alpha 64 regardless
-    // of colour, so a deliberately tinted low-alpha pane lost its tint entirely.
-
-    // TODO(tuning): every constant below wants an eye against real generated glass.
+    // Two shortcuts are wrong here. Forcing full brightness on translucent pixels erases the
+    // difference between clear, grey, smoked and black glass; raising saturation makes glass
+    // strictly more absorptive, which darkens it.
 
     /// <summary>At or above this alpha a pixel is left completely alone. It was set opaque on
     /// purpose, and a block that reads solid in Fancy should read solid under RTX.</summary>
@@ -466,9 +453,7 @@ public static class PostProcess
     /// Rewrites one colour texture to render correctly under the blend material instance.
     ///
     /// Whether a texture wants this is materials.json's call (`blend_suitable`), not a name
-    /// match here - see AlchitexPipeline.RunWaterGlassPass. The legacy version substring-matched
-    /// "glass" and "copper_grate", which both missed the rest of the fixed set (slime, honey,
-    /// tinted and hard glass) and caught anything else with "glass" in its name.
+    /// match here - see AlchitexPipeline.RunWaterGlassPass.
     ///
     /// Reads once, writes once, as a real .tga beside the original (.tga outranks
     /// .png/.jpg/.jpeg, so the game reads ours and the source is simply never loaded again;
@@ -528,8 +513,7 @@ public static class PostProcess
                     c.R <= BlendHoleChannel && c.G <= BlendHoleChannel && c.B <= BlendHoleChannel)
                 {
                     // A hole, not a colour. White at this alpha is a clear opening; black at
-                    // this alpha is a pane you cannot see through, which is what a grate's
-                    // gaps used to render as.
+                    // this alpha is a pane you cannot see through.
                     fb[x, y] = Color.FromArgb(alpha, 255, 255, 255);
                     continue;
                 }
@@ -623,17 +607,12 @@ public static class PostProcess
     /// untouched. If a manifest arrives broken it leaves broken - diagnosing our own output
     /// is impossible if we are also silently rewriting things nobody asked us to.</para>
     ///
-    /// <para>This rule was learned the hard way. An <c>EnsureMinEngineVersion</c> step used to
-    /// force <c>header.min_engine_version</c> to the int triplet <c>[1,21,50]</c> whenever it
-    /// wasn't already an int array of length 3 - which meant a SemVer *string* was rewritten
-    /// as an array, and an absent field was invented from nothing. That silently broke every
-    /// format_version 3 pack, because v3 accepts only the string form: MultiPixel came in
-    /// with <c>"min_engine_version": "1.20.60"</c> and went out with <c>[1,21,50]</c>, which
-    /// the game rejects. Nothing about producing an RTX pack requires touching that field, so
-    /// the step is gone rather than made format-aware. Branching on format_version would have
-    /// bought a second code path to maintain for a change we never needed to make.</para>
+    /// <para><c>header.min_engine_version</c> is the field most tempting to "fix" and the one that
+    /// breaks packs: format_version 3 accepts only the string form, so rewriting
+    /// <c>"1.20.60"</c> as <c>[1,21,50]</c> gets the pack rejected by the game. Nothing about
+    /// producing an RTX pack requires touching it.</para>
     ///
-    /// <para>format_version is the one bump that stays, and it is not an exception to the
+    /// <para>The format_version bump is not an exception to the
     /// rule: capabilities are a v2+ concept, so a v1 manifest that kept v1 would silently
     /// ignore the "raytraced" capability this method just added. It is the cost of an edit we
     /// do make, not an uninvited improvement. A v2 or v3 manifest is left exactly where it
@@ -1042,10 +1021,8 @@ public static class PostProcess
     /// "padding" is dropped the same way if present: Mojang has since removed that property
     /// from the game entirely, so a pack still carrying it is just stale.
     ///
-    /// No longer touches "variations"/texture selection. That existed in legacy only to
-    /// work around a game bug where texture-variation slots couldn't load PBR data -
-    /// Bedrock RTX can do that now, so forcibly collapsing variations here would just be
-    /// actively wrong.
+    /// "variations" are left alone: Bedrock RTX loads PBR data for texture-variation slots, so
+    /// collapsing them would only take artwork away.
     ///
     /// A textures/ folder with no terrain_texture.json at all (or one that's empty/doesn't
     /// parse to a JSON object) gets a minimal one written from scratch, so every folder
@@ -1212,8 +1189,7 @@ public static class PostProcess
     /// One icon: the original centered on a square canvas with a gradient background
     /// (average-icon-color -> a colour of its own palette) showing through any transparent
     /// area, a per-side accent frame picked at random from <paramref name="palette"/>, and
-    /// Alchitex's badge in the bottom-left corner. Ported from legacy IconDesigner off GDI+
-    /// onto Magick.NET's Composite/Draw API and the `gradient:` pseudo-format.
+    /// Alchitex's badge in the bottom-left corner.
     ///
     /// <b>The output is always <c>&lt;name&gt;.png</c>, whatever was read</b>, because
     /// <c>pack_icon.png</c> is the only thing Bedrock looks for - a pack shipping its icon as

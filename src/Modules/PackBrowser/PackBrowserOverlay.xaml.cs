@@ -771,10 +771,9 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     }
 
     /// <summary>
-    /// ExpImpDel narrates each file as it extracts. The message itself is dropped - the
-    /// titlebar it used to be written into belongs to MainWindow now - and what is kept is the
-    /// one bit of it the user was actually reading at that speed: that an import is running.
-    /// It is also written to Trace, so the detail is still there when something goes wrong.
+    /// ExpImpDel narrates each file as it extracts, faster than anyone could read it. The one bit
+    /// worth showing is that an import is running; the detail goes to Trace, for when something goes
+    /// wrong.
     /// </summary>
     private void OnImportStatusChanged(string message)
     {

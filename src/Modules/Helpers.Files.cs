@@ -81,8 +81,8 @@ public static partial class Helpers
     ///
     /// <para><b>One at a time, process-wide.</b> Each call writes its own .bat to the temp
     /// folder and launches an elevated cmd for it, so N overlapping calls means N scripts and
-    /// N UAC prompts queued up behind each other - which is exactly what an impatient
-    /// double-click on an install button used to produce. A call that arrives while another is
+    /// N UAC prompts queued up behind each other - what an impatient double-click on an install
+    /// button would produce. A call that arrives while another is
     /// still running is therefore <b>refused outright</b> (returns false) rather than queued:
     /// queuing is the symptom, not the fix, and a prompt the user has already stopped expecting
     /// is worse than no prompt at all.</para>
@@ -129,9 +129,8 @@ public static partial class Helpers
     /// first copy that fails deletes every staged file and exits 1, so nothing in the destination
     /// changed. Only then is each staged file moved over its destination - a rename within one
     /// folder, which leaves the original alone if it fails (a file the game holds open, say) and
-    /// sets the exit code. Copying straight over a destination is what this replaced, and
-    /// <c>copy</c> deletes the destination when it fails partway: the game was left without the
-    /// files it was being given.</para>
+    /// sets the exit code. Never copy straight over a destination: <c>copy</c> deletes it when it
+    /// fails partway, which leaves the game without the files it was being given.</para>
     ///
     /// <para><b><c>/D</c> is what makes the copy work at all on some installs.</b> The app's data
     /// folder is EFS-encrypted when the app lives on a drive other than the system's, and

@@ -343,10 +343,9 @@ public static class AlchitexPipeline
         // root, subpacks included - fine to use here since we only need Color.FilePath,
         // which isn't file-existence-gated the way Mer/NormalOrHeight are.
         //
-        // Which textures want it is materials.json's answer (blend_suitable), not a name
-        // match - see PostProcess.MakeBlendSuitable for what the name match used to get
-        // wrong. The decision is made here rather than inside the pass so there is exactly
-        // one place that knows the rule.
+        // Which textures want it is materials.json's answer (blend_suitable), not a name match -
+        // see PostProcess.MakeBlendSuitable. The decision is made here rather than inside the
+        // pass so there is exactly one place that knows the rule.
         foreach (var rs in TextureSetHelper.ResolveTextureSets(packRoot))
         {
             if (rs.Color.FilePath == null) continue;

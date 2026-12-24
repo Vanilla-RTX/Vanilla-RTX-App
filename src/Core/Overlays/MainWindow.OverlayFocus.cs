@@ -11,10 +11,10 @@ namespace Vanilla_RTX_App;
 /// <para><b>An overlay blocks the pointer and nothing else.</b> Settings, Help/Bugs and the
 /// module host are hit-test-visible layers over the window's body, so a click can't reach what
 /// is underneath - but XAML's focus navigation walks the visual tree without regard to
-/// z-order or occlusion, so Tab walks straight into the body's buttons behind the acrylic and
-/// Space presses them. That is how a second module used to open over the first, and a third over
-/// that: the return button closes only the newest, and every module left underneath kept its
-/// controls locked. Everything below makes "covered" mean covered for the keyboard too.</para>
+/// z-order or occlusion, so Tab walks straight into the body's buttons behind the overlay and
+/// Space presses them. That could stack a second module over the first, where the return button
+/// closes only the newest and the one underneath keeps its controls locked. Everything below
+/// makes "covered" mean covered for the keyboard too.</para>
 ///
 /// <para><b>One rule, applied at the window's root, for every overlay at once:</b> while one is
 /// open, focus may be inside the topmost open overlay, in the titlebar, or outside this window's

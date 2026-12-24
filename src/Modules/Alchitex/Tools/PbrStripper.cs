@@ -58,9 +58,8 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 /// texture set. The two optional parameters narrow that for PbrTestBench, which regenerates
 /// individually chosen textures in a folder of somebody's working files and must not touch
 /// the ones sitting next to them. They exist so there is exactly one implementation of
-/// "which files is it safe to delete here" - an earlier version of the test bench carried
-/// its own copy, including its own copy of ExtensionVariants, which is precisely the kind of
-/// duplicate that goes stale the first time this rule changes.
+/// "which files is it safe to delete here": a second copy goes stale the first time the rule
+/// changes.
 /// </summary>
 public static class PbrStripper
 {

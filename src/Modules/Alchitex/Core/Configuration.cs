@@ -217,9 +217,9 @@ public sealed class MaterialEntry
     ///
     /// A flat list of names, and deliberately data rather than code: the set is fixed and
     /// small, but which *file* holds each of them is a pack's own business, and the list is
-    /// online-updatable here (AlchitexAssets) where a name match inside the pipeline needed a release.
-    /// The legacy pass substring-matched "glass" and "copper_grate", which both missed most
-    /// of the set and caught anything else with "glass" in its name.
+    /// online-updatable here (AlchitexAssets) where a name match inside the pipeline would need
+    /// a release. Matching on "glass" would also miss half the set and catch anything else with
+    /// "glass" in its name.
     ///
     /// Not derivable from a finished pack, so the bootstrapper never writes it.
     /// </summary>
@@ -388,23 +388,20 @@ public static class MaterialDefaults
 // AlchitexJsonContext - source-generated JSON metadata for trim-safe (de)serialization,
 // same approach as Core/Teletext.cs's TeletextJsonContext.
 //
-// This is NOT optional polish. Release builds set PublishTrimmed, and every one of these
-// shapes was previously (de)serialized reflectively, so the trimmer had no way to see
-// that MaterialEntry's property setters are ever called and stripped them. The failure
-// was silent and nasty: MaterialsConfig.Load and PbrBlacklist.Load both swallow their
-// exceptions and degrade to "neutral default for everything", so a trimmed Release build
-// quietly generated flat default PBR for every block and ignored the blacklist entirely,
-// while Debug worked perfectly. Anything new that (de)serializes a materials.json shape
-// needs a [JsonSerializable] line here and a Default.<Type> call site, not a bare
+// This is NOT optional polish. Release builds set PublishTrimmed, and deserializing these
+// shapes reflectively gives the trimmer no way to see that MaterialEntry's property setters are
+// ever called, so it strips them. The failure is silent and nasty: MaterialsConfig.Load and
+// PbrBlacklist.Load both swallow their exceptions and degrade to "neutral default for
+// everything", so a trimmed Release build generates flat default PBR for every block while
+// Debug works perfectly. Anything new that (de)serializes a materials.json shape needs a
+// [JsonSerializable] line here and a Default.<Type> call site, not a bare
 // JsonSerializer.Deserialize<T>.
 //
-// The blacklist is no longer listed here: it is a flat array of strings with no POCO to
-// strip, so it is read as nodes through MinecraftJson instead - which also makes it
-// tolerant of the comments and trailing commas JsonSerializer refused.
+// The blacklist needs no line here: it is a flat array of strings, read as nodes through
+// MinecraftJson, which also tolerates comments and trailing commas.
 //
-// Read options mirror what the hand-rolled JsonSerializerOptions used to set: hand-edited
-// pack files carry comments and trailing commas, and property names shouldn't be
-// case-sensitive.
+// Read options: hand-edited pack files carry comments and trailing commas, and property names
+// shouldn't be case-sensitive.
 // =====================================================================================
 [JsonSourceGenerationOptions(
     PropertyNameCaseInsensitive = true,

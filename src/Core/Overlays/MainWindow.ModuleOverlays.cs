@@ -25,10 +25,8 @@ namespace Vanilla_RTX_App;
 ///
 /// <para><b>The lifecycle is deliberately a window's lifecycle</b> (see
 /// <see cref="ModuleOverlay"/> for the full reasoning): constructed on open, torn down on
-/// close. The visible gain over the windows these replace is not that state survives a close -
-/// it doesn't, and shouldn't - it is that the log, the lamp, the progress bar and the titlebar
-/// stay on screen the whole time a module is open, and that Help and Bugs can be read over a
-/// module without disturbing it.</para>
+/// close. The log, the lamp, the progress bar and the titlebar stay on screen the whole time a
+/// module is open, and Help and Bugs can be read over it without disturbing it.</para>
 /// </summary>
 public sealed partial class MainWindow
 {
@@ -46,10 +44,9 @@ public sealed partial class MainWindow
     private const double MODULE_FADE_MS = 125;
 
     /// <summary>
-    /// This window's content as a <see cref="FrameworkElement"/> - a XamlRoot, a dispatcher
-    /// and a theme, which is all anything that used to take the whole Window actually wanted
-    /// from it. <see cref="Modules.ImportDialogs"/> is the case that made it worth naming: a
-    /// module is a control now and cannot hand one a window.
+    /// This window's content as a <see cref="FrameworkElement"/> - a XamlRoot, a dispatcher and a
+    /// theme, which is all <see cref="Modules.ImportDialogs"/> and the like need. A module is a
+    /// control, so it has no window of its own to hand them.
     /// </summary>
     internal FrameworkElement RootElement => (FrameworkElement)Content;
 
@@ -175,9 +172,8 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Logs a module's result the way every one of these has reported since they were windows:
-    /// its own log level on success, Error on a failure that had something to say, and silence
-    /// when the message is empty.
+    /// Logs a module's result once it closes: its own log level on success, Error on a failure
+    /// that had something to say, and silence when the message is empty.
     /// </summary>
     internal void LogModuleResult(ModuleOverlay overlay, LogLevel level)
     {

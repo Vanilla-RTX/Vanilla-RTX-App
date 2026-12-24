@@ -114,11 +114,10 @@ public static class PbrTestBench
     /// Resolves a raw selection (files, folders, or a mix - from the picker or from a drop)
     /// into the exact images that will be fed in and the folders that will be written to.
     ///
-    /// A picked FILE means that file and nothing else. This is deliberate and was once
-    /// wrong: an earlier version resolved a file to its containing folder and then scanned
-    /// that, so picking one texture silently pulled in every other texture beside it - and,
-    /// worse, put them all in scope for removal. A picked FOLDER means the images in it,
-    /// subfolders included only if ScanFoldersRecursively says so.
+    /// A picked FILE means that file and nothing else. Resolving it to its containing folder and
+    /// scanning that would silently pull in every other texture beside it - and, worse, put them
+    /// all in scope for removal. A picked FOLDER means the images in it, subfolders included only
+    /// if ScanFoldersRecursively says so.
     ///
     /// The extension list is TextureSetOrchestratorOptions.CandidateExtensions, not a local
     /// copy, so "what counts as a texture" can never disagree with what the pipeline itself

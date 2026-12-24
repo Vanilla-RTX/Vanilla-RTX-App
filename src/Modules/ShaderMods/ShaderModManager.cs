@@ -13,12 +13,6 @@ using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.ShaderMods;
 
-// the whole code path related to backing up defaults can be pruned.
-// instead, adapt another approach that redirects mat.bin files via materials.index.json in the materials folder?
-// How will that work for reliability? the game might update that json file with updates, current design has a lot of control over things
-// think it through later. for now, things are tesetd and good, no reason to change the approach, it is robust, it works, it backs up the files literally!
-
-
 internal class LocalPresetData
 {
     public LocalPresetData() { }
@@ -1344,18 +1338,10 @@ public static class SmartPresetSorter
     /// This means version numbers are only compared once the surrounding text has
     /// already matched (or once positions line up) - i.e. names are effectively
     /// grouped by their shared leading text first, and ordered by version within
-    /// that group. This is a deliberate choice, not an oversight: an earlier
-    /// revision of this method tried to be "smarter" by scanning the whole name for
-    /// a version number and comparing that first, globally, before anything else.
-    /// That broke completely unrelated names - e.g. "Strawberry RT Build 2.0"
-    /// jumped above every "BetterRTX 1.4.4: ..." entry purely because 2 > 1,
-    /// even though they're different products with no meaningful relationship
-    /// between their version numbers. A version number is only meaningfully
-    /// comparable between two items that are actually the same thing, and the only
-    /// generally reliable signal for "the same thing" in a bare name string is its
-    /// shared text - which is exactly what positional comparison already uses.
-    /// Trying to bypass that requires guessing at identity in a way that can't be
-    /// done safely without hardcoding specific product/brand names.
+    /// that group. A version number is only meaningfully comparable between two items that
+    /// are the same thing, and the only reliable signal for that in a bare name is its shared
+    /// text. Scanning the whole name for a version and comparing that first would put
+    /// "Strawberry RT Build 2.0" above every "BetterRTX 1.4.4: ..." purely because 2 > 1.
     ///
     /// Known accepted limitation: if a product fully renames its naming scheme
     /// (e.g. "BetterRTX 1.4.4: Foo" becomes "BetterRTX Preset Pack (v1.5.0): Foo"),
@@ -1367,9 +1353,8 @@ public static class SmartPresetSorter
     ///
     /// Text segments are normalized before comparison: separator punctuation
     /// (":", "-", "–", "—", "_", etc.) is collapsed into plain spaces, so symbols
-    /// like an em dash don't get compared as if they were letters (which is what
-    /// caused an undecorated name like "...Default" to previously sort below
-    /// dash-prefixed variants purely due to punctuation, not wording).
+    /// like an em dash don't get compared as if they were letters - an undecorated name like
+    /// "...Default" would otherwise sort below dash-prefixed variants).
     /// </summary>
     public static int ComparePresetNames(string? name1, string? name2)
     {

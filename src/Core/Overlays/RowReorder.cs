@@ -17,7 +17,7 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// surface with a shadow, follows the pointer up and down only, the other rows slide
 /// out of its way, and it settles back into the surface when let go.
 ///
-/// <para><b>Why this exists beside ListView's own reordering:</b> that one is an OS drag-and-drop,
+/// <para><b>Why not ListView's own reordering:</b> that one is an OS drag-and-drop,
 /// whose image is a system-owned window. It follows the pointer in both directions and out of the
 /// app, and none of its look can be changed.</para>
 ///

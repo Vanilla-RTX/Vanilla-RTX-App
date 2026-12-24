@@ -31,10 +31,9 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// convention <c>MainWindow.LampAnimator.cs</c> and <c>PackBrowserOverlay.BadgeVFX.cs</c> follow.
 /// It is not a partial of MainWindow (two XAML files cannot compile into one class) and it does
 /// not need to be: the split is by what you are looking at. What is on the main window is
-/// handled in <c>MainWindow.xaml.cs</c>; what is on this panel - including the wipe and the
-/// debug report, which used to sit over there and be called across - is handled here.</para>
+/// handled in <c>MainWindow.xaml.cs</c>; what is on this panel is handled here.</para>
 ///
-/// <para><b>What it still reaches into MainWindow for is only what belongs to that window:</b>
+/// <para><b>What it reaches into MainWindow for is only what belongs to that window:</b>
 /// its progress bar, its control lock, its log and its lamp. Those are reached through
 /// <see cref="_host"/> rather than raised as events, because every one of them is a change to
 /// that window and this control only ever lives inside it.</para>
@@ -936,10 +935,8 @@ public sealed partial class SettingsOverlay : UserControl
     // =========================================================================
     //  Maintenance
     //
-    //  Both of these used to live on MainWindow and be called across from here. They are the
-    //  settings panel's own work - nothing else in the app offers either - so they sit with the
-    //  panel that offers them. What they still reach into MainWindow for is only what genuinely
-    //  belongs to that window: its progress bar, its control lock, its log and its lamp.
+    //  Reaches into MainWindow only for what belongs to that window: its progress bar, its control
+    //  lock, its log and its lamp.
     // =========================================================================
 
     private void HardResetButton_Click(object sender, RoutedEventArgs e)

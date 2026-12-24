@@ -310,11 +310,9 @@ public static class TextureSetHelper
     /// </summary>
     public static LoadedTextureSet? LoadTextureSet(ResolvedTextureSet rs)
     {
-        // previously, if the color layer loaded fine but the MER or normal
-        // layer then *threw* while loading (rather than just returning null),
-        // the already-loaded colorBmp/merBmp were never disposed - a real (if rare)
-        // native GDI+ handle + memory leak. Track everything allocated here and
-        // dispose it on any failure path via `finally`.
+        // A layer can throw while loading as well as return null, and the ones already loaded
+        // would leak their native GDI+ handles. Track everything allocated here and dispose it
+        // on any failure path via `finally`.
         Bitmap? colorBmp = null;
         Bitmap? merBmp = null;
         Bitmap? normalBmp = null;
@@ -547,12 +545,9 @@ public static class TextureSetHelper
 
             case ".png":
                 {
-                    // EnsureArgb32 returns the *same* instance when bmp is already
-                    // Format32bppArgb (the common case). The old code wrapped that in a
-                    // `using`, which disposed the caller's bitmap here - and then the
-                    // orchestrator disposed it again a moment later. Bitmap.Dispose()
-                    // happens to tolerate double-dispose, but it's fragile to rely on
-                    // that; only dispose the canonical copy when it's actually a new object.
+                    // EnsureArgb32 returns the *same* instance when bmp is already Format32bppArgb (the
+                    // common case), and that one is the caller's to dispose. Only dispose the canonical
+                    // copy when it's actually a new object.
                     var canonical = EnsureArgb32(bmp);
                     try { canonical.Save(originalPath, ImageFormat.Png); }
                     finally { if (!ReferenceEquals(canonical, bmp)) canonical.Dispose(); }

@@ -25,9 +25,7 @@ namespace Vanilla_RTX_App.Modules;
 internal static class ProcessorVariables
 {
 
-    /// <summary>
-    /// If set to true, replaces height values, if any, with uniform fog, this was planned to be exposed to user
-    /// But the app later pivoted towards "making everything dumb simple" and this option wouldn't have been "simple" enough.
+    /// Replaces height values, if any, with uniform fog. Not exposed to the user.
     /// </summary>
     public const bool FOG_UNIFORM_HEIGHT = false;
 
@@ -45,8 +43,8 @@ internal static class ProcessorVariables
 
     /// <summary>
     /// Ambient light tracks the emissivity multiplier 1:1 up to the knee, then saturates along
-    /// a hyperbolic tail instead of continuing to climb -- a 16x multiplier paired with the
-    /// toggle used to dump 17 uniform green over every pixel. Tail approaches
+    /// a hyperbolic tail instead of continuing to climb: 1:1 all the way, a 16x multiplier paired
+    /// with the toggle would dump 17 uniform green over every pixel. Tail approaches
     /// 1 + KNEE + SOFTNESS (12) but never reaches it; at the slider's 16x ceiling it reads 10.
     /// </summary>
     public const double AMBIENT_LINEAR_KNEE = 4.5;
@@ -343,15 +341,11 @@ public class Tuner
                 // enabled ops → save dirty layers → dispose) as a single unit, in parallel
                 // across texture sets. This matters for two reasons beyond raw throughput:
                 //  - Progress becomes accurate. Decoding images from disk is frequently the
-                //    actual bottleneck (more so now that LockBits made the pixel math fast),
-                //    so folding load+save into the reported unit means the bar moves with
-                //    where the time is really going, instead of sitting at 0 through the
-                //    whole load phase and then jumping to 100 once the fast math phase runs.
-                //  - Cancellation becomes responsive. Previously ALL images in a pack were
-                //    loaded synchronously (uncancellable) before any parallel work began, so
-                //    hitting "Scram" during that phase did nothing until it finished on its
-                //    own. Now the token is checked once per texture set, so worst case you
-                //    wait for one image's load+process+save instead of the whole pack's.
+                //    actual bottleneck (LockBits makes the pixel math fast), so folding load+save into
+                //    the reported unit means the bar moves with where the time is really going, instead
+                //    of sitting at 0 through a load phase and then jumping to 100.
+                //  - Cancellation is responsive. The token is checked once per texture set, so worst
+                //    case you wait for one image's load+process+save rather than the whole pack's.
                 Parallel.ForEach(resolved, parallelOptions, rs =>
                 {
                     cancellationToken.ThrowIfCancellationRequested();
@@ -487,23 +481,14 @@ public class Tuner
             wasCancelled = true;
         }
 
-        // NOTE: an earlier version of this method called GC.Collect(blocking: true,
-        // compacting: true, GCCollectionMode.Aggressive) here to reclaim the RAM
-        // this file's class-level doc comment above used to describe. Removed: a
-        // blocking, compacting Gen2 collection stops *every* thread in the process,
-        // not just this one - including the UI thread and any other window's message
-        // pump. If another window was mid-initialization (e.g. an `await Task.Delay(...)`
-        // continuation queued on the UI dispatcher) when this fired, that continuation
-        // would sit frozen for however long the collection took, then resume against
-        // UI state that may no longer be valid - which is what caused the
-        // "WinUI Desktop Window object has already been closed" crash. The elevated
-        // idle RAM this was trying to fix is cosmetic (see the comment on
-        // TuneSelectedPacks' summary above) and not worth risking that.  If reclaiming
-        // it is still wanted, do it non-blocking and only when the app is truly idle
-        // (e.g. from the main window, once no tuning is running and no other windows
-        // are open) with `GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized,
-        // blocking: false, compacting: false)` - non-blocking mode lets the GC fold
-        // the work into its normal background collections instead of stopping the world.
+        // Don't force a collection here to reclaim the RAM a tuning run leaves behind. A blocking,
+        // compacting Gen2 collection stops *every* thread in the process, the UI thread and any
+        // other window's message pump included; a continuation frozen by it resumes against UI
+        // state that may no longer be valid and crashes ("WinUI Desktop Window object has already
+        // been closed"). The elevated idle RAM is cosmetic (see TuneSelectedPacks' summary). If it
+        // ever has to be reclaimed, do it only when the app is truly idle, with
+        // GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false, compacting: false),
+        // which folds the work into the normal background collections.
 
         stopwatch.Stop();
 

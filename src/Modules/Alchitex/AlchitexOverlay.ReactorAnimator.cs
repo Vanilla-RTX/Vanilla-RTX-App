@@ -95,10 +95,9 @@ public enum ReactorWashDirection
 /// BeginAbortHint and PlayErrorFlash are neither pulse-driven nor flourishes, and they touch
 /// no tile directly - they only flip _activePalette, for as long as the pointer hovers or a
 /// fixed interval respectively, and let whatever is already painting the grid (a phase, a
-/// flourish, either one) carry on completely undisturbed underneath. Both used to claim the
-/// grid and paint their own shape over it; that was reverted because it meant the one thing
-/// actually happening at the time - the run's own progress, or the eject animation for the
-/// very pack that just failed - was exactly what got hidden.
+/// flourish, either one) carry on completely undisturbed underneath. Painting a shape of their
+/// own over the grid would hide the one thing actually happening at the time - the run's own
+/// progress, or the eject animation for the very pack that just failed.
 ///
 /// Everything routes through AnimateTile/SetBloom, which honor
 /// EnvironmentVariables.Persistent.SuspendUIAnimations: with it on, every transition is applied
@@ -138,12 +137,10 @@ public sealed class ReactorAnimator
     };
 
     /// <summary>
-    /// A parallel five-step ramp in red, index-for-index the same shape as Palette. The
-    /// abort cross used to be three hand-picked reds with no relationship to anything else
-    /// in the class; this is that same ramp generalized into a real second palette, so any
-    /// index-based pattern - the cross, a future stance, whatever StepBusyWork happens to be
-    /// rolling at the moment - can be told to read against red instead of blue without a
-    /// second copy of the logic that paints it. See _activePalette.
+    /// A parallel five-step ramp in red, index-for-index the same shape as Palette, so any
+    /// index-based pattern - whatever StepBusyWork happens to be rolling at the moment - can be
+    /// told to read against red instead of blue without a second copy of the logic that paints
+    /// it. See _activePalette.
     /// </summary>
     public static readonly Color[] AlertPalette =
     {
@@ -159,8 +156,8 @@ public sealed class ReactorAnimator
     /// against. Swapping this is the entire "go red" mechanism: whatever is already running
     /// (StepBusyWork, a gradient sweep, a ripple, any of it) keeps painting the exact same
     /// indices it always would, and this one field decides whether that comes out blue or
-    /// red. See BeginAbortHint and PlayErrorFlash - neither one paints anything of its own
-    /// any more; they just flip this and let the animation already in flight carry the rest.
+    /// red. See BeginAbortHint and PlayErrorFlash - neither paints anything of its own; they
+    /// just flip this and let the animation already in flight carry the rest.
     /// </summary>
     private Color[] _activePalette = Palette;
 
@@ -219,15 +216,13 @@ public sealed class ReactorAnimator
 
     private readonly SolidColorBrush[,] _brushes = new SolidColorBrush[GridSize, GridSize];
 
-    // One storyboard per tile, built once and reused forever, and this matters far more
-    // than it looks. The obvious version news up a Storyboard per colour change and
-    // Begin()s it, and nothing ever stops the one before: Pulse repaints nine tiles up to
-    // fourteen times a second for the length of a run, the press-hold, orbit and abort
-    // timers add their own, and the one-shot flourishes fire several per tile at once. Each
-    // of those is a dependent animation ticking on the UI thread, and they accumulated on
-    // every brush - which is what made the button lock the window up under a fast pack or
-    // an impatient click. Nine live storyboards is now the hard ceiling, whatever the
-    // pipeline does.
+    // One storyboard per tile, retired before the next starts, and this matters far more than
+    // it looks. A new Storyboard per colour change that never stops the one before piles up:
+    // Pulse repaints nine tiles up to fourteen times a second for the length of a run, the
+    // press-hold, orbit and abort timers add their own, and the one-shot flourishes fire
+    // several per tile at once. Each is a dependent animation ticking on the UI thread, and
+    // enough of them lock the window up under a fast pack or an impatient click. Nine live
+    // storyboards is the hard ceiling, whatever the pipeline does.
     private readonly Storyboard?[,] _tileStoryboards = new Storyboard?[GridSize, GridSize];
 
     private readonly Random _random = new();
@@ -574,16 +569,13 @@ public sealed class ReactorAnimator
     /// The reactor's "click me and this stops" face, shown while the pointer is over the
     /// button during a run: the whole grid switches to the alert palette, full stop. No
     /// shape, no timer, no repaint of its own - the switch is the entire effect. Whatever the
-    /// pipeline is already animating keeps animating exactly as it would (Pulse is no longer
-    /// gated on this - see its own remarks), and every colour in this class already resolves
-    /// through _activePalette, so it simply reads red instead of blue from here on.
+    /// pipeline is already animating keeps animating exactly as it would, and every colour in
+    /// this class already resolves through _activePalette, so it simply reads red instead of
+    /// blue from here on.
     ///
-    /// This replaced a fixed red cross that painted over and froze whatever was running
-    /// underneath. The interruption was the point once, but it meant hovering hid the one
-    /// thing that would actually tell you whether the run itself was still healthy - the X
-    /// looked the same whether the pack behind it was breezing through or stuck. A plain
-    /// palette swap says "you can stop this" without hiding "and here's what stopping it
-    /// would cost you".
+    /// Nothing is painted over the run on purpose. Hovering must not hide the one thing that
+    /// tells you whether the run is still healthy; a palette swap says "you can stop this"
+    /// without hiding "and here's what stopping it would cost you".
     ///
     /// The bloom is left completely alone. It belongs to the run, and the run is still
     /// going until the user actually commits.
@@ -660,10 +652,9 @@ public sealed class ReactorAnimator
     private const double ErrorFlashDurationMs = 510;
 
     // Reverts _activePalette once the window above has elapsed. A dedicated timer rather
-    // than hooking a tile storyboard's Completed event: this no longer paints anything of
-    // its own to hook (see PlayErrorFlash), and even if it did, a storyboard interrupted
-    // early never raises Completed - a palette stuck on red because of that would be exactly
-    // the kind of orphaned state this class otherwise works hard to avoid. Restarting the
+    // than hooking a tile storyboard's Completed event: PlayErrorFlash paints nothing of its
+    // own to hook, and a storyboard interrupted early never raises Completed, which would
+    // leave the palette stuck on red. Restarting the
     // timer on every call, rather than letting an earlier one fire mid-flash, is what makes
     // back-to-back errors extend the red window instead of cutting each other off early.
     private DispatcherTimer? _errorFlashRevertTimer;
@@ -676,12 +667,9 @@ public sealed class ReactorAnimator
     /// for the very same pack) keeps animating completely undisturbed and simply reads red
     /// instead of blue while this is up.
     ///
-    /// This used to paint its own flat flash across the grid, and that was the wrong idea:
-    /// a tile runs exactly one storyboard, so painting a flash meant *replacing* whatever
-    /// animation was already there rather than recolouring it - the eject wave underneath
-    /// simply never got to run, because this cancelled it. Decoupling colour from animation
-    /// only holds if colour changes never touch the animation, which is the one thing the
-    /// old version did.
+    /// It must not paint a flash of its own. A tile runs exactly one storyboard, so painting
+    /// one means *replacing* whatever animation is already there rather than recolouring it,
+    /// and the eject wave underneath would never get to run.
     /// </summary>
     public void PlayErrorFlash()
     {
@@ -718,10 +706,9 @@ public sealed class ReactorAnimator
     // Hovering and pressing share this one mechanic rather than each getting its own -
     // corners dark/edges bright while hovering, corners bright/edges dark while pressed (see
     // _flowerInverted) - so press reads as unmistakably the same shape doing the opposite
-    // thing, rather than a second silhouette for the eye to learn. Press used to fire a
-    // repeating ripple instead, and that read as a smaller version of Staging's own
-    // continuous ripple rather than something that belonged to the button itself; reusing
-    // the flower here fixed that by construction, since the two no longer share an effect.
+    // thing, rather than a second silhouette for the eye to learn. A ripple on press would
+    // read as a smaller version of Staging's own rather than something that belongs to the
+    // button.
 
     private static readonly (int Row, int Col)[] FlowerCorners =
     {
@@ -735,8 +722,7 @@ public sealed class ReactorAnimator
 
     // Palette[3]/[4] are the two darkest blues, Palette[0]/[1] the two brightest - the same
     // contrast the resting diagonal itself spans, just regrouped into two rings instead of
-    // one ramp. Which ring draws which is decided per call by _flowerInverted, not baked
-    // into these two arrays any more.
+    // one ramp. Which ring draws which is decided per call by _flowerInverted.
     private static readonly int[] FlowerDarkShades = { 3, 4 };
     private static readonly int[] FlowerBrightShades = { 0, 1 };
 
@@ -929,9 +915,8 @@ public sealed class ReactorAnimator
 
         // The waiting orbit owns the whole grid while it's up - see BeginWaiting. It isn't a
         // flourish; it means the user is being told something more important than progress.
-        // The abort stance used to own the grid the same way; it no longer does (see
-        // BeginAbortHint) - pulses keep landing normally while hovering, which is what lets
-        // the alert palette show whatever the pipeline is actually doing instead of hiding it.
+        // Hovering to abort doesn't stop here (see BeginAbortHint): pulses keep landing, which is
+        // what lets the alert palette show whatever the pipeline is actually doing.
         if (_isWaiting) return;
 
         // A pack finishing is the one thing the reactor must never fail to say, and a
@@ -1005,12 +990,11 @@ public sealed class ReactorAnimator
             // the end of a run reads as something tracing its way out rather than another
             // sweep - these are bookkeeping over a finished pack, not work across it.
             //
-            // The ripple was tried here and does not belong: post-processing is over in a
-            // blink against a texture pass measured in seconds, so a half-second flourish
-            // hung on it was never actually seen. It lives in StepBusyWork instead, which
-            // is the only phase that runs long enough to show anything off. Anything else
-            // wanting a flourish should ask the same question first - is this phase on
-            // screen long enough to finish one?
+            // No flourish belongs here: post-processing is over in a blink against a texture pass
+            // measured in seconds, so a half-second ripple hung on it would never be seen.
+            // StepBusyWork is the phase that runs long enough to show one off. Anything else wanting
+            // a flourish should ask the same question first - is this phase on screen long enough
+            // to finish one?
             case Core.AlchitexPhase.Finalizing:
             case Core.AlchitexPhase.Bookkeeping:
                 StepTrail();
@@ -1112,9 +1096,8 @@ public sealed class ReactorAnimator
     /// <summary>
     /// Which uniform field a ripple plays against, rerolled every call so a run of them (a
     /// held press, a Staging phase) doesn't look identical throughout. All three guarantee a
-    /// full-range swing on every cell - the old design settled every ring back to the
-    /// diagonal resting layout, so whichever corner already sat close to the peak barely
-    /// moved and the wave only ever "manifested" toward the opposite corner.
+    /// full-range swing on every cell. Settling back to the diagonal resting layout would not:
+    /// whichever corner already sat close to the peak would barely move.
     /// </summary>
     private enum RippleField
     {

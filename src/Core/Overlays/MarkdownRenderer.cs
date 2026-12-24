@@ -660,13 +660,10 @@ public sealed class MarkdownRenderer
     /// ones share what is left in proportion to how much text they hold, wrapping inside it -
     /// roughly what GitHub does with the same table.
     ///
-    /// <para><b>A table never scrolls sideways, deliberately.</b> Every column used to be sized
-    /// to its content inside a horizontal ScrollViewer, so a column of sentences ran far off
-    /// the edge and had to be scrolled to be read. That nested ScrollViewer also caused two bugs
-    /// of its own: its scrollbar draws over content rather than beside it, covering the last
-    /// row, and it swallowed mouse-wheel input it had no vertical room to use, so the page
-    /// stopped scrolling whenever the pointer crossed a table. Wrapping removes the need for it,
-    /// and both bugs with it.</para>
+    /// <para><b>A table never scrolls sideways, deliberately.</b> A nested horizontal ScrollViewer
+    /// draws its scrollbar over the last row rather than beside it, and swallows mouse-wheel input it
+    /// has no vertical room to use, so the page stops scrolling whenever the pointer crosses a table.
+    /// Wrapping needs neither.</para>
     ///
     /// <para>A table whose short columns alone are wider than the page is clipped rather than
     /// scrollable - a trade taken knowingly, since documentation tables are a few narrow label

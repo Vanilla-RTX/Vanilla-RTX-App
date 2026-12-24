@@ -15,11 +15,10 @@ namespace Vanilla_RTX_App.Modules.Json;
 /// The app's one JSON reading/writing layer for files it did not author itself: Bedrock
 /// manifests, terrain_texture.json, .texture_set.json, fog files, third-party API payloads.
 ///
-/// <para><b>Why this exists.</b> Every module used to carry its own parser, and they disagreed
-/// on what "valid JSON" means. Real pack files in the wild routinely carry <c>//</c> and
-/// <c>/* */</c> comments, trailing commas, <b>duplicate keys</b>, quoted numbers, and
-/// mixed-type fields - Bedrock's own reader tolerates all of it, so ours has to. Newtonsoft
-/// swallowed most of it silently; System.Text.Json throws by default, and its
+/// <para><b>Why this exists.</b> Real pack files routinely carry <c>//</c> and <c>/* */</c>
+/// comments, trailing commas, <b>duplicate keys</b>, quoted numbers and mixed-type fields.
+/// Bedrock's own reader tolerates all of it, so ours has to, and every module has to agree on
+/// what counts. System.Text.Json throws on most of it by default, and its
 /// <see cref="JsonNode.Parse(string, JsonNodeOptions?, JsonDocumentOptions)"/> does something
 /// worse than throw on duplicate keys - it *succeeds*, then throws <c>ArgumentException</c>
 /// later, on the first enumeration, when <see cref="JsonObject"/> materialises its lazy

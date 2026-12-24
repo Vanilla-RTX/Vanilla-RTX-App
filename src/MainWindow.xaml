@@ -207,10 +207,9 @@
 
              All three open an overlay that starts 36px down - flush under this bar's
              bevelled bottom edge - so the body of the window is what gets replaced and
-             the titlebar keeps reading as the app's frame. That is the whole reason
-             these three are here and Discord/Ko-fi/theme/animations are not: those four
-             change something, they don't open anything, and they live in the settings
-             panel now.
+             the titlebar keeps reading as the app's frame. That is the rule for what goes
+             here: something that changes a setting rather than opening anything belongs in
+             the settings panel.
              ═══════════════════════════════════════════════════════════════════ -->
         <Border x:Name="TitleBarActions"
                 Margin="-2,-3,16,0"

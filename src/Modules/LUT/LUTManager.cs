@@ -9,11 +9,6 @@ using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.LUT;
 
-// Maybe the same game version change detection and Default preset re-establishment of the shader mod manager must be deployed here as well.
-// Esepcially if down the line Mojang starts updating the luts after 7 years.
-// The only reason it was held back is because you weren't sure if game updates actually revert lut files to default or not...
-// In case of BetterRTX, it was certain material.bin files go back to defaults upon game updates, here, we don't know.
-
 /// <summary>
 /// One LUT preset: a folder holding any subset of the five files the game's ray tracing
 /// folder reads, plus a preview image.
@@ -306,6 +301,9 @@ internal sealed class LUTManager
     /// <summary>
     /// Makes sure this edition's defaults folder holds a copy of every ray tracing file the
     /// game has - the only way back to stock once a preset has been installed.
+    ///
+    /// <para>A backup is kept across game updates, unlike the shader mod manager's: Minecraft
+    /// has never shipped a changed version of these files, so the first copy stays correct.</para>
     ///
     /// <para>Three cases, and the middle one is the one worth reading:</para>
     /// <list type="bullet">

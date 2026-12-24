@@ -67,10 +67,9 @@
              pressed states like any other control that does something.
 
              It is the stock button style with nothing but a corner radius and an alignment
-             changed. An earlier version overrode BorderThickness to drop the right edge, which
-             fights the default template: that border is a two-tone elevation brush and the
-             template swaps it for a flat one on press, so the row visibly changed shape under
-             the pointer and came apart from the accent button glued to it. -->
+             changed. Dropping the right border would fight the default template: that border is a
+             two-tone elevation brush the template swaps for a flat one on press, so the row would
+             change shape under the pointer and come apart from the accent button glued to it. -->
         <Style x:Key="SettingsPathBoxStyle"
                TargetType="Button">
             <Setter Property="CornerRadius" Value="4,0,0,4" />

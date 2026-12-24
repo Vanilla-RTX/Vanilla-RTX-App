@@ -279,8 +279,7 @@
 
                     <!-- ── Customize a BetterRTX preset ─────────────── -->
                     <!-- Solid backdrop behind the hyperlink button: HyperlinkButton's own
-                         background is too translucent against the window now that it's
-                         not sitting on top of the Add button anymore. This mimics a
+                         background is too translucent against the window. This mimics a
                          regular button's background while leaving hover/pressed states
                          to the hyperlink itself. -->
                     <Rectangle Grid.Column="4"

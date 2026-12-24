@@ -12,8 +12,8 @@ using static Vanilla_RTX_App.MainWindow;
 namespace Vanilla_RTX_App.Modules;
 
 /// <summary>
-/// What a manual folder pick came to, for both locators. Three outcomes, and the reason the
-/// type exists is that two of them used to look identical: <see cref="Path"/> set means
+/// What a manual folder pick came to, for both locators. Three outcomes, told apart because a
+/// dismissed picker and a rejected folder need different answers: <see cref="Path"/> set means
 /// accepted and cached; <see cref="Rejection"/> set means the user picked a folder and it
 /// failed validation, with a sentence saying why that can be shown to them as-is; neither set
 /// (<see cref="Cancelled"/>) means the picker was dismissed, which is not something to warn
@@ -692,8 +692,7 @@ public static class MinecraftGDKLocator
         try
         {
             // Test this directory directly - exe presence + confirmed edition.
-            // Unlike the old folder-name-gated approach, every directory visited
-            // is tested, not just ones matching a known name.
+            // Every directory visited is tested, whatever its name.
             if (IsValidExecutableDirectoryForEdition(searchPath, searchForPreview))
                 return searchPath;
 

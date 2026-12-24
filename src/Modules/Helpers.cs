@@ -15,10 +15,10 @@ namespace Vanilla_RTX_App.Modules;
 /// class across files is deliberate: every call site stays <c>Helpers.X</c>, whichever file X
 /// lives in.
 ///
-/// <para>The standalone classes that used to share Helpers.cs have files of their own:
-/// <see cref="MinecraftGDKLocator"/> and <see cref="MinecraftUserDataLocator"/> in
-/// <c>MinecraftLocators.cs</c>, <see cref="TextureSetHelper"/> in <c>TextureSetHelper.cs</c>,
-/// and <see cref="FastBitmap"/> beside the image readers in <c>Helpers.Images.cs</c>.</para>
+/// <para>Shared classes with files of their own: <see cref="MinecraftGDKLocator"/> and
+/// <see cref="MinecraftUserDataLocator"/> in <c>MinecraftLocators.cs</c>,
+/// <see cref="TextureSetHelper"/> in <c>TextureSetHelper.cs</c>, and <see cref="FastBitmap"/>
+/// beside the image readers in <c>Helpers.Images.cs</c>.</para>
 /// </summary>
 public static partial class Helpers
 {

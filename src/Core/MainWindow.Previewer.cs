@@ -731,12 +731,10 @@ public class Previewer
     /// SetVesselState entirely - that method always cross-fades both vessels together in ONE
     /// storyboard, and this flash must never touch a storyboard that also carries the bottom
     /// vessel: calling Stop() on a Storyboard reverts EVERY property it animates back to its
-    /// pre-animation base value, not just the one being re-targeted. Sharing _currentTransition
-    /// with the hover/toggle/slider crossfade system was tried and caused exactly that - the
-    /// flash's own Stop() call was silently snapping the bottom (hover) vessel back to its
-    /// mid-transition base opacity (often 0), which is why it looked like the whole preview was
-    /// blinking rather than just the top layer. _flashTransition/_flashId below are this flash's
-    /// own, entirely separate from the shared crossfade bookkeeping.
+    /// pre-animation base value, not just the one being re-targeted. On the shared
+    /// _currentTransition, this flash's Stop() would snap the bottom (hover) vessel back to its
+    /// mid-transition opacity, often 0, and the whole preview would blink. _flashTransition and
+    /// _flashId below are therefore this flash's own, separate from the crossfade bookkeeping.
     /// </summary>
     private void FlashButtonClickOverlay(Button button, ButtonPreviewData data)
     {

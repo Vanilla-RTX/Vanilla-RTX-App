@@ -119,10 +119,9 @@ public static class TextureSetOrchestrator
         // deliberately not helped along by a name check. Plenty of ordinary *color* textures
         // end in _normal or _heightmap - sandstone_normal, red_sandstone_normal,
         // rail_normal_turned - where "normal" means the plain variant of a block, not a
-        // normal map. A suffix filter used to sit here as a second line of defence and was
-        // simply wrong twice over: it made those textures invisible to the entire module (no
-        // PBR, and not even the color-only texture set a blacklisted name still gets), and it
-        // did the same to a genuinely orphaned foo_heightmap.tga that no texture set claims -
+        // normal map. A suffix filter would make those textures invisible to the entire module
+        // (no PBR, and not even the color-only texture set a blacklisted name still gets), and
+        // do the same to a genuinely orphaned foo_heightmap.tga that no texture set claims -
         // which is exactly the file this pass exists to pick up.
         //
         // Widened to every extension because TextureSetHelper resolves only the one file the
@@ -159,9 +158,8 @@ public static class TextureSetOrchestrator
         // Ownership is the only thing that removes a texture from this list. Exclusion by
         // name - specific textures and wildcards alike - belongs to pbr_blacklist.json, and
         // a blacklisted texture is still a color texture: it gets a color-only set below
-        // rather than disappearing. A hardcoded list of names used to run ahead of the
-        // blacklist here, which made its water_still, water_flow, bubble_* and *_placeholder
-        // entries unreachable and gave those textures no texture set at all.
+        // rather than disappearing. A second list of names here would run ahead of the blacklist
+        // and make its entries unreachable.
         var colorTextures = candidates
             .Where(path => !alreadyCovered.Contains(Path.GetFullPath(path)))
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -521,13 +519,13 @@ public static class MersGenerator
 {
     // ── Recursive-pass dominance tuning ──────────────────────────────────────────────
     //
-    // TODO(tuning): the ceiling on how much of a recursive pass ever replaces the base
+    // The ceiling on how much of a recursive pass ever replaces the base
     // MERS at a single pixel. 128/255 means even a perfectly dominant pixel is a half-and-
     // half blend, never a full overwrite - the pass is meant to tint a region, not to cut
     // a hole in the base material and drop a different one in.
     private static double MaxRecursiveOpacity => InternalValues.RecursiveMaxOpacity.Value;
 
-    // TODO(tuning): how hard desaturation is punished. Chroma (the gap between the target
+    // How hard desaturation is punished. Chroma (the gap between the target
     // channel and the weakest one, so "how much of this pixel isn't grey") is raised to
     // this power before it scales the score. This exponent is what separates a flame
     // orange (237,135,10) from a dusty rose (237,135,128): both lead red by the same 102,
@@ -536,7 +534,7 @@ public static class MersGenerator
     // has to mean numerically.
     private static double ChromaExponent => InternalValues.RecursiveChromaExponent.Value;
 
-    // TODO(tuning): how hard a pixel is punished for sharing its hue with a rival channel.
+    // How hard a pixel is punished for sharing its hue with a rival channel.
     // Share is 1.0 when the target owns the hue outright and 0.5 at a dead tie, so squaring
     // it turns a tie into quarter credit rather than half. Measured against real cases: at
     // 1.0 a barely-leading colour (end stone, whose green beats red by 2) scored as high as
@@ -545,17 +543,17 @@ public static class MersGenerator
     // tie - a yellow flame asked about red - stops registering at all.
     private static double ShareExponent => InternalValues.RecursiveShareExponent.Value;
 
-    // TODO(tuning): the raw score at which a texture is considered to genuinely contain a
+    // The raw score at which a texture is considered to genuinely contain a
     // strongly-dominant example of the channel. Pure red scores 1.0; a real flame orange
     // lands around 0.5; the desaturated greens on an end portal frame score under 0.01.
     private const double StrongDominanceReference = 0.35;
 
-    // TODO(tuning): the two ends of the falloff curve, chosen by whether a strong example
+    // The two ends of the falloff curve, chosen by whether a strong example
     // exists (see ResolveFalloffExponent).
     private const double WeakDominanceExponent = 0.90;
     private const double StrongDominanceExponent = 1.35;
 
-    // TODO(tuning): what a neutral bright pixel gets, as a fraction of the strongest
+    // What a neutral bright pixel gets, as a fraction of the strongest
     // dominance in the same texture. A white-hot flame core has no dominant channel at
     // all - white leads nothing - but excluding it would punch an unlit hole through the
     // middle of a lit region. Expressed relative to the texture's own maximum rather than
@@ -959,7 +957,7 @@ public static class InvisibleEmission
 /// Generates a normal map from a color texture, built on top of
 /// HeightmapGenerator.ComputeClusteredHeights rather than raw color brightness - the
 /// mean-shift clustered heightmap is the shared height-field basis for both texture
-/// types now:
+/// types:
 ///   1. The clustered heightmap (raw, untouched) is blended with a ceiling-maximized flat
 ///      greyscale of the color texture, weighted by HeightmapBlendRatio (default 75%
 ///      clustered / 25% color), giving a clean height field that still carries some of
@@ -975,10 +973,9 @@ public static class InvisibleEmission
 ///   3. Those gradient magnitudes are normalized against this texture's *own* strong-edge
 ///      reference (a high percentile of its non-flat gradients - see
 ///      ResolveGradientReference), so a low-contrast texture still gets a well-formed
-///      normal map and a bold one doesn't saturate into a wall of maxed-out edges. This is
-///      what the old version lacked: with an unscaled gradient against a fixed Z of 1, a
-///      one-level difference and a full black-to-white edge both landed within a degree
-///      of each other, so nothing was ever weighted.
+///      normal map and a bold one doesn't saturate into a wall of maxed-out edges. With an
+///      unscaled gradient against a fixed Z of 1, a one-level difference and a full
+///      black-to-white edge land within a degree of each other.
 ///   4. The normalized magnitude then goes through a response curve (ShapeResponse) whose
 ///      exponent is driven by the per-texture noise index (GetNoiseIndex). A clean texture
 ///      with well-defined edges gets an exponent above 1: small differences are suppressed
@@ -1010,13 +1007,13 @@ public static class InvisibleEmission
 /// </summary>
 public static class NormalMapGenerator
 {
-    // TODO(tuning): how much of the height field comes from the mean-shift clustered
+    // How much of the height field comes from the mean-shift clustered
     // heightmap vs. a ceiling-maximized flat greyscale of the color texture itself.
     // Higher favors the clean, banded clustered result; lower brings back more of the
     // original texture's own shading detail.
     private static double HeightmapBlendRatio => InternalValues.NormalHeightBlend.Value;
 
-    // TODO(tuning): the response curve. Exponent applied to each pixel's normalized
+    // The response curve. Exponent applied to each pixel's normalized
     // gradient magnitude, interpolated by noise index: above 1 crushes small differences
     // and rewards big ones, below 1 lifts small ones. If noisy textures come out too busy,
     // raising NoisyTextureExponent toward 1.0 is the first lever to reach for.
@@ -1024,7 +1021,7 @@ public static class NormalMapGenerator
     private static double NoisyTextureExponent => InternalValues.NormalNoisyExponent.Value; // noise index 100
 
     /// <summary>
-    /// TODO(tuning): how much of a linear response is mixed back into the shaped one, at the
+    /// How much of a linear response is mixed back into the shaped one, at the
     /// full clean exponent - see <see cref="ShapeResponse"/>. The single lever on how much
     /// weak relief survives.
     ///
@@ -1064,7 +1061,7 @@ public static class NormalMapGenerator
     /// </summary>
     private static double FullShapingSlope => MaxSlope * MaterialDefaults.NormalIntensity;
 
-    // TODO(tuning): what counts as this texture's "full strength" edge - a percentile
+    // What counts as this texture's "full strength" edge - a percentile
     // taken over its non-flat gradients only. Restricting the population that way matters:
     // on a texture that's mostly empty space, including every flat pixel would drag the
     // percentile down to nothing and then normalize the faint remainder up to full.
@@ -1074,13 +1071,13 @@ public static class NormalMapGenerator
     // normalized up into a full-strength normal map.
     private const double MinGradientReference = 0.02;
 
-    // TODO(tuning): slope the shaped gradient reaches at normal.intensity = 1.0. At the
+    // Slope the shaped gradient reaches at normal.intensity = 1.0. At the
     // 0.25 default that is 0.9, a 42-degree tilt on a texture's strongest edges. It is the
     // one uniform strength knob: FullShapingSlope follows it, so changing it never changes a
     // texture's character, only how far every map leans.
     private static double MaxSlope => InternalValues.NormalStrength.Value;
 
-    // TODO(tuning): calibration ceiling for GetNoiseIndex - what average per-pixel
+    // Calibration ceiling for GetNoiseIndex - what average per-pixel
     // brightness delta counts as "maximally noisy" (index 100).
     private const double NoiseCalibrationCeiling = 40.0;
 
@@ -1243,9 +1240,8 @@ public static class NormalMapGenerator
 
                     // (-slopeX, -slopeY, 1) is already DirectX convention (the format
                     // Bedrock RTX expects) mapped straight to (R, G, B) - no axis swap or
-                    // extra sign flip belongs here. An earlier version transposed X and Y
-                    // trying to "fix" this, which was invisible on a symmetric bump's main
-                    // diagonal but swapped the other two corners - don't reintroduce it.
+                    // extra sign flip belongs here. Transposing X and Y looks right on a symmetric
+                    // bump's main diagonal and swaps the other two corners.
                     var normal = Vector3.Normalize(new Vector3((float)-slopeX, (float)-slopeY, 1f));
 
                     outFb[x, y] = Color.FromArgb(
@@ -1342,19 +1338,16 @@ public static class NormalMapGenerator
     /// <summary>
     /// Sobel gradients over the height field, sampled with wraparound indexing so an edge
     /// pixel sees its real neighbor from the opposite edge - that's what makes the result
-    /// tile seamlessly, and it replaces the old approach of building a 3x3-tiled copy of
-    /// the whole bitmap just to read nine neighbors per pixel.
+    /// tile seamlessly.
     ///
     /// Output is in height-per-pixel units - a full 0-to-1 step across one pixel boundary
     /// reads as exactly 1.0 - which is what lets MaxSlope and MinGradientReference be
     /// expressed as real slopes rather than arbitrary kernel-sum numbers.
     ///
-    /// (Scharr was measured here as an alternative, on the theory that its rotational
-    /// symmetry would matter for the isometric textures Bedrock randomly rotates. It
-    /// didn't: the two are identical on smooth gradients - both are exact for linear
-    /// signals - and on hard pixel-art edges Scharr came out marginally worse, with both
-    /// dominated by the ~32% anisotropy inherent to staircasing a diagonal onto a pixel
-    /// grid. Not worth the change.)
+    /// (Scharr is no better here despite its rotational symmetry: the two are identical on
+    /// smooth gradients - both are exact for linear signals - and on hard pixel-art edges both
+    /// are dominated by the ~32% anisotropy inherent to staircasing a diagonal onto a pixel
+    /// grid.)
     /// </summary>
     private static void ComputeSobelGradients(
         float[,] height, int w, int h, NormalPadding padding, float[,] gradX, float[,] gradY)
@@ -1466,7 +1459,7 @@ public static class NormalMapGenerator
     // pixel's remaining distance from the surface (255) gets pulled in by this fraction.
     // Same mechanic as Tuner.ApplyNormalMapIntensity's own blue-channel handling:
     // recession = 255 - value; shrinking recession pulls pixels toward the surface and can
-    // never overflow past 255, so no separate compression pass is needed. TODO(tuning).
+    // never overflow past 255, so no separate compression pass is needed.
     private static double PomContrastReduction => InternalValues.PomContrastReduction.Value;
 
     /// <summary>
@@ -1625,7 +1618,7 @@ public static class HeightmapGenerator
 {
     private const byte LevelMid = 128;
 
-    // TODO(tuning): how strongly a fully-transparent color-texture pixel's darkening
+    // How strongly a fully-transparent color-texture pixel's darkening
     // overlay applies (0 = no darkening, 1 = full overlay strength) - see class doc
     // comment above for why this exists (grass_side-style "read as beneath" regions).
     private static double TransparencyOverlayStrength => InternalValues.HeightTransparencyOverlay.Value;
@@ -1637,10 +1630,10 @@ public static class HeightmapGenerator
     // is precisely the absence of one. Baseline 16.2%, these settings 8.5%.
     private static int MeanShiftIterations => (int)InternalValues.HeightIterations.Value;
 
-    // A 3x3 window, NOT the 5x5 it used to be. Measured across every combination, a
-    // smaller window won on every texture type: a wide window reaches across a mortar line
-    // into the face on the other side and averages the two together, and five iterations
-    // propagate a 3x3 far enough anyway. Radius 2 measured 10.6% against radius 1's 8.5%.
+    // A 3x3 window. Measured across every combination, a smaller window wins on every texture
+    // type: a wide one reaches across a mortar line into the face on the other side and
+    // averages the two together, and five iterations propagate a 3x3 far enough anyway.
+    // Radius 2 measured 10.6% against radius 1's 8.5%.
     private static int SpatialRadius => (int)InternalValues.HeightSpatialRadius.Value;
 
     // Large relative to a radius of 1, which makes the spatial term nearly flat across the
@@ -1681,9 +1674,8 @@ public static class HeightmapGenerator
     // Hard cap on the final number of elevation levels a texture can produce, regardless
     // of how many distinct clusters mean-shift converged to. A busy/high-color-count
     // texture that would otherwise land on many clusters gets merged down harder to reach
-    // this; a calm texture that already converged to fewer is untouched. TODO(tuning).
-    // TODO(tuning): the hard ceiling on distinct elevations, and the single most direct
-    // lever on "this heightmap looks like a mess". Output has at most this many distinct
+    // this; a calm texture that already converged to fewer is untouched.
+    // The single most direct lever on "this heightmap looks like a mess": output has at most this many distinct
     // greys for an opaque texture; WHERE they sit is the texture's business now (see the
     // placement step), but how many there can be is this.
     //
@@ -1698,13 +1690,10 @@ public static class HeightmapGenerator
     // below, so the count a cutout texture actually shows is up to double this.
     private static int MaxClusters => (int)InternalValues.HeightMaxLevels.Value;
 
-    // Pairing mean-shift with a fixed-step quantization of the same values, and keeping
-    // only regions the two agree on, was tried here as a guard against mean-shift bridging
-    // features it shouldn't. It didn't survive measurement: fixed band boundaries sit at
-    // arbitrary values, so on a plank texture whose mortar line straddled one, the line
-    // came out as two different heights - worse than the problem it was meant to fix - and
-    // once the bandwidth below was narrowed the guard had nothing left to catch anyway.
-    // Narrowing the bandwidth is the real cure; the merge pass makes it safe.
+    // Don't pair mean-shift with a fixed-step quantization of the same values as a guard
+    // against bridging features: fixed band boundaries sit at arbitrary values, so a mortar line
+    // that straddles one comes out as two different heights. Bandwidth is what controls
+    // bridging, and the merge pass is what makes a narrow one safe.
 
     public static Bitmap Generate(Bitmap colorBitmap, ResolvedHeightmap heightmapParams)
     {
@@ -1971,12 +1960,11 @@ public static class HeightmapGenerator
         //
         // Each bucket already knows its mean brightness on the contrast-maximized source
         // (bucketMeans, accumulated above), so the gaps between those means are a real
-        // measurement of how far apart the texture's own materials sit. Placing at evenly
-        // spaced slots by rank - which this used to do - throws that measurement away and
-        // asserts that every step is the same size. It never is. On a plank texture that
-        // put a board's internal edge shading exactly as far below its face (85 levels) as
-        // the mortar gap between boards, which is the single most obvious thing a heightmap
-        // has to get right.
+        // measurement of how far apart the texture's own materials sit. Evenly spaced slots by
+        // rank would throw that measurement away and assert that every step is the same size. It
+        // never is: on a plank texture that puts a board's internal edge shading exactly as far
+        // below its face (85 levels) as the mortar gap between boards, which is the single most
+        // obvious thing a heightmap has to get right.
         //
         // Normalizing rather than using the means directly is what keeps this from being
         // plain value-based placement, which turns wood grain into elevation. Anchoring

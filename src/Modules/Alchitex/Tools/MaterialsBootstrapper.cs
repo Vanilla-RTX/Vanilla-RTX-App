@@ -31,16 +31,13 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 /// because that ordering is applied to the whole set, a file that had drifted out of order
 /// comes back sorted.
 ///
-/// -- THE OUTPUT IS A FOLDER, NOT A FILE, AND THAT IS A BUG FIX ------------------------
+/// -- THE OUTPUT IS A FOLDER, NOT A FILE, ON PURPOSE ------------------------------------
 ///
 /// The caller picks the folder materials.json lives in; this appends to whatever is already
-/// there. It used to take the path from a save-file picker so the artist could point at
-/// their existing materials.json directly - which read beautifully and destroyed the file.
-/// WinRT's FileSavePicker CREATES OR TRUNCATES the chosen file as part of returning it, so
-/// by the time the merge got round to reading "the existing file" it was reading zero bytes,
-/// found nothing to merge, and wrote back only the entries derived from this run. Every
-/// hand-tuned entry, gone, with the tool reporting success. A picker that hands back a path
-/// is not the same as a picker that hands back a path *and has already emptied it*.
+/// there. Never take the path from a save-file picker: WinRT's FileSavePicker CREATES OR
+/// TRUNCATES the chosen file as part of returning it, so the merge would read zero bytes, find
+/// nothing to merge into, and write back only this run's entries - every hand-tuned entry gone,
+/// with the tool reporting success.
 ///
 /// Nothing here writes to disk until the merged result is complete - read fully into memory,
 /// merge, sort, one write.
@@ -111,10 +108,8 @@ public static class MaterialsBootstrapper
             // derived from the pack, just MaterialDefaults written out property by
             // property so the file is immediately valid, and readable, on its own.
             //
-            // This has to be built explicitly. `new MaterialEntry()` used to carry the
-            // defaults in its property initializers, but every property is nullable now
-            // (that's what makes per-property fallback possible), so an empty entry
-            // serializes to nothing at all and the file would ship a `"default": {}`.
+            // This has to be built explicitly: every MaterialEntry property is nullable, so an
+            // empty entry serializes to nothing at all and the file would ship a `"default": {}`.
             merged["default"] = ToNode(BuildDefaultEntry());
             written++;
         }
@@ -180,10 +175,9 @@ public static class MaterialsBootstrapper
     /// version, a comment-style key) would be silently normalised away or drop the whole
     /// entry. At node level every existing entry round-trips exactly as written.
     ///
-    /// **Throws** if the file exists but isn't a JSON object. That is the safety net that
-    /// replaces the backup this used to take: the alternative - carrying on with an empty
-    /// set - would rewrite the artist's whole file as just the newly derived entries, which
-    /// is the one outcome worth failing loudly over.
+    /// **Throws** if the file exists but isn't a JSON object. No backup is taken, so this is the
+    /// safety net: carrying on with an empty set would rewrite the artist's whole file as just
+    /// the newly derived entries, which is the one outcome worth failing loudly over.
     /// </summary>
     private static Dictionary<string, JsonNode> LoadExistingEntries(string outputPath)
     {
@@ -283,17 +277,9 @@ public static class MaterialsBootstrapper
     /// those pixels - into whatever min/max this tool wrote, so measuring over a different
     /// population than the one that will be written back describes a texture nobody has.
     ///
-    /// This used to filter on plain opacity (alpha == 0 -> skip), which is strictly
-    /// narrower and wrong in both directions of the rule:
-    ///
-    ///   * Padding under a collapsed alpha channel - the flat black or flat white most
-    ///     editors leave in cutout regions - was already excluded, correctly, but only as a
-    ///     side effect of excluding everything transparent.
-    ///   * Real colour under a collapsed alpha channel was excluded with it, and that is
-    ///     the actual loss. grass_side's dirt is the standard example: transparent so the
-    ///     game skips tinting it, but genuinely part of the block and carrying its own
-    ///     material in the MER. Generation counts it; this did not, so the derived range
-    ///     described only half the texture.
+    /// Plain opacity (alpha == 0 -> skip) is not the same rule. It would also drop real colour
+    /// under a collapsed alpha channel: grass_side's dirt is transparent so the game skips
+    /// tinting it, but it is part of the block and carries its own material in the MER.
     ///
     /// The one carve-out is emissive, and it is not symmetry-breaking so much as avoiding a
     /// double count. Alpha-0 pixels that emit are the "invisible emission" trick
