@@ -20,10 +20,17 @@ namespace Vanilla_RTX_App;
 /// thread and only queues. A timer on the UI thread takes the oldest queued message and types it
 /// start to finish before the next, so messages read in order however fast they come in.</para>
 ///
-/// <para><b>What is on screen is two elements.</b> <c>SidebarLog</c> is an empty TextBox that is only
-/// ever the surface, because a TextBox's fill, border and hover are what the boxes around it have.
-/// <c>SidebarLogText</c> is a TextBlock over it with the text, because a TextBox can't hold a link or
-/// a bold word. The pointer and focus reach the text, so the surface is told about both.</para>
+/// <para><b>The surface and the text are separate.</b> <c>SidebarLog</c> is an empty TextBox that is
+/// only ever the surface, because a TextBox's fill, border and hover are what the boxes around it
+/// have. The text is in TextBlocks over it, because a TextBox can't hold a link or a bold word. The
+/// pointer and focus reach the text, so the surface is told about both.</para>
+///
+/// <para><b>The message being typed has a block to itself.</b> A TextBlock lays out all of its text
+/// again whenever any of it changes, and colour emoji make that slow: with a full log, typing into the
+/// block that holds it took ten times as long as into an empty one. <c>SidebarLogTyping</c> holds one
+/// message at a time and hands it to <c>SidebarLogText</c> when it is complete, so at rest the whole
+/// log can be selected as one text. <c>SidebarLogText</c> is touched once per message, and never while
+/// one is being typed.</para>
 /// </summary>
 public sealed partial class MainWindow
 {
@@ -114,8 +121,8 @@ public sealed partial class MainWindow
     private const int CursorBlinkMs = 750;
 
     /// <summary>
-    /// Time between ticks. Every tick that reveals text lays the log out again, so this is the lever
-    /// on what the typing costs the CPU, and slower machines get a longer one.
+    /// Time between ticks. Every tick that reveals text lays the message out again, so this is the
+    /// lever on what the typing costs the CPU, and slower machines get a longer one.
     /// </summary>
     private static int TypewriterIntervalMs()
     {
@@ -141,19 +148,25 @@ public sealed partial class MainWindow
     private int _shownEntries;
 
     /// <summary>
-    /// The write head after the newest message. It blinks by colour, since taking the text away
-    /// could change where the line wraps and make the whole log jump.
+    /// The write head after the newest message, one for each block. It blinks by colour, since taking
+    /// the text away could change where the line wraps and make the whole log jump. The finished
+    /// block's stays in place unseen while a message is typed, because removing it lays that block out.
     /// </summary>
     private readonly Run _logCursor = new() { Text = " |" };
+    private readonly Run _typingCursor = new() { Text = " |" };
     private readonly SolidColorBrush _logCursorOff = new(Microsoft.UI.Colors.Transparent);
 
     private void InitializeLogTypewriter()
     {
         void Surface(string state) => VisualStateManager.GoToState(SidebarLog, state, true);
-        SidebarLogScroller.PointerEntered += (_, _) => { if (SidebarLogText.FocusState == FocusState.Unfocused) Surface("PointerOver"); };
-        SidebarLogScroller.PointerExited += (_, _) => { if (SidebarLogText.FocusState == FocusState.Unfocused) Surface("Normal"); };
-        SidebarLogText.GotFocus += (_, _) => Surface("Focused");
-        SidebarLogText.LostFocus += (_, _) => Surface("Normal");
+        bool Focused() => SidebarLogText.FocusState != FocusState.Unfocused || SidebarLogTyping.FocusState != FocusState.Unfocused;
+        SidebarLogScroller.PointerEntered += (_, _) => { if (!Focused()) Surface("PointerOver"); };
+        SidebarLogScroller.PointerExited += (_, _) => { if (!Focused()) Surface("Normal"); };
+        foreach (var block in new[] { SidebarLogTyping, SidebarLogText })
+        {
+            block.GotFocus += (_, _) => Surface("Focused");
+            block.LostFocus += (_, _) => Surface("Normal");
+        }
 
         _typewriterTimer = DispatcherQueue.CreateTimer();
         _typewriterTimer.Interval = TimeSpan.FromMilliseconds(TypewriterIntervalMs());
@@ -185,7 +198,7 @@ public sealed partial class MainWindow
             _typing.Reveal(animate ? (int)Math.Max(BaselineCharsPerTick, Math.Ceiling(backlog * CatchUpFraction)) : _typing.Remaining);
             if (_typing.Remaining > 0) break;
 
-            _typing = null;
+            FinishEntry(_typing);
             finished = true;
         }
         while (!animate);
@@ -199,21 +212,39 @@ public sealed partial class MainWindow
         ShowCursor(animate);
     }
 
+    /// <summary>Opens an empty message above the others.</summary>
+    private void BeginEntry(LogEntry entry)
+    {
+        LightCursor(_logCursor, false);
+
+        var span = new Span();
+        SidebarLogTyping.Inlines.Add(span);
+        SidebarLogTyping.Visibility = Visibility.Visible;
+        _shownEntries++;
+        _typing = new TypedEntry(entry, span);
+    }
+
+    private void ClearTyping()
+    {
+        SidebarLogTyping.Inlines.Clear();
+        SidebarLogTyping.Visibility = Visibility.Collapsed;
+        _typing = null;
+    }
+
     /// <summary>
-    /// Opens an empty message above the others. The text is one flat run of inlines -
+    /// Moves a complete message in with the others. Their text is one flat run of inlines -
     /// message, cursor, blank line, message, blank line, message - so copying it out gives the same
     /// blank lines that are on screen.
     /// </summary>
-    private void BeginEntry(LogEntry entry)
+    private void FinishEntry(TypedEntry typed)
     {
+        ClearTyping();
+
         var inlines = SidebarLogText.Inlines;
         inlines.Remove(_logCursor);
-        if (_shownEntries > 0) inlines.Insert(0, new Run { Text = "\n\n" });
-
-        var span = new Span();
-        inlines.Insert(0, span);
-        _shownEntries++;
-        _typing = new TypedEntry(entry, span);
+        if (inlines.Count > 0) inlines.Insert(0, new Run { Text = "\n\n" });
+        inlines.Insert(0, typed.Span);
+        SidebarLogFinished.Visibility = Visibility.Visible;
     }
 
     /// <summary>Takes messages the log no longer keeps off the bottom.</summary>
@@ -222,10 +253,15 @@ public sealed partial class MainWindow
         var inlines = SidebarLogText.Inlines;
         for (; _shownEntries > keep; _shownEntries--)
         {
-            if (_shownEntries == 1)
+            if (inlines.Count == 0) // only the one being typed is left
+            {
+                ClearTyping();
+                continue;
+            }
+            if (_shownEntries == (_typing is null ? 1 : 2)) // the last one under it, cursor and all
             {
                 inlines.Clear();
-                _typing = null;
+                SidebarLogFinished.Visibility = Visibility.Collapsed;
                 continue;
             }
             inlines.RemoveAt(inlines.Count - 1); // the message
@@ -235,25 +271,31 @@ public sealed partial class MainWindow
 
     private void ShowCursor(bool animate)
     {
-        var inlines = SidebarLogText.Inlines;
-        var present = inlines.Count > 1 && ReferenceEquals(inlines[1], _logCursor);
+        var inlines = (_typing is null ? SidebarLogText : SidebarLogTyping).Inlines;
+        var cursor = _typing is null ? _logCursor : _typingCursor;
+        var present = inlines.Count > 1 && ReferenceEquals(inlines[1], cursor);
         if (!animate || _shownEntries == 0)
         {
             if (present) inlines.RemoveAt(1);
             return;
         }
-        if (!present) inlines.Insert(1, _logCursor);
+        if (!present) inlines.Insert(1, cursor);
+        LightCursor(cursor, Environment.TickCount64 / CursorBlinkMs % 2 == 0);
+    }
 
-        var lit = Environment.TickCount64 / CursorBlinkMs % 2 == 0;
-        var isLit = _logCursor.ReadLocalValue(TextElement.ForegroundProperty) == DependencyProperty.UnsetValue;
+    private void LightCursor(Run cursor, bool lit)
+    {
+        var isLit = cursor.ReadLocalValue(TextElement.ForegroundProperty) == DependencyProperty.UnsetValue;
         if (lit == isLit) return;
-        if (lit) _logCursor.ClearValue(TextElement.ForegroundProperty);
-        else _logCursor.Foreground = _logCursorOff;
+        if (lit) cursor.ClearValue(TextElement.ForegroundProperty);
+        else cursor.Foreground = _logCursorOff;
     }
 
     /// <summary>A message on its way onto the screen: how far it has got, and the inline being typed into.</summary>
     private sealed class TypedEntry(LogEntry entry, Span span)
     {
+        public Span Span => span;
+
         private int _revealed;
         private int _run;      // index of the run being typed
         private int _runStart; // where that run starts in the message

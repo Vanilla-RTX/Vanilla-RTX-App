@@ -529,15 +529,33 @@
                               HorizontalScrollMode="Disabled"
                               VerticalScrollBarVisibility="Auto"
                               ToolTipService.ToolTip="Relevant logs appear here to inform, guide, or warn you as you interact with the app.">
-                    <!-- The font and line height are what a TextBox draws this text with, so the log
-                         reads like the boxes around it. A TextBlock's own defaults set it tighter. -->
-                    <TextBlock x:Name="SidebarLogText"
-                               FontFamily="Segoe UI Variable Small"
-                               LineHeight="18.65"
-                               LineStackingStrategy="BlockLineHeight"
-                               TextWrapping="Wrap"
-                               IsTextSelectionEnabled="True"
-                               IsTextScaleFactorEnabled="False" />
+                    <StackPanel Spacing="18.65">
+                        <StackPanel.Resources>
+                            <!-- The font and line height are what a TextBox draws this text with, so the
+                                 log reads like the boxes around it. A TextBlock's own defaults set it
+                                 tighter. -->
+                            <Style x:Key="SidebarLogTextStyle"
+                                   TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Segoe UI Variable Small" />
+                                <Setter Property="LineHeight" Value="18.65" />
+                                <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+                                <Setter Property="TextWrapping" Value="Wrap" />
+                                <Setter Property="IsTextSelectionEnabled" Value="True" />
+                                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <TextBlock x:Name="SidebarLogTyping"
+                                   Style="{StaticResource SidebarLogTextStyle}"
+                                   Visibility="Collapsed" />
+                        <!-- The Border is what moves when the block above it grows. A TextBlock that is
+                             moved itself draws all of its colour emoji again, which a full log takes
+                             a tenth of a second for. -->
+                        <Border x:Name="SidebarLogFinished"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="SidebarLogText"
+                                       Style="{StaticResource SidebarLogTextStyle}" />
+                        </Border>
+                    </StackPanel>
                 </ScrollViewer>
             </Grid>
 
