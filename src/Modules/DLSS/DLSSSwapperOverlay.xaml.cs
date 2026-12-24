@@ -588,8 +588,7 @@ public sealed partial class DLSSSwapperOverlay : ModuleOverlay
     /// <summary>
     /// Names the address the Download button opens, in its own label and its tooltip. Read
     /// once at construction from the same <see cref="Links"/> accessor the click uses, so the
-    /// two cannot say different things - which is exactly what they did while the label was a
-    /// literal in XAML and the address was a setting.
+    /// two cannot say different things.
     /// </summary>
     private void ShowBrowseTarget()
     {

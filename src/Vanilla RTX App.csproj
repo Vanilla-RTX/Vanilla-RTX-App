@@ -144,13 +144,8 @@
     <AssemblyName>Vanilla RTX App</AssemblyName>
     <AssemblyOriginatorKeyFile>CubeirSoftware.pfx</AssemblyOriginatorKeyFile>
     <NuGetAuditMode>all</NuGetAuditMode>
-    <!-- Was a flat <PlatformTarget>AnyCPU</PlatformTarget> for every $(Platform). That's the
-         actual root cause of the WebView2 0x800700C1 crash: Microsoft.Web.WebView2's own
-         Common.targets special-cases PlatformTarget=="AnyCPU" for a managed project to mean
-         "use the x86 native_uap assets" unconditionally, so every configuration - x64 included -
-         was getting handed the 32-bit Microsoft.Web.WebView2.Core.dll, which a 64-bit process
-         cannot activate. PlatformTarget now tracks $(Platform) like it should for a project that
-         already builds separate per-architecture outputs. -->
+    <!-- Never AnyCPU: WebView2's targets read that as x86 for a managed project, and a 64-bit
+         process can't load the 32-bit Microsoft.Web.WebView2.Core.dll (0x800700C1). -->
     <PlatformTarget Condition="'$(Platform)'=='x64'">x64</PlatformTarget>
     <PlatformTarget Condition="'$(Platform)'=='x86'">x86</PlatformTarget>
     <PlatformTarget Condition="'$(Platform)'=='ARM64'">ARM64</PlatformTarget>
