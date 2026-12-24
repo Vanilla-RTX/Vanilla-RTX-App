@@ -23,7 +23,8 @@ namespace Vanilla_RTX_App;
 /// <para><b>The surface and the text are separate.</b> <c>SidebarLog</c> is an empty TextBox that is
 /// only ever the surface, because a TextBox's fill, border and hover are what the boxes around it
 /// have. The text is in TextBlocks over it, because a TextBox can't hold a link or a bold word. The
-/// pointer and focus reach the text, so the surface is told about both.</para>
+/// pointer reaches the text, so the surface is told when it is hovered. It isn't told about focus: a
+/// focused TextBox turns dark until something else is clicked, which suits a box one types into.</para>
 ///
 /// <para><b>The message being typed has a block to itself.</b> A TextBlock lays out all of its text
 /// again whenever any of it changes, and colour emoji make that slow: with a full log, typing into the
@@ -159,14 +160,8 @@ public sealed partial class MainWindow
     private void InitializeLogTypewriter()
     {
         void Surface(string state) => VisualStateManager.GoToState(SidebarLog, state, true);
-        bool Focused() => SidebarLogText.FocusState != FocusState.Unfocused || SidebarLogTyping.FocusState != FocusState.Unfocused;
-        SidebarLogScroller.PointerEntered += (_, _) => { if (!Focused()) Surface("PointerOver"); };
-        SidebarLogScroller.PointerExited += (_, _) => { if (!Focused()) Surface("Normal"); };
-        foreach (var block in new[] { SidebarLogTyping, SidebarLogText })
-        {
-            block.GotFocus += (_, _) => Surface("Focused");
-            block.LostFocus += (_, _) => Surface("Normal");
-        }
+        SidebarLogScroller.PointerEntered += (_, _) => Surface("PointerOver");
+        SidebarLogScroller.PointerExited += (_, _) => Surface("Normal");
 
         _typewriterTimer = DispatcherQueue.CreateTimer();
         _typewriterTimer.Interval = TimeSpan.FromMilliseconds(TypewriterIntervalMs());
