@@ -592,8 +592,8 @@
                         </Grid>
 
                         <!-- Packs to activate on launch - see PackActivation. One card, so the
-                             switch, its options and the list read as one setting. The list is a
-                             ListView only for drag-to-reorder; rows are built in code. -->
+                             switch, its options and the list read as one setting. Rows are built
+                             in code and dragged into order by RowReorder. -->
                         <Border Style="{StaticResource ThemedCardStyle}"
                                 BorderThickness="1"
                                 CornerRadius="6"
@@ -650,23 +650,10 @@
                                                   IsTextScaleFactorEnabled="False" />
                                 </Grid>
 
-                                <ListView x:Name="ActivationRows"
-                                          SelectionMode="None"
-                                          CanDragItems="True"
-                                          CanReorderItems="True"
-                                          AllowDrop="True"
-                                          DragItemsCompleted="ActivationRows_DragItemsCompleted"
-                                          ScrollViewer.VerticalScrollMode="Disabled"
-                                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                                          Margin="-12,0,-12,0">
-                                    <ListView.ItemContainerStyle>
-                                        <Style TargetType="ListViewItem">
-                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                            <Setter Property="Padding" Value="12,2,8,2" />
-                                            <Setter Property="MinHeight" Value="44" />
-                                        </Style>
-                                    </ListView.ItemContainerStyle>
-                                </ListView>
+                                <!-- The negative margin is the rows' own padding, so a lifted
+                                     row has room around its content that a resting one doesn't show. -->
+                                <StackPanel x:Name="ActivationRows"
+                                            Margin="-8,0,-8,0" />
 
                                 <TextBlock x:Name="ActivationEmptyText"
                                            Visibility="Collapsed"

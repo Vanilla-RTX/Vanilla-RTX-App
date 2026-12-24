@@ -61,6 +61,18 @@
                 <Setter Property="BorderBrush"
                         Value="{ThemeResource CardStrokeColorDefaultBrush}" />
             </Style>
+            <!-- A row lifted by RowReorder. Opaque, unlike a card: other rows pass underneath it. -->
+            <Style x:Key="ThemedLiftedRowStyle"
+                   TargetType="Border">
+                <Setter Property="Background"
+                        Value="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}" />
+                <Setter Property="BorderBrush"
+                        Value="{ThemeResource SurfaceStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness"
+                        Value="1" />
+                <Setter Property="CornerRadius"
+                        Value="6" />
+            </Style>
             <Style x:Key="ThemedSecondaryTextStyle"
                    TargetType="TextBlock">
                 <Setter Property="Foreground"

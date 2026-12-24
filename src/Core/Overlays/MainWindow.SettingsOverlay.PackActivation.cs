@@ -24,15 +24,15 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// edition it starts. So a row reads against the targeted edition's installs - a pack installed
 /// only for the other one shows as not installed, and is still activated when that one launches.</para>
 ///
-/// <para><b>Rows are a ListView's items only so they can be dragged.</b> After a drag the new order
-/// is read back off the items (each row's <c>Tag</c> is its UUID) and committed. Every edit commits
-/// immediately and rebuilds every row - a handful of rows, so a rebuild is cheaper than keeping row
-/// state in step with reorders. The arrow buttons stay for the keyboard.</para>
+/// <para>Rows are dragged into order through <see cref="RowReorder"/>; the arrow buttons do the same
+/// for the keyboard. Every edit commits immediately and rebuilds every row - a handful of rows, so a
+/// rebuild is cheaper than keeping row state in step with reorders.</para>
 /// </summary>
 public sealed partial class SettingsOverlay
 {
     private List<ActivationEntry> _activationEntries = new();
     private List<InstalledPack> _installedPacks = new();
+    private RowReorder? _activationReorder;
 
     // Rows fade to this when a launch wouldn't activate them.
     private const double SkippedRowOpacity = 0.42;
@@ -64,9 +64,12 @@ public sealed partial class SettingsOverlay
 
         _subpackComboWidth = WidestSubpackComboWidth();
 
-        ActivationRows.Items.Clear();
+        _activationReorder ??= new RowReorder(ActivationRows, (Style)Application.Current.Resources["ThemedLiftedRowStyle"],
+            () => AnimationsSuspended, MoveActivationRow);
+
+        ActivationRows.Children.Clear();
         for (var i = 0; i < _activationEntries.Count; i++)
-            ActivationRows.Items.Add(BuildActivationRow(i, activated, activatedBase));
+            ActivationRows.Children.Add(BuildActivationRow(i, activated, activatedBase));
 
         ActivationRows.Visibility = _activationEntries.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         ActivationEmptyText.Visibility = _activationEntries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -105,17 +108,23 @@ public sealed partial class SettingsOverlay
         return Math.Clamp(Math.Ceiling(widest + chrome), floor, cap);
     }
 
-    private Grid BuildActivationRow(int index, HashSet<string> activated, InstalledPack? activatedBase)
+    private FrameworkElement BuildActivationRow(int index, HashSet<string> activated, InstalledPack? activatedBase)
     {
         var entry = _activationEntries[index];
         var pack = Installed(entry.Uuid);
 
-        var grid = new Grid { ColumnSpacing = 4, Tag = entry.Uuid, Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent) };
+        var grid = new Grid { ColumnSpacing = 4, MinHeight = 44, Padding = new Thickness(8, 2, 4, 2) };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         for (var c = 0; c < 4; c++) grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-        var gripper = new FontIcon { Glyph = "", FontSize = 12, Opacity = 0.5, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
+        // The Border gives a finger the full height of the row to land on, not just the glyph.
+        var gripper = new Border
+        {
+            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
+            Padding = new Thickness(0, 0, 6, 0),
+            Child = new FontIcon { Glyph = "", FontSize = 12, Opacity = 0.5, VerticalAlignment = VerticalAlignment.Center },
+        };
         ToolTipService.SetToolTip(gripper, "Drag to reorder.");
         grid.Children.Add(gripper);
 
@@ -172,7 +181,7 @@ public sealed partial class SettingsOverlay
             CommitActivation(rebuild: true);
         });
 
-        return grid;
+        return _activationReorder!.Wrap(grid, gripper);
     }
 
     private static void AddRowButton(Grid grid, int column, string glyph, string tooltip, bool enabled, Action onClick)
@@ -200,17 +209,12 @@ public sealed partial class SettingsOverlay
         CommitActivation(rebuild: true);
     }
 
-    /// <summary>The ListView has already moved the row; the order of the rows' UUIDs is the new list order.</summary>
-    private void ActivationRows_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
+    /// <summary>A dragged row landed: it leaves <paramref name="from"/> and everything between closes up behind it.</summary>
+    private void MoveActivationRow(int from, int to)
     {
-        var order = ActivationRows.Items.OfType<FrameworkElement>().Select(e => e.Tag as string).OfType<string>().ToList();
-        var reordered = order
-            .Select(uuid => _activationEntries.FirstOrDefault(e => e.Uuid.Equals(uuid, StringComparison.OrdinalIgnoreCase)))
-            .Where(e => e.Uuid is not null)
-            .ToList();
-        if (reordered.Count != _activationEntries.Count) return;
-
-        _activationEntries = reordered;
+        var entry = _activationEntries[from];
+        _activationEntries.RemoveAt(from);
+        _activationEntries.Insert(to, entry);
         CommitActivation(rebuild: true);
     }
 
