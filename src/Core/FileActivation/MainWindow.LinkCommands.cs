@@ -179,7 +179,7 @@ public sealed partial class MainWindow
     /// Clicks <paramref name="button"/> the way a user would, or says why it can't. A disabled
     /// button stays unpressed - see the class doc for why that is the point.
     /// </summary>
-    private void Press(Button button, string label)
+    private static void Press(Button button, string label)
     {
         if (!button.IsEnabled || button.Visibility != Visibility.Visible)
         {

@@ -1,0 +1,79 @@
+# EditorConfig for Vanilla RTX App
+# Enforces formatting and documents project-specific coding guidelines, including file-path handling rules.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 200
+
+[*.{cs,csx}]
+indent_style = space
+indent_size = 4
+tab_width = 4
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# C# specific settings
+dotnet_sort_system_directives_first = true
+csharp_style_var_elsewhere = true:suggestion
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# PROJECT GUIDELINES: File path handling (informative; not enforced by analyzer here)
+# 1) Use System.IO.Path helpers for path construction and normalization
+#    - Use Path.Combine(...) or Path.Join(...) to build paths instead of string concatenation or manual separators.
+#    - Use Path.GetFullPath(...) to normalize paths before comparing, storing in caches, or using as dictionary keys.
+#    - Use Path.GetDirectoryName, Path.GetFileName, Path.GetExtension and Path.ChangeExtension for path component operations.
+
+# 2) Validate external/untrusted inputs and archive entries
+#    - When extracting ZIP/archives, resolve the destination path with Path.GetFullPath(Path.Combine(destRoot, entryName)) and ensure the resulting path starts with the normalized destRoot path to prevent Zip Slip.
+
+# 3) Use platform-aware separators only when interacting with raw filesystem strings for display
+#    - Prefer Path.DirectorySeparatorChar / Path.AltDirectorySeparatorChar when necessary. For UI display, normalize to '\\' or '/' consistently.
+
+# 4) Avoid manual string.Replace("/", "\\") on paths; use Path APIs and Path.DirectorySeparatorChar when needed.
+
+# 5) When launching external processes with file-system paths (PowerShell, cmd, executables):
+#    - Properly quote and escape paths. Prefer passing paths as arguments or create a temporary script file instead of interpolating paths into commands.
+#    - For PowerShell use single-quoted literal strings after escaping any single-quote by doubling it (e.g. path.Replace("'", "''")).
+
+# 6) Cache keys and dictionary lookups for paths
+#    - Normalize cached paths with Path.GetFullPath and use StringComparer.OrdinalIgnoreCase on Windows.
+
+# 7) Prefer Path.Join when concatenating many segments in modern .NET
+#    - Path.Join has small performance and readability benefits for concatenating more than two segments.
+
+# 8) When producing diagnostic messages or display paths: avoid exposing absolute user paths unless necessary; provide a sanitized or shortened display.
+
+# ANALYZER RULES
+# Suggestions are fixed as they appear. The ones below are off because following them makes this
+# code worse, each for the reason given.
+[*.cs]
+# Collection expressions. [] hides which collection is made, and where the target is a read-only
+# interface it makes a type that trimming breaks (CsWinRT1032).
+dotnet_diagnostic.IDE0028.severity = none
+dotnet_diagnostic.IDE0300.severity = none
+dotnet_diagnostic.IDE0301.severity = none
+dotnet_diagnostic.IDE0302.severity = none
+dotnet_diagnostic.IDE0305.severity = none
+dotnet_diagnostic.IDE0306.severity = none
+# Primary constructors. Their parameters are fields that nothing marks as fields.
+dotnet_diagnostic.IDE0290.severity = none
+# Unused parameters. Nearly every hit is the sender or args of a XAML event handler.
+dotnet_diagnostic.IDE0060.severity = none
+# Concrete return types. A signature says what callers may rely on, not what is behind it.
+dotnet_diagnostic.CA1859.severity = none
+# Static members, for private ones only: how a class is called shouldn't change with its insides.
+dotnet_code_quality.CA1822.api_surface = private
+
+# Constant arrays. Naming a list that is used once only moves it away from where it is read.
+dotnet_diagnostic.CA1861.severity = none
+
+[{Core/Settings/EnvironmentVariables.cs,Modules/Alchitex/AlchitexOverlay.xaml.cs}]
+# Public static fields are the design: settings are stored and restored by reflection.
+dotnet_diagnostic.CA2211.severity = none

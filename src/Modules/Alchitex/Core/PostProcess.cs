@@ -9,10 +9,10 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ImageMagick;
+using ImageMagick.Drawing; // Drawables, DrawableFillColor, DrawableRectangle
 using Vanilla_RTX_App.Core.Minecraft;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Utilities;
-using ImageMagick.Drawing; // Drawables, DrawableFillColor, DrawableRectangle
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;
 

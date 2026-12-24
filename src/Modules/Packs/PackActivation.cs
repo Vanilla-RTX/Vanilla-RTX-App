@@ -179,7 +179,7 @@ public static class PackActivation
             if (!byUuid.TryGetValue(entry.Uuid, out var pack)) continue;
             if (IsBasePack(pack.Uuid) && pack != basePack) continue;
 
-            PackSubpack? subpack = entry.Subpack switch
+            var subpack = entry.Subpack switch
             {
                 PackDefault => null,
                 MatchBasePack => baseName is null ? null

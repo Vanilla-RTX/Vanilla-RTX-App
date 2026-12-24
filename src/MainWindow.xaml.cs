@@ -23,10 +23,10 @@ using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Core.Store;
 using Vanilla_RTX_App.Core.Utilities;
 using Vanilla_RTX_App.Modules.Launching;
-using Vanilla_RTX_App.Modules.Packs;
-using Vanilla_RTX_App.Modules.Tuning;
 using Vanilla_RTX_App.Modules.PackBrowser;
+using Vanilla_RTX_App.Modules.Packs;
 using Vanilla_RTX_App.Modules.PackUpdater;
+using Vanilla_RTX_App.Modules.Tuning;
 using Windows.Storage;
 using Windows.System;
 using WinRT.Interop;
@@ -40,7 +40,7 @@ namespace Vanilla_RTX_App;
 /// <summary>
 /// For dynamically updating number of other selected packs in the UI (select other packs button)
 /// </summary>
-public class PackSelectionViewModel : INotifyPropertyChanged
+public partial class PackSelectionViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -370,8 +370,7 @@ public sealed partial class MainWindow : Window
         {
             FrameworkElement? root = Content as FrameworkElement;
 
-            if (root != null)
-                root.Loaded -= MainWindow_Loaded;
+            root?.Loaded -= MainWindow_Loaded;
 
             // Load variables back in from previous session
             LoadSettings();
@@ -818,7 +817,7 @@ public sealed partial class MainWindow : Window
         // Resume Previewer Updates
         if (!SuspendUIAnimations) Previewer.Instance.Unfreeze();
 
-        async Task AnimateSliders((Slider slider, TextBox textBox, double targetValue, bool isInteger)[] configs, double durationMiliSecs)
+        static async Task AnimateSliders((Slider slider, TextBox textBox, double targetValue, bool isInteger)[] configs, double durationMiliSecs)
         {
             // Suspended: straight to the final values. Running the loop with the duration
             // scaled down to ~1ms landed in the same place, but only by way of a stopwatch, a
@@ -1008,7 +1007,7 @@ public sealed partial class MainWindow : Window
                         }
 
                         // Sprinkle creepy emojis at random positions
-                        string msg = new string(chars);
+                        string msg = new(chars);
                         int emojiCount = rng.Next(1, 4);
                         for (int i = 0; i < emojiCount; i++)
                         {
@@ -1337,7 +1336,7 @@ public sealed partial class MainWindow : Window
     }
 
 
-    private Dictionary<bool, string?> _previousStatusMessages = new();
+    private readonly Dictionary<bool, string?> _previousStatusMessages = new();
     public async Task LocatePacksTask(bool ShowLogs = false)
     {
         _ = BlinkingLamp(true, true, 1.0);
@@ -1808,6 +1807,9 @@ public sealed partial class MainWindow : Window
             UpdateUI(); // Just in case, truly don't know why, prolly afraid of checkboxes remaining "on" visually while disabled, while the bool being off
         }
     }
+    [GeneratedRegex("_{2,}")]
+    private static partial Regex RepeatedUnderscores { get; }
+
     private async void ExportButton_Click(object sender, RoutedEventArgs e)
     {
         if (!MinecraftUserDataLocator.RequireValidUserData(IsTargetingPreview)) return;
@@ -1851,7 +1853,7 @@ public sealed partial class MainWindow : Window
                 var sanitized = new string(name
                     .Select(c => char.IsWhiteSpace(c) || invalidChars.Contains(c) ? '_' : c)
                     .ToArray());
-                return Regex.Replace(sanitized.Trim('_'), "_{2,}", "_");
+                return RepeatedUnderscores.Replace(sanitized.Trim('_'), "_");
             }
 
             // ── Eradicate dupes w/ normalised path ────────────────────────────────────
@@ -1863,9 +1865,9 @@ public sealed partial class MainWindow : Window
                 var normalizedPath = Path.GetFullPath(path)
                     .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
-                if (seenPaths.ContainsKey(normalizedPath))
+                if (seenPaths.TryGetValue(normalizedPath, out var firstName))
                 {
-                    Log($"{seenPaths[normalizedPath]} was selected twice, but will only be exported once!", LogLevel.Warning);
+                    Log($"{firstName} was selected twice, but will only be exported once!", LogLevel.Warning);
                 }
                 else
                 {

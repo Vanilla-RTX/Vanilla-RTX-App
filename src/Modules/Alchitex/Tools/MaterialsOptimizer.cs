@@ -220,12 +220,12 @@ public static class MaterialsOptimizer
     /// </summary>
     private static List<List<string>> CandidatePaths(JsonObject entry)
     {
-        var known = JsonSerializer.SerializeToNode(
-            entry.Deserialize(AlchitexJsonContext.Default.MaterialEntry)!,
-            AlchitexJsonContext.Default.MaterialEntry) as JsonObject;
-
         var paths = new List<List<string>>();
-        if (known != null) Walk(entry, known, new List<string>(), paths);
+        var modelled = JsonSerializer.SerializeToNode(
+            entry.Deserialize(AlchitexJsonContext.Default.MaterialEntry)!,
+            AlchitexJsonContext.Default.MaterialEntry);
+
+        if (modelled is JsonObject known) Walk(entry, known, new List<string>(), paths);
         return paths;
 
         // Returns true when this subtree holds anything the schema didn't model, so the
@@ -315,11 +315,11 @@ public static class MaterialsOptimizer
     /// </summary>
     private static JsonObject TopUpDefault(JsonObject existing)
     {
-        var full = JsonSerializer.SerializeToNode(
+        var builtIn = JsonSerializer.SerializeToNode(
             MaterialDefaults.BuildFullDefaultEntry(),
-            AlchitexJsonContext.Default.MaterialEntry) as JsonObject;
+            AlchitexJsonContext.Default.MaterialEntry);
 
-        if (full == null) return existing;
+        if (builtIn is not JsonObject full) return existing;
 
         foreach (var section in full)
         {

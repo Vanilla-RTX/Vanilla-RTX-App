@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -388,7 +389,7 @@ public class ProgressBarManager
 {
     private readonly ProgressBar _progressBar;
     private readonly DispatcherQueue _dispatcherQueue;
-    private readonly object _lock = new();
+    private readonly Lock _lock = new();
     private int _activeOperations;
 
     /// <summary>

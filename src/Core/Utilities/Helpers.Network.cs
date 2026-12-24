@@ -287,12 +287,12 @@ public static partial class Helpers
     /// </summary>
     public static async Task<DownloadResult> Download(
             string url,
-            CancellationToken cancellationToken = default,
             HttpClient? httpClient = null,
             TimeSpan? timeout = null,
             bool quiet = false,
             bool conditional = false,
-            IProgress<double>? progress = null)
+            IProgress<double>? progress = null,
+            CancellationToken cancellationToken = default)
     {
         // Background callers (AssetUpdater) download things the user never asked for and
         // shouldn't have to read about; everything else keeps reporting to the UI log.
@@ -368,7 +368,7 @@ public static partial class Helpers
 
                 // sanitize filename
                 fileName = string.Join("_", fileName.Split(Path.GetInvalidFileNameChars()));
-                if (fileName.Length > 128) fileName = fileName.Substring(0, 128);
+                if (fileName.Length > 128) fileName = fileName[..128];
 
                 // === LOCATION RESOLUTION ===
                 string? savingLocation = null;
@@ -409,7 +409,7 @@ public static partial class Helpers
                 // === DOWNLOAD WITH PROGRESS TRACKING ===
                 partialPath = savingLocation;
 
-                using var contentStream = await response.Content.ReadAsStreamAsync();
+                using var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken);
                 using var fileStream = new FileStream(savingLocation, FileMode.Create, FileAccess.Write, FileShare.None, 8192, useAsync: true);
 
                 var buffer = new byte[8192];

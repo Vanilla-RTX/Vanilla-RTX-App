@@ -43,7 +43,7 @@ public static class ThemeService
     public static void Broadcast(ElementTheme theme)
     {
         Current = theme;
-        if (_accentTextBrush is not null) _accentTextBrush.Color = AccentTextColor(theme);
+        _accentTextBrush?.Color = AccentTextColor(theme);
         ThemeChanged?.Invoke(theme);
     }
 

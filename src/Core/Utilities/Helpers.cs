@@ -40,7 +40,8 @@ public static partial class Helpers
     public static string StripMinecraftFormatting(string input)
         => string.IsNullOrEmpty(input) ? input : MinecraftFormattingCodeRegex.Replace(input, string.Empty).Trim();
 
-    private static readonly Regex MinecraftFormattingCodeRegex = new(@"§\S?", RegexOptions.Compiled);
+    [GeneratedRegex(@"§\S?")]
+    private static partial Regex MinecraftFormattingCodeRegex { get; }
 
     /// <summary>
     /// Shortns it too
@@ -58,7 +59,7 @@ public static partial class Helpers
             if (localStateIndex > 0)
             {
                 // Get everything after "LocalState"
-                string afterLocalState = fullPath.Substring(localStateIndex);
+                string afterLocalState = fullPath[localStateIndex..];
                 return $"Data\\{afterLocalState}";
             }
 

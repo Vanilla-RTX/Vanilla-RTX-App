@@ -480,7 +480,7 @@ internal sealed class DLSSSwapper
         response.EnsureSuccessStatusCode();
 
         await using var body = await response.Content.ReadAsStreamAsync(deadline.Token);
-        Stream text = response.Content.Headers.ContentEncoding.Contains("gzip", StringComparer.OrdinalIgnoreCase)
+        var text = response.Content.Headers.ContentEncoding.Contains("gzip", StringComparer.OrdinalIgnoreCase)
             ? new GZipStream(body, CompressionMode.Decompress)
             : body;
         await using (text)
@@ -522,7 +522,7 @@ internal sealed class DLSSSwapper
     /// </summary>
     public async Task<string?> DownloadNvidiaVersionAsync(NvidiaDll dll, IProgress<double>? progress, CancellationToken cancellationToken)
     {
-        var result = await Helpers.Download(dll.Url, cancellationToken, quiet: true, progress: progress);
+        var result = await Helpers.Download(dll.Url, quiet: true, progress: progress, cancellationToken: cancellationToken);
         if (!result.Success || result.Path is not { } path)
             return cancellationToken.IsCancellationRequested ? "cancelled" : "the download didn't finish";
 

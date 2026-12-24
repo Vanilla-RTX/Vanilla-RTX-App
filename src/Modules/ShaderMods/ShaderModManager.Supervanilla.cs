@@ -191,11 +191,13 @@ internal sealed partial class ShaderModManager
 
     // "Supervanilla-RTX-R1-1.26.7020.0" and "Supervanilla-RTX-v1.26.40.56" alike: the last dotted run
     // of two or more numbers in the name, with or without a leading v.
-    private static readonly Regex FileVersionPattern = new(@"v?(\d+(?:\.\d+)+)(?!.*\d+\.\d)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"v?(\d+(?:\.\d+)+)(?!.*\d+\.\d)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex FileVersionPattern { get; }
 
     // The R in "Supervanilla-RTX-Preview-R2-1.26.7020.0": an R and digits standing on their own
     // between separators, so the R of "RTX" never matches.
-    private static readonly Regex ReleasePattern = new(@"(?:^|[-_ ])R(\d+)(?=$|[-_ ])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"(?:^|[-_ ])R(\d+)(?=$|[-_ ])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex ReleasePattern { get; }
 
     public static string? VersionFromFileName(string? name)
     {

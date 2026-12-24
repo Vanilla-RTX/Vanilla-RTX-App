@@ -83,8 +83,7 @@ internal sealed partial class ShaderModManager
 
     private static string ComputeApiHash(string json)
     {
-        using var sha256 = SHA256.Create();
-        return Convert.ToHexString(sha256.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json))).ToLowerInvariant();
+        return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(json))).ToLowerInvariant();
     }
 
     #region BetterRTX API
@@ -294,7 +293,7 @@ internal sealed partial class ShaderModManager
         }
     }
 
-    private async Task<string?> FetchApiDataAsync()
+    private static async Task<string?> FetchApiDataAsync()
     {
         try
         {
@@ -334,7 +333,7 @@ internal sealed partial class ShaderModManager
         }
     }
 
-    private List<ApiPresetData> ParseApiData(string jsonData)
+    private static List<ApiPresetData> ParseApiData(string jsonData)
     {
         try
         {

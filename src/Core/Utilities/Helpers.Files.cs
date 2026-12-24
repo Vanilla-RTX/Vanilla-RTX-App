@@ -441,8 +441,8 @@ public static partial class Helpers
     private const uint FileFlagBackupSemantics = 0x02000000;
     private const uint FileFlagOpenReparsePoint = 0x00200000;
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern SafeFileHandle CreateFileW(string lpFileName, uint dwDesiredAccess,
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    private static partial SafeFileHandle CreateFileW(string lpFileName, uint dwDesiredAccess,
         uint dwShareMode, IntPtr lpSecurityAttributes, uint dwCreationDisposition,
         uint dwFlagsAndAttributes, IntPtr hTemplateFile);
 
@@ -483,18 +483,19 @@ public static partial class Helpers
     private const uint Synchronize = 0x00100000;
     private const uint WaitObject0 = 0;
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern SafeProcessHandle OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    private static partial SafeProcessHandle OpenProcess(uint dwDesiredAccess, [MarshalAs(UnmanagedType.Bool)] bool bInheritHandle, int dwProcessId);
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool QueryFullProcessImageNameW(SafeProcessHandle hProcess, uint dwFlags,
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool QueryFullProcessImageNameW(SafeProcessHandle hProcess, uint dwFlags,
         [Out] char[] lpExeName, ref uint lpdwSize);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern uint WaitForSingleObject(SafeProcessHandle hHandle, uint dwMilliseconds);
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    private static partial uint WaitForSingleObject(SafeProcessHandle hHandle, uint dwMilliseconds);
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern uint GetFinalPathNameByHandleW(SafeFileHandle hFile, [Out] char[] lpszFilePath,
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    private static partial uint GetFinalPathNameByHandleW(SafeFileHandle hFile, [Out] char[] lpszFilePath,
         uint cchFilePath, uint dwFlags);
 
     /// <summary>
@@ -529,7 +530,7 @@ public static partial class Helpers
         {
             var trust = WinVerifyTrust(IntPtr.Zero, ref action, ref data);
             data.dwStateAction = 2;          // WTD_STATEACTION_CLOSE, releasing what the verify held
-            WinVerifyTrust(IntPtr.Zero, ref action, ref data);
+            _ = WinVerifyTrust(IntPtr.Zero, ref action, ref data);
 
             if (trust != 0)
             {
@@ -584,8 +585,8 @@ public static partial class Helpers
         public IntPtr pSignatureSettings;
     }
 
-    [DllImport("wintrust.dll", ExactSpelling = true)]
-    private static extern int WinVerifyTrust(IntPtr hwnd, ref Guid pgActionID, ref WinTrustData pWVTData);
+    [LibraryImport("wintrust.dll")]
+    private static partial int WinVerifyTrust(IntPtr hwnd, ref Guid pgActionID, ref WinTrustData pWVTData);
 
 
     /// <summary>
@@ -598,10 +599,8 @@ public static partial class Helpers
     public static IEnumerable<string> FindFilesAtDepth(
         string rootDirectory, string searchPattern, int minDepth, int maxDepth)
     {
-        if (minDepth < 0)
-            throw new ArgumentOutOfRangeException(nameof(minDepth));
-        if (maxDepth < minDepth)
-            throw new ArgumentOutOfRangeException(nameof(maxDepth));
+        ArgumentOutOfRangeException.ThrowIfNegative(minDepth);
+        ArgumentOutOfRangeException.ThrowIfLessThan(maxDepth, minDepth);
 
         return Traverse(rootDirectory, 0);
 
@@ -646,10 +645,8 @@ public static partial class Helpers
     public static IEnumerable<ZipArchiveEntry> FindZipEntriesAtDepth(
         ZipArchive archive, string fileName, int minDepth, int maxDepth)
     {
-        if (minDepth < 0)
-            throw new ArgumentOutOfRangeException(nameof(minDepth));
-        if (maxDepth < minDepth)
-            throw new ArgumentOutOfRangeException(nameof(maxDepth));
+        ArgumentOutOfRangeException.ThrowIfNegative(minDepth);
+        ArgumentOutOfRangeException.ThrowIfLessThan(maxDepth, minDepth);
 
         foreach (var entry in archive.Entries)
         {
@@ -688,7 +685,7 @@ public static partial class Helpers
             if (!entry.FullName.StartsWith(folderPrefixInZip, StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            var relativePath = entry.FullName.Substring(folderPrefixInZip.Length).Replace('/', Path.DirectorySeparatorChar);
+            var relativePath = entry.FullName[folderPrefixInZip.Length..].Replace('/', Path.DirectorySeparatorChar);
             if (string.IsNullOrEmpty(relativePath)) continue;
 
             var targetPath = ResolveZipEntryPath(destinationDirectory, relativePath);

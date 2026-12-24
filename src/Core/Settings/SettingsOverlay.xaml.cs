@@ -790,37 +790,37 @@ public sealed partial class SettingsOverlay : UserControl
 
     private void BuildUrlFields()
     {
-        _urlFields.AddRange(
-        [
-            new UrlField
+        _urlFields.AddRange(new UrlField[]
+        {
+            new()
             {
                 Box = DocumentationBox, ResetButton = DocumentationResetButton, Hint = DocumentationHint,
                 Description = "The markdown file the Help button shows.",
                 Fallback = Defaults.DocumentationUrl, Kind = LinkKind.Markdown,
                 Read = () => Persistent.DocumentationUrl, Write = v => Persistent.DocumentationUrl = v
             },
-            new UrlField
+            new()
             {
                 Box = BugTrackerBox, ResetButton = BugTrackerResetButton, Hint = BugTrackerHint,
                 Description = "The markdown file the Bugs button shows.",
                 Fallback = Defaults.BugTrackerUrl, Kind = LinkKind.Markdown,
                 Read = () => Persistent.BugTrackerUrl, Write = v => Persistent.BugTrackerUrl = v
             },
-            new UrlField
+            new()
             {
                 Box = DlssProviderBox, ResetButton = DlssProviderResetButton, Hint = DlssProviderHint,
                 Description = "Where the DLSS swapper's \"Download more DLSS files\" button goes. Any site offering DLSS .dll files works.",
                 Fallback = Defaults.DlssProviderUrl, Kind = LinkKind.WebPage,
                 Read = () => Persistent.DlssProviderUrl, Write = v => Persistent.DlssProviderUrl = v
             },
-            new UrlField
+            new()
             {
                 Box = BetterRtxCreatorBox, ResetButton = BetterRtxCreatorResetButton, Hint = BetterRtxCreatorHint,
                 Description = "Where the shader mod manager's \"Customize a BetterRTX preset\" button goes. Any site offering .rtpack files works.",
                 Fallback = Defaults.BetterRtxCreatorUrl, Kind = LinkKind.WebPage,
                 Read = () => Persistent.BetterRtxCreatorUrl, Write = v => Persistent.BetterRtxCreatorUrl = v
             },
-        ]);
+        });
 
         foreach (var field in _urlFields)
         {
@@ -995,7 +995,7 @@ public sealed partial class SettingsOverlay : UserControl
         }
     }
 
-    private async Task WipeAllStorageData()
+    private static async Task WipeAllStorageData()
     {
         try
         {
@@ -1299,7 +1299,7 @@ public sealed partial class SettingsOverlay : UserControl
                     {
                         var text = textBox.Text;
                         if (!string.IsNullOrEmpty(text) && text.Length > 50)
-                            text = text.Substring(0, 50) + "...";
+                            text = text[..50] + "...";
                         sb.AppendLine($"{name} (TextBox): \"{text}\"");
                     }
                     else if (value is RatingControl rating)

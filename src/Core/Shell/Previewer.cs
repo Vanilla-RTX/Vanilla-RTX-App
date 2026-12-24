@@ -114,10 +114,7 @@ public class Previewer
         {
             lock (_lock)
             {
-                if (_instance == null)
-                {
-                    _instance = new Previewer(topVessel, bottomVessel, backgroundVessel);
-                }
+                _instance ??= new Previewer(topVessel, bottomVessel, backgroundVessel);
             }
         }
     }
@@ -375,8 +372,7 @@ public class Previewer
         // subject to that, so the flash has to trigger from here instead.
         button.Click += (s, e) =>
         {
-            var data = button.GetValue(FrameworkElement.TagProperty) as ButtonPreviewData;
-            if (data != null && data.ImageOnPaths.Length > 0)
+            if (button.GetValue(FrameworkElement.TagProperty) is ButtonPreviewData data && data.ImageOnPaths.Length > 0)
             {
                 FlashButtonClickOverlay(button, data);
             }
@@ -650,8 +646,7 @@ public class Previewer
     {
         if (FreezeUpdates) return;
 
-        var data = slider.GetValue(FrameworkElement.TagProperty) as SliderPreviewData;
-        if (data == null) return;
+        if (slider.GetValue(FrameworkElement.TagProperty) is not SliderPreviewData data) return;
 
         double currentValue = slider.Value;
         double minValue = slider.Minimum;
@@ -714,8 +709,7 @@ public class Previewer
         // A click-flash on this exact button currently owns the top vessel - see _flashingButton.
         if (_flashingButton == button) return;
 
-        var data = button.GetValue(FrameworkElement.TagProperty) as ButtonPreviewData;
-        if (data == null) return;
+        if (button.GetValue(FrameworkElement.TagProperty) is not ButtonPreviewData data) return;
 
         var pool = data.ImageOffPaths;
         if (pool.Length == 0) return;
@@ -815,8 +809,7 @@ public class Previewer
     {
         if (FreezeUpdates) return;
 
-        var data = element.GetValue(FrameworkElement.TagProperty) as TogglePreviewData;
-        if (data == null) return;
+        if (element.GetValue(FrameworkElement.TagProperty) is not TogglePreviewData data) return;
 
         string bottomImage = data.ImageOffPath ?? "";
         string topImage = data.ImageOnPath ?? "";

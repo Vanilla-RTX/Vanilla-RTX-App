@@ -5,8 +5,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using Vanilla_RTX_App.Core.Minecraft;
 using Vanilla_RTX_App.Core.Utilities;
-using Vanilla_RTX_App.Modules.ShaderMods;
 using Vanilla_RTX_App.Modules.LUT;
+using Vanilla_RTX_App.Modules.ShaderMods;
 using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
 namespace Vanilla_RTX_App.Modules.Launching;

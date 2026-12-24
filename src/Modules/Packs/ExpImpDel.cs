@@ -78,7 +78,7 @@ public static class ExpImpDel
     #region Import — public surface
 
     /// <summary>When true, packs land in development_resource_packs instead of resource_packs.</summary>
-    public static bool InstallToDevelopmentPacks = false;
+    public static bool InstallToDevelopmentPacks { get; set; }
 
     /// <summary>Progress/status callback fired during import operations.</summary>
     public static event Action<string>? ImportStatusChanged;
@@ -345,7 +345,7 @@ public static class ExpImpDel
     /// <summary>The folder a manifest entry sits in, as a zip path prefix ("Folder/Sub/"), or "" at the root.</summary>
     private static string PackRootOf(ZipArchiveEntry manifest) =>
         manifest.FullName.Contains('/')
-            ? manifest.FullName.Substring(0, manifest.FullName.LastIndexOf('/') + 1)
+            ? manifest.FullName[..(manifest.FullName.LastIndexOf('/') + 1)]
             : string.Empty;
 
     // ── Archive (.mcpack / .zip) ──────────────────────────────────────────────
@@ -655,7 +655,7 @@ public static class ExpImpDel
 
     private static ZipArchiveEntry? FindShallowManifestEntry(ZipArchive zip)
     {
-        ZipArchiveEntry? Shallowest(IEnumerable<ZipArchiveEntry> entries) =>
+        static ZipArchiveEntry? Shallowest(IEnumerable<ZipArchiveEntry> entries) =>
             entries
                 .OrderBy(e => e.FullName.Count(c => c == '/'))
                 .FirstOrDefault();
@@ -780,7 +780,7 @@ public static class ExpImpDel
         if (string.IsNullOrWhiteSpace(sanitized)) sanitized = "ImportedPack";
 
         if (sanitized.Length > 10)
-            sanitized = sanitized.Substring(0, 10).TrimEnd('_', ' ');
+            sanitized = sanitized[..10].TrimEnd('_', ' ');
 
         return string.IsNullOrWhiteSpace(sanitized) ? "ImportedPk" : sanitized;
     }

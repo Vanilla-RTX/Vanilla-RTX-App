@@ -33,7 +33,7 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// MainWindow logs <see cref="OperationSuccessful"/> and <see cref="StatusMessage"/> from its close
 /// handler.</para>
 /// </summary>
-public class ModuleOverlay : UserControl
+public partial class ModuleOverlay : UserControl
 {
     private bool _closed;
 

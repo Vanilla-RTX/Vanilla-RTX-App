@@ -259,7 +259,7 @@ public static class AlchitexStaging
         if (string.IsNullOrWhiteSpace(sanitized)) sanitized = "ImportedPack";
 
         if (sanitized.Length > 10)
-            sanitized = sanitized.Substring(0, 10).TrimEnd('_', ' ');
+            sanitized = sanitized[..10].TrimEnd('_', ' ');
 
         return string.IsNullOrWhiteSpace(sanitized) ? "ImportedPk" : sanitized;
     }

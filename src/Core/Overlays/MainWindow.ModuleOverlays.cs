@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Modules.Packs;
 using Windows.System;
-using Vanilla_RTX_App.Core.Overlays;
-using System.Diagnostics;
 
 namespace Vanilla_RTX_App;
 

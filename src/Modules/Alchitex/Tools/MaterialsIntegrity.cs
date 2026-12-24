@@ -62,7 +62,7 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 /// Read-only with respect to materials.json. The only thing it writes is the report, and
 /// <see cref="WriteReport"/> is a separate call so checking and writing can be judged apart.
 /// </summary>
-public static class MaterialsIntegrity
+public static partial class MaterialsIntegrity
 {
     /// <summary>
     /// What a finding actually costs, which is a different question from how unusual it is.
@@ -123,8 +123,8 @@ public static class MaterialsIntegrity
     /// <summary>Pulls the entry name out of a loader line so findings can be grouped and
     /// sorted by texture. Deliberately tolerant: a line it cannot read is still reported in
     /// full, it just sorts under the file rather than under its own entry.</summary>
-    private static readonly Regex EntryInLoaderLine =
-        new(@"entry '([^']*)'", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"entry '([^']*)'", RegexOptions.CultureInvariant)]
+    private static partial Regex EntryInLoaderLine { get; }
 
     /// <summary>
     /// Reads <paramref name="materialsJsonPath"/> and returns everything worth reporting
@@ -222,7 +222,7 @@ public static class MaterialsIntegrity
     /// <summary>Collects <see cref="Trace"/> output for as long as it is attached. Write and
     /// WriteLine are the only two members Trace.WriteLine reaches, and Trace holds a global
     /// lock across listeners, so this needs no synchronisation of its own.</summary>
-    private sealed class CaptureListener : TraceListener
+    private sealed partial class CaptureListener : TraceListener
     {
         private readonly StringBuilder _partial = new();
 

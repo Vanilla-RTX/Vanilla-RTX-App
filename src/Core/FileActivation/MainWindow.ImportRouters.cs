@@ -104,7 +104,7 @@ public sealed partial class MainWindow
             var names = paths.Select(p => Path.GetFileNameWithoutExtension(p) ?? p).ToList();
             Log($"Starting to import:\n{string.Join(Environment.NewLine, names)}", LogLevel.Import);
 
-            void OnStatus(string message) => Log(message, LogLevel.Import);
+            static void OnStatus(string message) => Log(message, LogLevel.Import);
             ExpImpDel.ImportStatusChanged += OnStatus;
 
             // Same confirmation dialogs PackBrowserOverlay shows for a non-resource/duplicate

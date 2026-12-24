@@ -632,9 +632,9 @@ public class PackUpdater
 
         var download = await Helpers.Download(
             $"{repo.Url}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(asset.File)}",
-            cancellationToken,
             Helpers.UpdaterHttpClient,
-            TimeSpan.FromMinutes(15));
+            TimeSpan.FromMinutes(15),
+            cancellationToken: cancellationToken);
 
         if (!download.Success || download.Path is not { } downloaded) return null;
 

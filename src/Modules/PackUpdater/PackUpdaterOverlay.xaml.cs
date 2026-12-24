@@ -245,7 +245,7 @@ public sealed partial class PackUpdaterOverlay : ModuleOverlay
         SetupPanelHoverEffect(CreativePanel, CreativeOverlay);
     }
 
-    private void SetupPanelHoverEffect(Border panel, Border overlay)
+    private static void SetupPanelHoverEffect(Border panel, Border overlay)
     {
         panel.PointerEntered += (_, _) => AnimateOpacity(overlay, 1.0, _fadeInDuration);
         panel.PointerExited += (_, _) => AnimateOpacity(overlay, 0.0, _fadeOutDuration);
@@ -262,7 +262,7 @@ public sealed partial class PackUpdaterOverlay : ModuleOverlay
         }
     }
 
-    private void AnimateOpacity(UIElement element, double toValue, TimeSpan duration)
+    private static void AnimateOpacity(UIElement element, double toValue, TimeSpan duration)
     {
         if (AnimationsSuspended)
         {

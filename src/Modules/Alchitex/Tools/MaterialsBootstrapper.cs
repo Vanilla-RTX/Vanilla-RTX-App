@@ -348,7 +348,7 @@ public static class MaterialsBootstrapper
         // Every pixel filtered out - a colour texture that is entirely padding. Re-scan
         // unfiltered rather than emitting a degenerate all-zero entry.
         if (metal.IsEmpty && canFilterByColor)
-            return SampleMerRanges(colorBmp, merBmp: merBmp, includeSss: includeSss, ignoreColor: true);
+            return SampleWholeMer(merBmp, includeSss);
 
         if (emissive.IsEmpty) emissive = emissiveIncludingHoles;
 
@@ -356,10 +356,8 @@ public static class MaterialsBootstrapper
     }
 
     /// <summary>The unfiltered re-scan, reached only when the colour texture excluded every
-    /// pixel. Separate overload rather than a flag on the main path so the filtered case
-    /// stays the thing you read.</summary>
-    private static MerRanges SampleMerRanges(
-        System.Drawing.Bitmap colorBmp, System.Drawing.Bitmap merBmp, bool includeSss, bool ignoreColor)
+    /// pixel. Separate from the main path so the filtered case stays the thing you read.</summary>
+    private static MerRanges SampleWholeMer(System.Drawing.Bitmap merBmp, bool includeSss)
     {
         var metal = new Range();
         var emissive = new Range();

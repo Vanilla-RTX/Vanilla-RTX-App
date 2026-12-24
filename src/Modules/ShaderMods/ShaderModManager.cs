@@ -578,7 +578,7 @@ internal sealed partial class ShaderModManager
     /// </summary>
     private const int IconDecodeWidth = 192;
 
-    private async Task<BitmapImage?> LoadIconAsync(string directory)
+    private static async Task<BitmapImage?> LoadIconAsync(string directory)
     {
         if (!Directory.Exists(directory))
             return null;
@@ -600,14 +600,12 @@ internal sealed partial class ShaderModManager
 
                 using (var fileStream = File.OpenRead(iconPath))
                 {
-                    using (var memoryStream = new MemoryStream())
-                    {
-                        await fileStream.CopyToAsync(memoryStream);
-                        memoryStream.Position = 0;
+                    using var memoryStream = new MemoryStream();
+                    await fileStream.CopyToAsync(memoryStream);
+                    memoryStream.Position = 0;
 
-                        var randomAccessStream = memoryStream.AsRandomAccessStream();
-                        await bitmap.SetSourceAsync(randomAccessStream);
-                    }
+                    var randomAccessStream = memoryStream.AsRandomAccessStream();
+                    await bitmap.SetSourceAsync(randomAccessStream);
                 }
 
                 return bitmap;
@@ -967,8 +965,10 @@ internal sealed partial class ShaderModManager
 
         // Nothing but the cache folder is needed, so this instance is deliberately never
         // attached to a Minecraft install.
-        var manager = new ShaderModManager();
-        manager.CacheFolder = cacheFolder;
+        var manager = new ShaderModManager
+        {
+            CacheFolder = cacheFolder
+        };
 
         var succeeded = 0;
         foreach (var path in candidates)
@@ -1027,7 +1027,7 @@ internal sealed partial class ShaderModManager
             return "Unnamed_Preset";
 
         if (sanitized.Length > 200)
-            sanitized = sanitized.Substring(0, 150).TrimEnd('_', ' ', '.');
+            sanitized = sanitized[..150].TrimEnd('_', ' ', '.');
 
         return sanitized;
     }
@@ -1140,12 +1140,10 @@ internal sealed partial class ShaderModManager
             if (!File.Exists(filePath))
                 return null;
 
-            using (var sha256 = SHA256.Create())
-            using (var stream = File.OpenRead(filePath))
-            {
-                var hash = sha256.ComputeHash(stream);
-                return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
-            }
+            using var sha256 = SHA256.Create();
+            using var stream = File.OpenRead(filePath);
+            var hash = sha256.ComputeHash(stream);
+            return Convert.ToHexStringLower(hash);
         }
         catch (Exception ex)
         {
@@ -1169,7 +1167,7 @@ internal sealed partial class ShaderModManager
                 if (!string.IsNullOrEmpty(hash))
                 {
                     hashes[fileName] = hash;
-                    Trace.WriteLine($"[ShaderMods]   📊 {fileName}: {hash.Substring(0, 8)}...");
+                    Trace.WriteLine($"[ShaderMods]   📊 {fileName}: {hash[..8]}...");
                 }
             }
         }
@@ -1478,7 +1476,7 @@ public static class SmartPresetSorter
                 // Read the first numeric component
                 int start = i;
                 while (i < name.Length && char.IsDigit(name[i])) i++;
-                components.Add(ParseComponent(name.Substring(start, i - start)));
+                components.Add(ParseComponent(name[start..i]));
 
                 // Keep consuming ".digits" as additional components of the SAME
                 // version segment (e.g. turns "1.4.4" into components [1, 4, 4])
@@ -1487,7 +1485,7 @@ public static class SmartPresetSorter
                     i++; // skip '.'
                     int partStart = i;
                     while (i < name.Length && char.IsDigit(name[i])) i++;
-                    components.Add(ParseComponent(name.Substring(partStart, i - partStart)));
+                    components.Add(ParseComponent(name[partStart..i]));
                 }
 
                 segments.Add(new Segment { IsNumeric = true, Components = components });
@@ -1614,7 +1612,7 @@ public static class SmartPresetSorter
 /// nothing to invalidate against, so that case is treated as "unchanged" and simply establishes the baseline
 /// hash for future comparisons.
 /// </summary>
-public static class GameVersionDetector
+public static partial class GameVersionDetector
 {
     private const string CONFIG_HASH_KEY = "MinecraftConfigHash";
     private const string PREVIEW_CONFIG_HASH_KEY = "MinecraftPreviewConfigHash";
@@ -1702,8 +1700,8 @@ public static class GameVersionDetector
             {
                 // Hash changed - version updated
                 Trace.WriteLine("[ShaderMods] 🔥 CONFIG HASH CHANGED - GAME VERSION UPDATED!");
-                Trace.WriteLine($"[ShaderMods]    Old: {storedConfigHash.Substring(0, 16)}...");
-                Trace.WriteLine($"[ShaderMods]    New: {currentConfigHash.Substring(0, 16)}...");
+                Trace.WriteLine($"[ShaderMods]    Old: {storedConfigHash[..16]}...");
+                Trace.WriteLine($"[ShaderMods]    New: {currentConfigHash[..16]}...");
                 versionChanged = true;
             }
             else
@@ -1734,13 +1732,16 @@ public static class GameVersionDetector
     /// or null. A label only - <see cref="HasGameVersionChanged"/> hashes the whole file to decide whether
     /// the game changed.
     /// </summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"<Identity[^>]*\sVersion=""([\d.]+)""")]
+    private static partial System.Text.RegularExpressions.Regex GameConfigVersion { get; }
+
     public static string? ReadGameVersion(string minecraftInstallPath)
     {
         try
         {
             var configPath = FindFileRecursively(minecraftInstallPath, "MicrosoftGame.Config", 2);
             if (configPath == null) return null;
-            var match = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(configPath), @"<Identity[^>]*\sVersion=""([\d.]+)""");
+            var match = GameConfigVersion.Match(File.ReadAllText(configPath));
             return match.Success ? match.Groups[1].Value : null;
         }
         catch (Exception ex)
@@ -1803,12 +1804,10 @@ public static class GameVersionDetector
             if (!File.Exists(filePath))
                 return null;
 
-            using (var sha256 = SHA256.Create())
-            using (var stream = File.OpenRead(filePath))
-            {
-                var hash = sha256.ComputeHash(stream);
-                return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
-            }
+            using var sha256 = SHA256.Create();
+            using var stream = File.OpenRead(filePath);
+            var hash = sha256.ComputeHash(stream);
+            return Convert.ToHexStringLower(hash);
         }
         catch (Exception ex)
         {

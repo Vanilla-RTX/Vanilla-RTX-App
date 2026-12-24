@@ -200,7 +200,7 @@ public static partial class Helpers
 ///
 /// No `unsafe` blocks are required, so no project/csproj changes are needed.
 /// </summary>
-public sealed class FastBitmap : IDisposable
+public sealed partial class FastBitmap : IDisposable
 {
     private readonly Bitmap _bitmap;
     private readonly BitmapData _data;

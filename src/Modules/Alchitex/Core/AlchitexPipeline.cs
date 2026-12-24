@@ -218,7 +218,7 @@ public static class AlchitexPipeline
             {
                 if (TryClaim(target.MersPath) && TryClaim(target.SecondaryPath))
                 {
-                    ProcessOneTarget(target, materials, options);
+                    ProcessOneTarget(target, materials);
                 }
             }
             catch (Exception ex)
@@ -231,7 +231,7 @@ public static class AlchitexPipeline
         });
     }
 
-    private static void ProcessOneTarget(GenerationTarget target, MaterialsConfig materials, AlchitexOptions options)
+    private static void ProcessOneTarget(GenerationTarget target, MaterialsConfig materials)
     {
         var material = materials.Resolve(target.TextureName);
         using var colorBitmap = Helpers.ReadImage(target.ColorPath, maxOpacity: false);

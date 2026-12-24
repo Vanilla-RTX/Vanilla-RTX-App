@@ -10,9 +10,9 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Vanilla_RTX_App.Core.Announcements;
 using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Core.Utilities;
-using Vanilla_RTX_App.Core.Overlays;
 using WinRT.Interop;
 using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
@@ -461,8 +461,11 @@ public sealed partial class LUTManagerOverlay : ModuleOverlay
 
         try
         {
-            var bitmap = new BitmapImage { DecodePixelWidth = PreviewDecodeWidth };
-            bitmap.UriSource = new Uri(path);
+            var bitmap = new BitmapImage
+            {
+                DecodePixelWidth = PreviewDecodeWidth,
+                UriSource = new Uri(path)
+            };
             return bitmap;
         }
         catch (Exception ex)

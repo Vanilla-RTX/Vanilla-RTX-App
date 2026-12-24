@@ -266,9 +266,8 @@ public static class EnvironmentVariables
         {
             try
             {
-                if (localSettings.Values.ContainsKey(field.Name))
+                if (localSettings.Values.TryGetValue(field.Name, out var savedValue))
                 {
-                    var savedValue = localSettings.Values[field.Name];
                     var convertedValue = Convert.ChangeType(savedValue, field.FieldType);
                     field.SetValue(null, convertedValue);
                 }

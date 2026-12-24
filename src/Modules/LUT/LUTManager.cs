@@ -403,7 +403,7 @@ internal sealed class LUTManager
     /// </summary>
     private async Task<DefaultsState> TakeFreshBackupAsync(List<string> gameFiles, List<string> mendedFiles)
     {
-        List<string> sourceFiles = gameFiles;
+        var sourceFiles = gameFiles;
         string sourceFolder = Path.Combine(MinecraftRoot, "data", "ray_tracing");
         string origin = "the game";
 

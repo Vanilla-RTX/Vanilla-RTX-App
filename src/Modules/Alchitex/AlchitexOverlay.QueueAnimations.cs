@@ -64,7 +64,7 @@ public sealed partial class Alchitex
         => new CubicEase { EasingMode = mode };
 
     /// <summary>Discarded or skipped: straight up and out.</summary>
-    private async Task AnimateDismissAsync(FrameworkElement tile)
+    private static async Task AnimateDismissAsync(FrameworkElement tile)
     {
         if (AnimationsSuspended) return;
 
@@ -270,6 +270,7 @@ public sealed partial class Alchitex
         storyboard.Completed += (s, e) => tcs.TrySetResult(true);
         storyboard.Begin();
 
-        await Task.WhenAny(tcs.Task, Task.Delay(TimeSpan.FromMilliseconds(durationMs + 250)));
+        try { await tcs.Task.WaitAsync(TimeSpan.FromMilliseconds(durationMs + 250)); }
+        catch (TimeoutException) { }
     }
 }

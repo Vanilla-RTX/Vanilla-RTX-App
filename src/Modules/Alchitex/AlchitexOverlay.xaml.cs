@@ -17,14 +17,14 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Core.Utilities;
-using Vanilla_RTX_App.Modules.Packs;
-using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Modules.Alchitex.Core;
 using Vanilla_RTX_App.Modules.Alchitex.Tools;
 using Vanilla_RTX_App.Modules.PackBrowser;
+using Vanilla_RTX_App.Modules.Packs;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.Storage.Pickers;
@@ -80,9 +80,8 @@ public static class AlchitexVariables
         {
             try
             {
-                if (localSettings.Values.ContainsKey(field.Name))
+                if (localSettings.Values.TryGetValue(field.Name, out var savedValue))
                 {
-                    var savedValue = localSettings.Values[field.Name];
                     var convertedValue = Convert.ChangeType(savedValue, field.FieldType);
                     field.SetValue(null, convertedValue);
                 }
@@ -147,9 +146,9 @@ public sealed partial class Alchitex : ModuleOverlay
     // still a bitmap.
     private ReactorBackdrop? _backdrop;
 
-    private string AlchitexAssetsPath => System.IO.Path.Combine(AppContext.BaseDirectory, "Modules", "Alchitex", "Assets");
+    private static string AlchitexAssetsPath => System.IO.Path.Combine(AppContext.BaseDirectory, "Modules", "Alchitex", "Assets");
 
-    private static string LicenseAcceptedKey = $"Alchitex_LicenseAccepted_{EnvironmentVariables.appVersion}";
+    private static readonly string LicenseAcceptedKey = $"Alchitex_LicenseAccepted_{EnvironmentVariables.appVersion}";
 
     public Alchitex()
     {
@@ -466,13 +465,7 @@ public sealed partial class Alchitex : ModuleOverlay
     /// like is already carried by the reactor's stances and by <c>GenerateProgressBar</c> under the
     /// button. The calls are also the clearest description of the pipeline's stages there is.
     /// </summary>
-    private void SetStatus(string? text) => Trace.WriteLine($"[Alchitex] {text ?? DefaultTitleText}");
-
-    /// <summary>
-    /// <see cref="SetStatus"/> for a run's final line. The delay is unused while there is no
-    /// surface to revert.
-    /// </summary>
-    private void SetStatusThenRevert(string text, int millisecondsBeforeRevert = 8000) => SetStatus(text);
+    private static void SetStatus(string? text) => Trace.WriteLine($"[Alchitex] {text ?? DefaultTitleText}");
 
     // ── Pack queue ───────────────────────────────────────────────────────────
     //
@@ -552,7 +545,7 @@ public sealed partial class Alchitex : ModuleOverlay
         return new QueueTransitionScope(this);
     }
 
-    private sealed class QueueTransitionScope : IDisposable
+    private sealed partial class QueueTransitionScope : IDisposable
     {
         private readonly Alchitex _owner;
         public QueueTransitionScope(Alchitex owner) => _owner = owner;
@@ -886,7 +879,7 @@ public sealed partial class Alchitex : ModuleOverlay
     /// plays. Only ever writes once per install - every later call sees a non-empty value
     /// and does nothing.
     /// </summary>
-    private void SeedSupportScrollCooldownIfNeeded()
+    private static void SeedSupportScrollCooldownIfNeeded()
     {
         if (!string.IsNullOrEmpty(AlchitexVariables.Persistent.LastSupportScrollUtc)) return;
 
@@ -1057,7 +1050,7 @@ public sealed partial class Alchitex : ModuleOverlay
 
         if (selected.Count == 0)
         {
-            SetStatusThenRevert(EnvironmentVariables.SelectedPacks.Count == 0
+            SetStatus(EnvironmentVariables.SelectedPacks.Count == 0
                 ? "No packs selected."
                 : "The queue is empty - at least one pack is needed.");
             return;
@@ -1088,13 +1081,13 @@ public sealed partial class Alchitex : ModuleOverlay
 
             if (_generateCts.IsCancellationRequested)
             {
-                SetStatusThenRevert("Aborted before generating anything.");
+                SetStatus("Aborted before generating anything.");
                 return;
             }
 
             if (queue.Count == 0)
             {
-                SetStatusThenRevert(selected.Count == 1
+                SetStatus(selected.Count == 1
                     ? "Skipped - nothing left to generate."
                     : "Skipped every selected pack - nothing left to generate.");
                 return;
@@ -1218,11 +1211,11 @@ public sealed partial class Alchitex : ModuleOverlay
 
             if (aborted)
             {
-                SetStatusThenRevert($"Aborted - {succeeded} pack{(succeeded == 1 ? "" : "s")} completed before stopping.");
+                SetStatus($"Aborted - {succeeded} pack{(succeeded == 1 ? "" : "s")} completed before stopping.");
             }
             else
             {
-                SetStatusThenRevert(failedNames.Count == 0
+                SetStatus(failedNames.Count == 0
                     ? $"Done - {succeeded}/{queue.Count} pack{(queue.Count == 1 ? "" : "s")} processed successfully!"
                     : $"Done - {succeeded}/{queue.Count} pack{(queue.Count == 1 ? "" : "s")} succeeded. Failed: {string.Join(", ", failedNames)}");
 
@@ -1237,7 +1230,7 @@ public sealed partial class Alchitex : ModuleOverlay
         catch (Exception ex)
         {
             Trace.WriteLine($"[ALCHITEX] GenerateButton_Click failed: {ex}");
-            SetStatusThenRevert($"Something went wrong: {ex.Message}");
+            SetStatus($"Something went wrong: {ex.Message}");
             _ = Host.BlinkingLamp(true, true, 0.0);
         }
         finally
@@ -1707,7 +1700,7 @@ public sealed partial class Alchitex : ModuleOverlay
                 : $"integrity: {integrity.ProblemCount} not used as written, " +
                   $"{integrity.IgnoredCount} never read, {integrity.NoteCount} worth a look";
 
-            SetStatusThenRevert(
+            SetStatus(
                 $"materials.json: {result.PropertiesRemoved} redundant properties removed from " +
                 $"{result.EntriesCollapsed}/{result.EntriesRead} entries" +
                 (result.EntriesSkipped > 0 ? $" ({result.EntriesSkipped} left untouched)" : "") +
@@ -1717,7 +1710,7 @@ public sealed partial class Alchitex : ModuleOverlay
         catch (Exception ex)
         {
             Trace.WriteLine($"[ALCHITEX] RunMaterialsOptimizeAsync failed: {ex}");
-            SetStatusThenRevert($"Failed to check/optimize materials.json: {ex.Message}");
+            SetStatus($"Failed to check/optimize materials.json: {ex.Message}");
         }
         finally
         {
@@ -1751,14 +1744,14 @@ public sealed partial class Alchitex : ModuleOverlay
                 () => Task.Run(() => MaterialsBootstrapper.GenerateFromExistingPack(sourceFolder, outputPath)));
             // ExistingEntries is in the message on purpose: a merge that silently found nothing to
             // merge into is the failure worth catching, and "into 0 existing" says so at a glance.
-            SetStatusThenRevert($"materials.json: {result.EntriesWritten} new entries merged into " +
+            SetStatus($"materials.json: {result.EntriesWritten} new entries merged into " +
                                 $"{result.ExistingEntries} existing ({result.Skipped} skipped, " +
                                 $"{result.Failed} failed) -> {result.OutputPath}");
         }
         catch (Exception ex)
         {
             Trace.WriteLine($"[ALCHITEX] RunMaterialsBootstrapAsync failed: {ex}");
-            SetStatusThenRevert($"Failed to generate materials.json: {ex.Message}");
+            SetStatus($"Failed to generate materials.json: {ex.Message}");
         }
         finally
         {
@@ -1775,7 +1768,7 @@ public sealed partial class Alchitex : ModuleOverlay
     /// Debug-only tool, so the standard OS folder picker is simplest to build and least
     /// likely to need maintenance later.
     /// </summary>
-    private async Task<string?> PickFolderAsync(string? commitText = null)
+    private static async Task<string?> PickFolderAsync(string? commitText = null)
     {
         var picker = new FolderPicker();
         InitializeWithWindow.Initialize(picker, WindowHandle);
@@ -1859,7 +1852,7 @@ public sealed partial class Alchitex : ModuleOverlay
         catch (Exception ex)
         {
             Trace.WriteLine($"[ALCHITEX] PbrTestBench: couldn't read the dropped items: {ex}");
-            SetStatusThenRevert($"Couldn't read what was dropped: {ex.Message}");
+            SetStatus($"Couldn't read what was dropped: {ex.Message}");
             return;
         }
         finally
@@ -1879,7 +1872,7 @@ public sealed partial class Alchitex : ModuleOverlay
 
         if (plan.IsEmpty)
         {
-            SetStatusThenRevert("Nothing to do - no .tga/.png/.jpg/.jpeg files in that selection.");
+            SetStatus("Nothing to do - no .tga/.png/.jpg/.jpeg files in that selection.");
             return;
         }
 
@@ -1920,16 +1913,16 @@ public sealed partial class Alchitex : ModuleOverlay
                 () => PbrTestBench.Run(plan, options, progress, token),
                 token);
 
-            SetStatusThenRevert(DescribeTestBenchResult(result, plan));
+            SetStatus(DescribeTestBenchResult(result, plan));
         }
         catch (OperationCanceledException)
         {
-            SetStatusThenRevert("Test bench cancelled.");
+            SetStatus("Test bench cancelled.");
         }
         catch (Exception ex)
         {
             Trace.WriteLine($"[ALCHITEX] PbrTestBench run failed: {ex}");
-            SetStatusThenRevert($"Test bench failed: {ex.Message}");
+            SetStatus($"Test bench failed: {ex.Message}");
         }
         finally
         {

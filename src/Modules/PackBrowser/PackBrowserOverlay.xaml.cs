@@ -14,11 +14,11 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Vanilla_RTX_App.Core.Announcements;
 using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Utilities;
 using Vanilla_RTX_App.Modules.Packs;
 using Vanilla_RTX_App.Modules.Tuning;
-using Vanilla_RTX_App.Core.Overlays;
 using WinRT.Interop;
 using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
@@ -45,7 +45,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     private readonly HashSet<string> _selectedPaths = new();
     private readonly List<string> _knownTags = new();
 
-    public static string gameTitleText => Persistent.IsTargetingPreview
+    public static string GameTitleText => Persistent.IsTargetingPreview
         ? "Minecraft Preview" : "Minecraft";
 
     public const string AlchitexCandidateTag = "RTX Reactor Candidate";
@@ -79,7 +79,8 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     private static readonly string VibrantVisualsPoopJoke =
         $"Vibrant Visuals{(Random.Shared.Next(100) == 49 ? " 💩" : "")}";
 
-    private static readonly Regex StrictSemVerRegex = new(@"^\d+\.\d+\.\d+$", RegexOptions.Compiled);
+    [GeneratedRegex(@"^\d+\.\d+\.\d+$")]
+    private static partial Regex StrictSemVerRegex { get; }
 
     /// <summary>The refresh button, shown in MainWindow's titlebar while this module is open.</summary>
     protected internal override FrameworkElement? TitleBarStrip => TitleBarActions;
@@ -105,7 +106,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
             if (_isClosing) return;
 
             AddPackDescriptionText.Text =
-                $"Select or drag & drop resource pack files to import to {gameTitleText} (.mcpack, .zip, .mcaddon)";
+                $"Select or drag & drop resource pack files to import to {GameTitleText} (.mcpack, .zip, .mcaddon)";
 
             TeletextCard.Populate(PackBrowserInfoPanel, TeletextContent.PackBrowserInfo);
             PackBrowserInfoPanel.Visibility = PackBrowserInfoPanel.Children.Count > 0
@@ -194,7 +195,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     /// Reading the manifest itself - tolerant of comments, trailing commas and duplicate keys,
     /// and of both the modern and legacy field layouts - is PackManifest's job now.
     /// </summary>
-    private string ResolveVersion(PackManifest manifest)
+    private static string ResolveVersion(PackManifest manifest)
     {
         if (manifest.VersionTriplet is int[] triplet)
             return string.Join(".", triplet);
@@ -462,15 +463,15 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
             CornerRadius = new CornerRadius(3),
             Background = new SolidColorBrush(ColorHelper.FromArgb(200, 0, 0, 0)),
             Visibility = _selectedPaths.Contains(pack.PackPath) ? Visibility.Visible : Visibility.Collapsed,
-            Tag = "SelectionOverlay"
-        };
-        selectionOverlay.Child = new FontIcon
-        {
-            Glyph = "\uE73E",
-            FontSize = 72,
-            Foreground = new SolidColorBrush(Microsoft.UI.Colors.White),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
+            Tag = "SelectionOverlay",
+            Child = new FontIcon
+            {
+                Glyph = "\uE73E",
+                FontSize = 72,
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.White),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            }
         };
 
         iconContainer.Children.Add(iconBorder);
@@ -748,7 +749,6 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     {
         AddPackButton.IsEnabled = false;
         RefreshButton.IsEnabled = false;
-        var imported = false;
 
         // An import is a download, an unzip, or both, over as many files as the user dropped.
         // Nothing else ever turns the continuous blink off, so the finally below is the only
@@ -757,7 +757,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
 
         try
         {
-            imported = await importWork();
+            await importWork();
         }
         finally
         {
@@ -792,7 +792,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     //  Pack scanning
     // ════════════════════════════════════════════════════════════════════════
 
-    private async Task<List<PackData>> ScanForCompatiblePacksAsync()
+    private static async Task<List<PackData>> ScanForCompatiblePacksAsync()
     {
         var packs = new List<PackData>();
         var isTargetingPreview = EnvironmentVariables.Persistent.IsTargetingPreview;
@@ -846,7 +846,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     //  Manifest parsing — handles both manifest.json and pack_manifest.json
     // ════════════════════════════════════════════════════════════════════════
 
-    private async Task<PackData?> ParsePackAsync(string packDir, string manifestPath)
+    private static async Task<PackData?> ParsePackAsync(string packDir, string manifestPath)
     {
         var manifest = await PackManifest.FromFileAsync(manifestPath);
         if (manifest == null)
@@ -866,7 +866,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     /// tag like any modern pack: RTX Reactor promotes the manifest to format_version 2 on the
     /// way out (PostProcess.PromoteLegacyManifest).
     /// </summary>
-    private async Task<PackData> ParseLegacyPackManifestAsync(string packDir, PackManifest manifest)
+    private static async Task<PackData> ParseLegacyPackManifestAsync(string packDir, PackManifest manifest)
     {
         string packName = Helpers.StripMinecraftFormatting(manifest.HeaderName ?? string.Empty);
         string packDesc = Helpers.StripMinecraftFormatting(manifest.HeaderDescription ?? string.Empty);
@@ -905,7 +905,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     /// Parses the modern manifest.json format.
     /// Version must be a three-element int array or a strict X.Y.Z string.
     /// </summary>
-    private async Task<PackData> ParseModernManifestAsync(string packDir, PackManifest manifest)
+    private static async Task<PackData> ParseModernManifestAsync(string packDir, PackManifest manifest)
     {
         var capabilityTags = new List<string>();
         var packType = "Incompatible";
@@ -974,10 +974,10 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
                 var langData = await TryLoadLangFileAsync(langFolder);
                 if (langData != null)
                 {
-                    if (packName == "pack.name" && langData.ContainsKey("pack.name"))
-                        packName = langData["pack.name"];
-                    if (packDesc == "pack.description" && langData.ContainsKey("pack.description"))
-                        packDesc = langData["pack.description"];
+                    if (packName == "pack.name" && langData.TryGetValue("pack.name", out var langName))
+                        packName = langName;
+                    if (packDesc == "pack.description" && langData.TryGetValue("pack.description", out var langDescription))
+                        packDesc = langDescription;
                 }
             }
         }
@@ -1008,7 +1008,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     //  Lang file loading — en_US first, en_GB fallback, then any other en_*
     // ════════════════════════════════════════════════════════════════════════
 
-    private async Task<Dictionary<string, string>?> TryLoadLangFileAsync(string langFolder)
+    private static async Task<Dictionary<string, string>?> TryLoadLangFileAsync(string langFolder)
     {
         if (!Directory.Exists(langFolder)) return null;
 
@@ -1035,10 +1035,10 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
 
                 foreach (var line in lines)
                 {
-                    if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith("#")) continue;
+                    if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith('#')) continue;
                     var eq = line.IndexOf('=');
                     if (eq <= 0) continue;
-                    langData[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+                    langData[line[..eq].Trim()] = line[(eq + 1)..].Trim();
                 }
 
                 if (langData.ContainsKey("pack.name") || langData.ContainsKey("pack.description"))
@@ -1060,7 +1060,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
     /// <summary>
     /// Loads a pack icon from disk, supports common types, but not Targa.
     /// </summary>
-    private Task<BitmapImage?> LoadIconAsync(string packDir) => LoadPackIconAsync(packDir);
+    private static Task<BitmapImage?> LoadIconAsync(string packDir) => LoadPackIconAsync(packDir);
 
     /// <summary>
     /// Loads a pack's pack_icon.* as a BitmapImage, or null if it has none / none of them

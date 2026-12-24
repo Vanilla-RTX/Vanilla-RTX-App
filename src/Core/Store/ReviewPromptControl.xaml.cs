@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
@@ -6,7 +7,6 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
 using Vanilla_RTX_App.Core.Settings;
 using Windows.Storage;
-using System.Diagnostics;
 
 namespace Vanilla_RTX_App.Core.Store;
 
@@ -236,7 +236,7 @@ public static class ReviewPromptManager
     {
         var localSettings = ApplicationData.Current.LocalSettings;
 
-        if (!localSettings.Values.ContainsKey(FIRST_LAUNCH_KEY))
+        if (!localSettings.Values.TryGetValue(FIRST_LAUNCH_KEY, out var recorded))
         {
             var now = DateTime.UtcNow.Ticks;
             localSettings.Values[FIRST_LAUNCH_KEY] = now;
@@ -244,7 +244,7 @@ public static class ReviewPromptManager
         }
         else
         {
-            Trace.WriteLine($"First launch already recorded: {localSettings.Values[FIRST_LAUNCH_KEY]} ticks");
+            Trace.WriteLine($"First launch already recorded: {recorded} ticks");
         }
 
         var launches = (localSettings.Values[LAUNCH_COUNT_KEY] is int n ? n : 0) + 1;
@@ -264,34 +264,28 @@ public static class ReviewPromptManager
         }
 
         // Get first launch time
-        if (!localSettings.Values.ContainsKey(FIRST_LAUNCH_KEY))
+        if (!localSettings.Values.TryGetValue(FIRST_LAUNCH_KEY, out var storedFirstLaunch))
         {
             Trace.WriteLine("No first launch key - returning false");
             return false;
         }
 
-        var firstLaunchTicks = localSettings.Values[FIRST_LAUNCH_KEY];
-        if (firstLaunchTicks == null || !(firstLaunchTicks is long))
+        if (storedFirstLaunch is not long firstLaunchTicks)
         {
-            Trace.WriteLine($"Invalid first launch ticks: {firstLaunchTicks}");
+            Trace.WriteLine($"Invalid first launch ticks: {storedFirstLaunch}");
             return false;
         }
 
-        var firstLaunch = new DateTime((long)firstLaunchTicks, DateTimeKind.Utc);
+        var firstLaunch = new DateTime(firstLaunchTicks, DateTimeKind.Utc);
         Trace.WriteLine($"First launch: {firstLaunch} UTC");
 
         // Check if time has passed since first launch (or last "Show later")
-        DateTime checkTime = firstLaunch;
+        var checkTime = firstLaunch;
 
-        if (localSettings.Values.ContainsKey(LAST_PROMPT_KEY))
+        if (localSettings.Values.TryGetValue(LAST_PROMPT_KEY, out var lastPrompt) && lastPrompt is long lastPromptTicks)
         {
-            var lastPromptTicks = localSettings.Values[LAST_PROMPT_KEY];
-            if (lastPromptTicks is long)
-            {
-                var lastPrompt = new DateTime((long)lastPromptTicks, DateTimeKind.Utc);
-                checkTime = lastPrompt;
-                Trace.WriteLine($"Using last prompt time: {lastPrompt} UTC");
-            }
+            checkTime = new DateTime(lastPromptTicks, DateTimeKind.Utc);
+            Trace.WriteLine($"Using last prompt time: {checkTime} UTC");
         }
 
         var hoursSince = (DateTime.UtcNow - checkTime).TotalHours;

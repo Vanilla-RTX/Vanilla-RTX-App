@@ -464,7 +464,7 @@ internal sealed class ReactorBackdrop
         tile.Visual.Brush = _brushes![target];
     }
 
-    private void StepFade(Tile tile)
+    private static void StepFade(Tile tile)
     {
         if (tile.Rung == 0) tile.Rising = true;
         else if (tile.Rung == FadeRungs.Length - 1) tile.Rising = false;

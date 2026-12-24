@@ -8,8 +8,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Vanilla_RTX_App.Core.Announcements;
-using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.FileActivation;
+using Vanilla_RTX_App.Core.Settings;
 using Windows.Storage;
 using WinUIEx;
 
@@ -69,8 +69,7 @@ public partial class App : Application
     /// <param name="args">Details about the launch request and process.</param>
     protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
-        bool isNewInstance;
-        _mutex = new Mutex(true, GetUniqueName(), out isNewInstance);
+        _mutex = new Mutex(true, GetUniqueName(), out bool isNewInstance);
 
         if (!isNewInstance)
         {
@@ -188,7 +187,7 @@ public partial class App : Application
 /// <summary>
 /// Custom TraceListener that captures all Trace.WriteLine calls
 /// </summary>
-public class InMemoryTraceListener : TraceListener
+public partial class InMemoryTraceListener : TraceListener
 {
     private readonly ConcurrentQueue<TraceEntry> _entries = new();
     private readonly int _maxEntries;
@@ -279,7 +278,7 @@ public static class TraceManager
     private const int MaxExceptionRecords = 40;
     private const int MaxStackChars = 4000;
     private static readonly LinkedList<ExceptionRecord> _exceptions = new();
-    private static readonly object _exceptionsLock = new();
+    private static readonly Lock _exceptionsLock = new();
     [ThreadStatic] private static bool _inFirstChanceHandler;
 
     /// <summary>

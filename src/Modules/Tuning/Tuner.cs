@@ -133,7 +133,7 @@ public static class PackContextFile
 //  Processor  ──  orchestrator + all sub-processors
 // ══════════════════════════════════════════════════════════════════════════════
 
-public class Tuner
+public partial class Tuner
 {
     /// <summary>Reported via IProgress&lt;T&gt; while a tuning run is in progress.
     /// Total == 0 means "work amount unknown yet" (caller should show an
@@ -194,16 +194,15 @@ public class Tuner
             var normalised = NormalizePath(pack.Path);
             if (string.IsNullOrEmpty(normalised)) continue;
 
-            if (seenPaths.Contains(normalised))
+            if (seenPaths.Add(normalised))
+            {
+                dedupedList.Add(pack);
+            }
+            else
             {
                 MainWindow.Log(
                     $"{pack.Name} was selected twice, but will only be processed once!",
                     MainWindow.LogLevel.Warning);
-            }
-            else
-            {
-                seenPaths.Add(normalised);
-                dedupedList.Add(pack);
             }
         }
 
@@ -534,6 +533,10 @@ public class Tuner
     //  Fog processor  ──  standalone
     // ══════════════════════════════════════════════════════════════════════════
 
+    /// <summary>A number in scientific notation where JSON holds a value.</summary>
+    [GeneratedRegex(@"(?<=:\s*|,\s*|\[\s*)(-?\d+\.?\d*[eE][+-]?\d+)(?=\s*[,\]\}]|\s*$)")]
+    private static partial Regex ScientificNotation { get; }
+
     /// <summary>
     /// Applies the fog multiplier to a pack's fog definitions.
     ///
@@ -554,7 +557,7 @@ public class Tuner
             .Where(d => string.Equals(Path.GetFileName(d), "fogs", StringComparison.OrdinalIgnoreCase))
             .ToArray();
 
-        if (!fogDirectories.Any() && !processWaterOnly)
+        if (fogDirectories.Length == 0 && !processWaterOnly)
         {
             MainWindow.Log($"{pack.Name}: does not contain any fog files.", MainWindow.LogLevel.Informational);
             return;
@@ -572,7 +575,7 @@ public class Tuner
             })
             .ToList();
 
-        if (!files.Any())
+        if (files.Count == 0)
             return;
 
         foreach (var file in files)
@@ -658,7 +661,7 @@ public class Tuner
                 }
             }
 
-            if (densityValues.Any())
+            if (densityValues.Count > 0)
             {
                 var maxMultiplied = densityValues.Max(x => x.multiplied);
                 var scaleFactor = maxMultiplied > 1.0 ? 1.0 / maxMultiplied : 1.0;
@@ -678,8 +681,8 @@ public class Tuner
             if (airDensityFinal > 0) finalDensities.Add(Math.Min(airDensityFinal, 1.0));
             if (weatherDensityFinal > 0) finalDensities.Add(Math.Min(weatherDensityFinal, 1.0));
 
-            var avgDensity = finalDensities.Any() ? finalDensities.Average() :
-                                 (allDensities.Any() ? allDensities.Average() : 0.0);
+            var avgDensity = finalDensities.Count > 0 ? finalDensities.Average() :
+                                 (allDensities.Count > 0 ? allDensities.Average() : 0.0);
             var proximityToMax = Math.Min(avgDensity, 1.0);
 
             if (proximityToMax > 0.0)
@@ -688,9 +691,8 @@ public class Tuner
                 var dampenedOverage = overage * 0.25 * proximityToMax;
                 var scatteringMultiplier = 1.0 + dampenedOverage;
 
-                var scatteringArray = MinecraftJson.SelectPath(volumetric, "media_coefficients.air.scattering") as JsonArray;
 
-                if (scatteringArray != null && scatteringArray.Count >= 3)
+                if (MinecraftJson.SelectPath(volumetric, "media_coefficients.air.scattering") is JsonArray scatteringArray && scatteringArray.Count >= 3)
                     modified |= ProcessRgbArray(scatteringArray, scatteringMultiplier);
             }
 
@@ -712,7 +714,7 @@ public class Tuner
                 .Select(d => Math.Min(d, 1.0))
                 .ToList();
 
-            var avgDensity = densities.Any() ? densities.Average() : 0.5;
+            var avgDensity = densities.Count > 0 ? densities.Average() : 0.5;
             var proximityToMin = 1.0 - avgDensity;
             var overage = FogMultiplier - 1.0;
             var dampenedOverage = overage * 0.1 * Math.Max(proximityToMin, 0.25);
@@ -721,12 +723,10 @@ public class Tuner
             if (MinecraftJson.SelectPath(volumetric, "media_coefficients.water") is not JsonObject waterCoefficients)
                 return false;
 
-            var scatteringArray = waterCoefficients["scattering"] as JsonArray;
-            if (scatteringArray != null && scatteringArray.Count >= 3)
+            if (waterCoefficients["scattering"] is JsonArray scatteringArray && scatteringArray.Count >= 3)
                 modified |= ProcessRgbArray(scatteringArray, waterMultiplier);
 
-            var absorptionArray = waterCoefficients["absorption"] as JsonArray;
-            if (absorptionArray != null && absorptionArray.Count >= 3)
+            if (waterCoefficients["absorption"] is JsonArray absorptionArray && absorptionArray.Count >= 3)
                 modified |= ProcessRgbArray(absorptionArray, waterMultiplier);
 
             return modified;
@@ -806,8 +806,7 @@ public class Tuner
 
         string RemoveScientificNotation(string jsonString)
         {
-            const string pattern = @"(?<=:\s*|,\s*|\[\s*)(-?\d+\.?\d*[eE][+-]?\d+)(?=\s*[,\]\}]|\s*$)";
-            return Regex.Replace(jsonString, pattern, match =>
+            return ScientificNotation.Replace(jsonString, match =>
             {
                 if (!double.TryParse(match.Value, System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out var value))

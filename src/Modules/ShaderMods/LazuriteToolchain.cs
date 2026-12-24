@@ -267,7 +267,7 @@ internal static class LazuriteToolchain
     /// </summary>
     public static async Task<string?> EnsureReadyAsync(IReadOnlyList<string> vanillaFolders, UpdateCheck check, CancellationToken ct)
     {
-        if (!_lock.Wait(0))
+        if (!_lock.Wait(0, CancellationToken.None))
         {
             Say("Waiting for the shader converter setup already in progress...");
             await _lock.WaitAsync(ct);
@@ -301,7 +301,7 @@ internal static class LazuriteToolchain
     /// isn't one. <paramref name="onProgress"/> receives the script's <c>progress</c> lines.
     /// </summary>
     public static async Task<(JsonObject? Result, string? Error)> RunAsync(
-        IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct, Action<string>? onProgress = null)
+        string[] args, TimeSpan timeout, CancellationToken ct, Action<string>? onProgress = null)
     {
         await _lock.WaitAsync(ct);
         try
@@ -400,7 +400,7 @@ internal static class LazuriteToolchain
                 : $"Testing lazurite {version} on your game's own shader files...");
 
             var verdict = await GateAsync(version, scriptsId, vanillaFolders, ct);
-            GateResult? incumbent = adoptedUsable ? await GateAsync(state.Lazurite!, state.Scripts!, vanillaFolders, ct) : null;
+            var incumbent = adoptedUsable ? await GateAsync(state.Lazurite!, state.Scripts!, vanillaFolders, ct) : null;
 
             if (Accepts(verdict, incumbent, out var reason))
             {
@@ -490,7 +490,7 @@ internal static class LazuriteToolchain
     /// </summary>
     private static async Task<string?> DownloadVerifiedAsync(string url, string sha256, CancellationToken ct)
     {
-        var result = await Helpers.Download(url, ct, Helpers.UpdaterHttpClient, TimeSpan.FromMinutes(10), quiet: true);
+        var result = await Helpers.Download(url, Helpers.UpdaterHttpClient, TimeSpan.FromMinutes(10), quiet: true, cancellationToken: ct);
         if (!result.Success || result.Path == null) return null;
 
         using (var stream = File.OpenRead(result.Path))
@@ -700,7 +700,7 @@ internal static class LazuriteToolchain
     // ── Running ──────────────────────────────────────────────────────────────
 
     private static async Task<(JsonObject? Result, string? Error)> RunScriptAsync(
-        string version, string scriptsId, IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct,
+        string version, string scriptsId, string[] args, TimeSpan timeout, CancellationToken ct,
         Action<string>? onProgress = null)
     {
         string[] full = ["-I", "-X", "utf8", Path.Combine(ScriptsFolder(scriptsId), "material_upgrade.py"), SiteFolder(version), .. args];
@@ -727,7 +727,7 @@ internal static class LazuriteToolchain
     private sealed record ProcessRun(int ExitCode, string Stdout, string Stderr, bool TimedOut);
 
     private static async Task<ProcessRun> RunProcessAsync(
-        string exe, IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct,
+        string exe, string[] args, TimeSpan timeout, CancellationToken ct,
         Action<string>? onStdoutLine = null, Action<string>? onStderrLine = null)
     {
         var psi = new ProcessStartInfo(exe)

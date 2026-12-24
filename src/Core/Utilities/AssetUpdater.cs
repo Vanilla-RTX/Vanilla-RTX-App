@@ -213,13 +213,13 @@ public static class AssetUpdater
 
             var result = await Helpers.Download(
                 asset.RemoteUrl,
-                cancellationToken,
                 Helpers.UpdaterHttpClient,
                 haveCache ? asset.ResolvedTimeoutWhenCached : asset.ResolvedTimeout,
                 quiet: true,
                 // Only ever conditional against a cached copy that is actually present - a
                 // validator without its file answers 304 for content nobody has.
-                conditional: haveCache);
+                conditional: haveCache,
+                cancellationToken: cancellationToken);
 
             if (result.NotModified)
             {

@@ -7,10 +7,10 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Text.Json.Serialization;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Core.Utilities;
@@ -226,7 +226,7 @@ internal partial class TeletextJsonContext : JsonSerializerContext
 //   so a temporary fetch failure can never accidentally wipe valid dismissals.
 // =====================================================================================================================
 
-public static class Teletext
+public static partial class Teletext
 {
     // ── Config ────────────────────────────────────────────────────────────────
 
@@ -268,9 +268,8 @@ public static class Teletext
     // ── Modifier regex ────────────────────────────────────────────────────────
     // Matches [key:"value"] anywhere in a line. Key is word chars; value is anything except ".
 
-    private static readonly Regex _modifierRegex = new(
-        @"\[(\w+):""([^""]*)""\]",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"\[(\w+):""([^""]*)""\]", RegexOptions.IgnoreCase)]
+    private static partial Regex ModifierRegex { get; }
 
     /// <summary>The running app's version, parsed once for the [minver]/[maxver] gate.</summary>
     private static readonly Lazy<Version?> _appVersion =
@@ -284,12 +283,12 @@ public static class Teletext
     // ── Permanent dismissed set ───────────────────────────────────────────────
 
     private static HashSet<string>? _dismissed;
-    private static readonly object _dismissLock = new();
+    private static readonly Lock _dismissLock = new();
 
     // ── Timed dismissed dictionary: hash → expiry UTC ─────────────────────────
 
     private static Dictionary<string, DateTime>? _timedDismissed;
-    private static readonly object _timedDismissLock = new();
+    private static readonly Lock _timedDismissLock = new();
 
     // =========================================================================
     // Public API
@@ -472,7 +471,7 @@ public static class Teletext
                 if (d.Add(DismissHash(text)))
                 {
                     SaveDismissed(d);
-                    Trace.WriteLine($"[Teletext] Dismissed: \"{text.Substring(0, Math.Min(60, text.Length))}\"");
+                    Trace.WriteLine($"[Teletext] Dismissed: \"{text[..Math.Min(60, text.Length)]}\"");
                 }
             }
         }
@@ -504,7 +503,7 @@ public static class Teletext
                 d[hash] = DateTime.UtcNow.Add(duration);
                 SaveTimedDismissed(d);
                 Trace.WriteLine($"[Teletext] Timed dismiss until {d[hash]:HH:mm:ss} " +
-                    $"(cd={duration.TotalMinutes:F0}min): \"{text.Substring(0, Math.Min(60, text.Length))}\"");
+                    $"(cd={duration.TotalMinutes:F0}min): \"{text[..Math.Min(60, text.Length)]}\"");
             }
         }
         catch (Exception ex)
@@ -529,9 +528,8 @@ public static class Teletext
     /// </summary>
     private static string DismissHash(string text)
     {
-        using var sha = System.Security.Cryptography.SHA256.Create();
-        var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(text));
-        return BitConverter.ToString(bytes, 0, 8).Replace("-", "").ToLowerInvariant();
+        var bytes = System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(text));
+        return Convert.ToHexStringLower(bytes, 0, 8);
     }
 
     // =========================================================================
@@ -696,7 +694,7 @@ public static class Teletext
         Version? minVersion = null;
         Version? maxVersion = null;
 
-        var clean = _modifierRegex.Replace(titleLine, match =>
+        var clean = ModifierRegex.Replace(titleLine, match =>
         {
             var key = match.Groups[1].Value.ToLowerInvariant();
             var val = match.Groups[2].Value.Trim();
@@ -851,7 +849,7 @@ public static class Teletext
             {
                 CommitBlock();
 
-                var (cleanTitle, modifiers) = ExtractModifiers(line.Substring(1));
+                var (cleanTitle, modifiers) = ExtractModifiers(line[1..]);
 
                 var name = cleanTitle.ToLowerInvariant();
                 if (string.IsNullOrEmpty(name)) continue;
@@ -893,7 +891,7 @@ public static class Teletext
                 currentKind = TeletextKind.Permanent;
 
                 // Null glyph means default — no inheritance from the # line
-                (_, currentModifiers) = ExtractModifiers(line.Substring(3));
+                (_, currentModifiers) = ExtractModifiers(line[3..]);
                 LogSeparator("### → Permanent", currentModifiers);
             }
             // ── ## (exactly, not ###) → Timed ─────────────────────────────────
@@ -902,7 +900,7 @@ public static class Teletext
                 CommitBlock();
                 currentKind = TeletextKind.Timed;
 
-                (_, currentModifiers) = ExtractModifiers(line.Substring(2));
+                (_, currentModifiers) = ExtractModifiers(line[2..]);
                 LogSeparator("## → Timed", currentModifiers);
             }
             // ── Body line ─────────────────────────────────────────────────────

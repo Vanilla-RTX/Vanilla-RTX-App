@@ -620,7 +620,7 @@ public sealed class MaterialsConfig
         };
     }
 
-    private ResolvedMer MergeMer(MerParams? mer, MerParams? defMer, string entryName, string path) => new(
+    private static ResolvedMer MergeMer(MerParams? mer, MerParams? defMer, string entryName, string path) => new(
         Channel(mer?.MetalMin ?? defMer?.MetalMin, MaterialDefaults.MetalMin, entryName, $"{path}.metal_min"),
         Channel(mer?.MetalMax ?? defMer?.MetalMax, MaterialDefaults.MetalMax, entryName, $"{path}.metal_max"),
         Channel(mer?.EmissiveMin ?? defMer?.EmissiveMin, MaterialDefaults.EmissiveMin, entryName, $"{path}.emissive_min"),

@@ -786,7 +786,7 @@ public sealed class MarkdownRenderer
 
     private void AppendEmphasis(InlineCollection target, MI.EmphasisInline emphasis)
     {
-        Span span = emphasis.DelimiterChar == '~'
+        var span = emphasis.DelimiterChar == '~'
             ? new Span { TextDecorations = Windows.UI.Text.TextDecorations.Strikethrough }
             : emphasis.DelimiterCount >= 2 ? new Bold() : new Italic { FontFamily = new FontFamily(ItalicFontName) };
 
@@ -904,8 +904,11 @@ public sealed class MarkdownRenderer
         // unknown size and a decoded image costs width x height x 4 bytes of graphics memory
         // whatever it weighs on the wire. DecodePixelHeight is ignored unless it is set before
         // UriSource.
-        var bitmap = new BitmapImage { DecodePixelHeight = ImageDecodeHeight };
-        bitmap.UriSource = uri;
+        var bitmap = new BitmapImage
+        {
+            DecodePixelHeight = ImageDecodeHeight,
+            UriSource = uri
+        };
         img.Source = bitmap;
 
         return new InlineUIContainer { Child = host };
@@ -929,7 +932,7 @@ public sealed class MarkdownRenderer
         }
     };
 
-    private Run BuildImageFallbackRun(MI.LinkInline image)
+    private static Run BuildImageFallbackRun(MI.LinkInline image)
     {
         var alt = GetPlainText(image);
         return new Run { Text = string.IsNullOrEmpty(alt) ? "[image]" : $"[{alt}]" };

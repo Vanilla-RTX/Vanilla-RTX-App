@@ -17,10 +17,10 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Vanilla_RTX_App.Core.Announcements;
 using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Core.Settings;
 using Vanilla_RTX_App.Core.Shell;
 using Vanilla_RTX_App.Core.Utilities;
-using Vanilla_RTX_App.Core.Overlays;
 using Windows.Storage;
 using WinRT.Interop;
 using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
@@ -91,11 +91,11 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     // The download queue is the window's, not the manager's: every step of it exists to
     // move a preset's row from "Click to download" to "In queue" to installed, so it is
     // interleaved with redrawing the list all the way through.
-    private Dictionary<string, DownloadStatus> _downloadStatuses;
+    private readonly Dictionary<string, DownloadStatus> _downloadStatuses;
     private readonly Queue<DownloadQueueItem> _downloadQueue;
     private bool _isProcessingQueue;
     private readonly CancellationTokenSource _closingCts = new();
-    private readonly object _downloadStatusLock = new object();
+    private readonly Lock _downloadStatusLock = new();
 
     // One cooldown for both editions, though the button's Supervanilla RTX half only rebuilds
     // the targeted edition. Its BetterRTX half rebuilds bedrock.graphics' shared pool, so a
@@ -464,8 +464,10 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     private void InitializeRefreshButton()
     {
         UpdateRefreshButtonState();
-        _cooldownTimer = new DispatcherTimer();
-        _cooldownTimer.Interval = TimeSpan.FromSeconds(1);
+        _cooldownTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(1)
+        };
         _cooldownTimer.Tick += (s, e) => UpdateRefreshButtonState();
         _cooldownTimer.Start();
     }
@@ -752,7 +754,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             // already says why and every row below is disabled.
             var defaultPreset = _manager.CreateDefaultPreset();
             if (defaultPreset != null)
-                AddSection(SectionDefault, [CreatePresetButton(defaultPreset, currentHashes, true)], count: null);
+                AddSection(SectionDefault, new FrameworkElement[] { CreatePresetButton(defaultPreset, currentHashes, true) }, count: null);
 
             var supervanillaRows = BuildSupervanillaRows()
                 .Select(preset => (FrameworkElement)CreatePresetButton(preset, currentHashes, false))
@@ -1117,7 +1119,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-        FrameworkElement Rule(int column)
+        static FrameworkElement Rule(int column)
         {
             var rule = new Border
             {

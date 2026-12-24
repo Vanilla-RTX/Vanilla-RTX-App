@@ -67,7 +67,7 @@ public class LampAnimator
     private double _haloAngle = 0.0;
     // Degrees per second. Positive = clockwise.
     private double _haloVelocity = 0.0;
-    private double _superHaloOpacity = 0.0;
+    private readonly double _superHaloOpacity = 0.0;
     // Background spin loop, shared across all callers while the lamp lives.
     private CancellationTokenSource? _spinCts;
     private Task? _spinTask;
@@ -126,11 +126,11 @@ public class LampAnimator
         }
         else
         {
-            var paths = ResolveImagePaths();
-            _onPath = paths.on;
-            _offPath = paths.off;
-            _superPath = paths.super;
-            _haloPath = paths.halo;
+            var (on, off, super, halo) = ResolveImagePaths();
+            _onPath = on;
+            _offPath = off;
+            _superPath = super;
+            _haloPath = halo;
         }
     }
 
@@ -177,7 +177,7 @@ public class LampAnimator
             if (!animate)
             {
                 _overlayImage.Opacity = RestOverlayOpacity;
-                if (_haloImage != null) _haloImage.Opacity = RestHaloOpacity;
+                _haloImage?.Opacity = RestHaloOpacity;
                 return;
             }
             await Task.WhenAll(
@@ -282,7 +282,7 @@ public class LampAnimator
                 _blinkCts = new CancellationTokenSource();
                 _isBusy = true;
                 if (rotate) EnsureSpinLoopRunning();
-                _animationTask = BlinkLoop(_blinkCts.Token, fadeAnimationMs, initialDelayMs, minDelayMs, minRampSec, maxRampSec, random, rotate);
+                _animationTask = BlinkLoop(fadeAnimationMs, initialDelayMs, minDelayMs, minRampSec, maxRampSec, random, rotate, _blinkCts.Token);
             }
             else
             {
@@ -489,12 +489,9 @@ public class LampAnimator
 
         // Ensure opacity defaults match XAML
         _baseImage.Opacity = _defaultBaseOpacity;
-        if (_overlayImage != null)
-            _overlayImage.Opacity = _defaultOverlayOpacity;
-        if (_superImage != null)
-            _superImage.Opacity = _defaultSuperOpacity;
-        if (_haloImage != null)
-            _haloImage.Opacity = _defaultHaloOpacity;
+        _overlayImage?.Opacity = _defaultOverlayOpacity;
+        _superImage?.Opacity = _defaultSuperOpacity;
+        _haloImage?.Opacity = _defaultHaloOpacity;
 
         _isInitialized = true;
     }
@@ -504,8 +501,7 @@ public class LampAnimator
         await SetImageAsync(_baseImage, _onPath);
         _baseImage.Opacity = _defaultBaseOpacity;
 
-        if (_superImage != null)
-            _superImage.Opacity = _defaultSuperOpacity;
+        _superImage?.Opacity = _defaultSuperOpacity;
 
         await SettleOverlayAndHalo(fadeMs);
     }
@@ -526,18 +522,17 @@ public class LampAnimator
             return;
         }
 
-        if (_overlayImage != null)
-            _overlayImage.Opacity = RestOverlayOpacity;
+        _overlayImage?.Opacity = RestOverlayOpacity;
         if (_haloImage != null)
             await AnimateOpacity(_haloImage, RestHaloOpacity, fadeMs);
     }
 
-    private async Task<BitmapImage?> GetCachedImageAsync(string? path)
+    private static async Task<BitmapImage?> GetCachedImageAsync(string? path)
     {
         return await SharedImageCache.GetOrLoadAsync(path);
     }
 
-    private async Task SetImageAsync(Image? imageControl, string? path)
+    private static async Task SetImageAsync(Image? imageControl, string? path)
     {
         if (imageControl == null || string.IsNullOrEmpty(path)) return;
 
@@ -546,7 +541,7 @@ public class LampAnimator
             imageControl.Source = image;
     }
 
-    private async Task AnimateOpacity(FrameworkElement? element, double targetOpacity, double durationMs, CancellationToken ct = default)
+    private static async Task AnimateOpacity(FrameworkElement? element, double targetOpacity, double durationMs, CancellationToken ct = default)
     {
         if (element == null) return;
 
@@ -633,8 +628,7 @@ public class LampAnimator
             else if (_context == LampContext.Titlebar)
             {
                 await SetImageAsync(_baseImage, _superPath);
-                if (_overlayImage != null)
-                    _overlayImage.Opacity = 0;
+                _overlayImage?.Opacity = 0;
 
                 var tasks = new[] {
                     AnimateOpacity(_baseImage, 1.0, fadeMs),
@@ -713,14 +707,14 @@ public class LampAnimator
                 if (_context == LampContext.Titlebar)
                 {
                     await SetImageAsync(_baseImage, _superPath);
-                    if (_overlayImage != null) _overlayImage.Opacity = 0;
-                    if (_haloImage != null) _haloImage.Opacity = _superHaloOpacity;
+                    _overlayImage?.Opacity = 0;
+                    _haloImage?.Opacity = _superHaloOpacity;
                 }
                 else if (_context == LampContext.Splash && _superImage != null)
                 {
                     await SetImageAsync(_superImage, _superPath);
                     _superImage.Opacity = 1.0;
-                    if (_haloImage != null) _haloImage.Opacity = _superHaloOpacity;
+                    _haloImage?.Opacity = _superHaloOpacity;
                 }
             }
             else
@@ -730,13 +724,13 @@ public class LampAnimator
                 {
                     await SetImageAsync(_baseImage, _onPath);
                     _overlayImage.Opacity = AwayOverlayOpacity;
-                    if (_haloImage != null) _haloImage.Opacity = AwayHaloOpacity;
+                    _haloImage?.Opacity = AwayHaloOpacity;
                 }
                 else if (_context == LampContext.Splash && _superImage != null)
                 {
                     await SetImageAsync(_superImage, _offPath);
                     _superImage.Opacity = 1.0;
-                    if (_haloImage != null) _haloImage.Opacity = 0.025;
+                    _haloImage?.Opacity = 0.025;
                 }
             }
 
@@ -746,13 +740,13 @@ public class LampAnimator
             if (_context == LampContext.Titlebar)
             {
                 await SetImageAsync(_baseImage, _onPath);
-                if (_overlayImage != null) _overlayImage.Opacity = RestOverlayOpacity;
-                if (_haloImage != null) _haloImage.Opacity = RestHaloOpacity;
+                _overlayImage?.Opacity = RestOverlayOpacity;
+                _haloImage?.Opacity = RestHaloOpacity;
             }
             else if (_context == LampContext.Splash && _superImage != null)
             {
                 _superImage.Opacity = _defaultSuperOpacity;
-                if (_haloImage != null) _haloImage.Opacity = _defaultHaloOpacity;
+                _haloImage?.Opacity = _defaultHaloOpacity;
             }
 
             if (i < flashCount - 1)
@@ -764,8 +758,8 @@ public class LampAnimator
             await AnimateOpacity(_haloImage, _context == LampContext.Titlebar ? RestHaloOpacity : _defaultHaloOpacity, fadeMs, ct);
     }
 
-    private async Task BlinkLoop(CancellationToken token, double fadeMs, double initialDelayMs, double minDelayMs,
-        double minRampSec, double maxRampSec, Random random, bool rotate = false)
+    private async Task BlinkLoop(double fadeMs, double initialDelayMs, double minDelayMs,
+        double minRampSec, double maxRampSec, Random random, bool rotate, CancellationToken token)
     {
         if (_overlayImage == null)
             return;
@@ -871,14 +865,14 @@ public class LampAnimator
             try
             {
                 await SetImageAsync(_baseImage, _superPath);
-                if (_overlayImage != null) _overlayImage.Opacity = 0;
+                _overlayImage?.Opacity = 0;
 
                 await Task.WhenAll(
-                    AnimateOpacity(_baseImage, 1.0, fadeMs),
-                    _haloImage != null ? AnimateOpacity(_haloImage, 0.6, fadeMs) : Task.CompletedTask
+                    AnimateOpacity(_baseImage, 1.0, fadeMs, CancellationToken.None),
+                    _haloImage != null ? AnimateOpacity(_haloImage, 0.6, fadeMs, CancellationToken.None) : Task.CompletedTask
                 );
 
-                await Task.Delay(token.IsCancellationRequested ? 400 : random.Next(450, 900));
+                await Task.Delay(token.IsCancellationRequested ? 400 : random.Next(450, 900), CancellationToken.None);
             }
             catch { }
 

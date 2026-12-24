@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
@@ -323,7 +324,7 @@ internal static class FileActivationRouter
     private static readonly TimeSpan RecentFileActivationWindow = TimeSpan.FromSeconds(15);
 
     private static readonly Dictionary<string, DateTime> RecentlyHandledFiles = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly object RecentlyHandledFilesLock = new();
+    private static readonly Lock RecentlyHandledFilesLock = new();
 
     /// <summary>
     /// Drops any path this process has already accepted for import within

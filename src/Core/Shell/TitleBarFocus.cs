@@ -54,7 +54,6 @@ public static class TitleBarFocus
         var opacity = isFocused ? FocusedOpacity : UnfocusedOpacity;
 
         foreach (var element in elements)
-            if (element != null)
-                element.Opacity = opacity;
+            element?.Opacity = opacity;
     }
 }

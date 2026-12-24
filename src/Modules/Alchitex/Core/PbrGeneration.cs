@@ -329,8 +329,7 @@ public static class TextureSetOrchestrator
                 // duplicate key makes plain JsonNode.Parse succeed and then throw later at
                 // the first enumeration. Either way the set was silently skipped and that
                 // texture came out with no PBR at all.
-                var set = MinecraftJson.ParseObjectFile(jsonPath)?["minecraft:texture_set"] as JsonObject;
-                if (set == null) continue;
+                if (MinecraftJson.ParseObjectFile(jsonPath)?["minecraft:texture_set"] is not JsonObject set) continue;
 
                 var colorName = MinecraftJson.GetString(set["color"]);
                 if (string.IsNullOrEmpty(colorName)) continue;
