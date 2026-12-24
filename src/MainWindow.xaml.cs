@@ -295,6 +295,7 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
 
         InitializeLogTypewriter();
+        DocsOverlay.OpenChanged += UpdateCoveredLayers;
         InitializeLampAnimators();
         SetTitleBar(TitleBarDragArea);
         Instance = this;

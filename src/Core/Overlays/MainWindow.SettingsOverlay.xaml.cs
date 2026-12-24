@@ -24,9 +24,8 @@ namespace Vanilla_RTX_App.Core.Overlays;
 
 /// <summary>
 /// The app's one settings surface - everything that configures the app rather than a pack.
-/// A sibling of <see cref="MarkdownOverlay"/> in placement and chrome (36px down, acrylic,
-/// shadowed, fades in and out), but it claims only half the width and leaves the tuning surface
-/// visible behind a dismiss scrim.
+/// A sibling of <see cref="MarkdownOverlay"/> in placement (36px down, fades in and out), but it
+/// claims only half the width and leaves the tuning surface visible behind a dismiss scrim.
 ///
 /// <para><b>The file is named for the window it serves, not for the class</b> - the same
 /// convention <c>MainWindow.LampAnimator.cs</c> and <c>PackBrowserOverlay.BadgeVFX.cs</c> follow.
@@ -117,6 +116,7 @@ public sealed partial class SettingsOverlay : UserControl
         // change - the same deal as OverlayHeaderBar's Close button.
         ApplyBevelColors(ThemeService.Current);
         ThemeService.ThemeChanged += ApplyBevelColors;
+        PanelSurface.SizeChanged += (_, _) => FollowPanelWidth();
         Unloaded += (_, _) => ThemeService.ThemeChanged -= ApplyBevelColors;
 
         VersionText.Text = $"Copyright (c) {DateTime.Today.Year} Cubeir\nVersion: {appVersion}";
@@ -153,6 +153,7 @@ public sealed partial class SettingsOverlay : UserControl
 
         Visibility = Visibility.Visible;
         IsHitTestVisible = true;
+        ClipBehind();
         Animate(opening: true, onCompleted: null);
     }
 
@@ -174,7 +175,39 @@ public sealed partial class SettingsOverlay : UserControl
         SaveSettings();
 
         IsHitTestVisible = false;
-        Animate(opening: false, onCompleted: () => Visibility = Visibility.Collapsed);
+        Animate(opening: false, onCompleted: () =>
+        {
+            Visibility = Visibility.Collapsed;
+            foreach (var (layer, _) in _clippedBehind) layer.Clip = null;
+            _clippedBehind.Clear();
+        });
+    }
+
+    /// <summary>
+    /// What is behind the panel while it is open, each with the offset its clip starts at. At rest
+    /// that is the panel's width, so nothing is drawn under the panel and the window's desktop
+    /// acrylic shows through it.
+    /// </summary>
+    private readonly List<(UIElement Layer, TranslateTransform Edge)> _clippedBehind = new();
+
+    /// <summary>Gives the scrim and every layer of the window the panel can open over a clip that starts at the window's left edge.</summary>
+    private void ClipBehind()
+    {
+        if (_clippedBehind.Count > 0 || _host is null) return;
+        foreach (var layer in _host.LayersBehindSettings.Prepend(ModalBlocker))
+        {
+            var edge = new TranslateTransform();
+            // Only the left side ever cuts anything, so the rest is simply out of reach.
+            layer.Clip = new RectangleGeometry { Rect = new Windows.Foundation.Rect(0, -10000, 100000, 100000), Transform = edge };
+            _clippedBehind.Add((layer, edge));
+        }
+    }
+
+    /// <summary>Keeps the clips on the panel's edge when the window is resized with it open.</summary>
+    private void FollowPanelWidth()
+    {
+        if (!_isOpen) return;
+        foreach (var (_, edge) in _clippedBehind) edge.X = PanelSurface.ActualWidth;
     }
 
     private void ModalBlocker_Tapped(object sender, TappedRoutedEventArgs e) => Hide();
@@ -184,7 +217,8 @@ public sealed partial class SettingsOverlay : UserControl
     /// <summary>
     /// Runs the open or close transition over the two layers independently: the scrim only
     /// fades, while the panel fades and slides across its own width from the window's left
-    /// edge. Both directions are the same call - closing is opening with the ends swapped.
+    /// edge, wiping away what is behind it as it goes (<see cref="ClipBehind"/>). Both directions
+    /// are the same call - closing is opening with the ends swapped.
     ///
     /// <para><b>The travel distance is measured rather than assumed</b>, so the panel comes to
     /// rest exactly off screen at whatever width the window currently is. It needs the
@@ -208,12 +242,14 @@ public sealed partial class SettingsOverlay : UserControl
         var scrimTo = opening ? 1.0 : 0.0;
         var panelTo = opening ? 1.0 : 0.0;
         var slideTo = opening ? 0.0 : offScreen;
+        var clipTo = opening ? -offScreen : 0.0;
 
         if (AnimationsSuspended)
         {
             ModalBlocker.Opacity = scrimTo;
             PanelSurface.Opacity = panelTo;
             PanelSlide.X = slideTo;
+            foreach (var (_, edge) in _clippedBehind) edge.X = clipTo;
             onCompleted?.Invoke();
             return;
         }
@@ -227,15 +263,21 @@ public sealed partial class SettingsOverlay : UserControl
             () => ModalBlocker.Opacity = scrimTo,
             Leg(ModalBlocker, "Opacity", scrimTo));
 
+        // The clips are legs of the panel's own storyboard: they have to meet its edge on every frame.
         _panelStoryboard = Run(SLIDE_MS,
             () =>
             {
                 PanelSurface.Opacity = panelTo;
                 PanelSlide.X = slideTo;
+                foreach (var (_, edge) in _clippedBehind) edge.X = opening ? PanelSurface.ActualWidth : 0;
+                // A finished storyboard goes on holding its end values, and FollowPanelWidth has to
+                // be able to move the clips after it.
+                _panelStoryboard?.Stop();
                 onCompleted?.Invoke();
             },
-            Leg(PanelSurface, "Opacity", panelTo),
-            Leg(PanelSlide, "X", slideTo));
+            [Leg(PanelSurface, "Opacity", panelTo),
+             Leg(PanelSlide, "X", slideTo),
+             .. _clippedBehind.Select(c => Leg(c.Edge, "X", clipTo))]);
     }
 
     /// <summary>
@@ -266,7 +308,8 @@ public sealed partial class SettingsOverlay : UserControl
     /// <summary>
     /// One property's leg of a transition. No <c>From</c>, so an interrupted transition picks
     /// up from wherever its target currently sits; no <c>EnableDependentAnimation</c>, because
-    /// an opacity and a translate transform are both animated off the UI thread already.
+    /// an opacity and a translate transform, on an element or on its clip, are animated off the
+    /// UI thread already.
     /// </summary>
     private static DoubleAnimation Leg(DependencyObject target, string property, double to)
     {

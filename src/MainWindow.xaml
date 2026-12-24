@@ -306,6 +306,17 @@
         </Grid>
         <!-- /TitleBarLayer -->
 
+        <!-- ══ The window's body ════════════════════════════════════════════════
+             Everything below the titlebar, in one layer so it can be faded out while a module or a
+             document covers it - see MainWindow.UpdateCoveredLayers.
+             ═══════════════════════════════════════════════════════════════════ -->
+        <Grid x:Name="WindowBody"
+              Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3.72*" />
+            </Grid.ColumnDefinitions>
+
         <!-- Browse packs || Preview || Checkboxes -->
         <Border Grid.ColumnSpan="2"
                 Margin="16,52,16,0"
@@ -1475,6 +1486,8 @@
                 </Grid>
             </Grid>
         </Grid>
+        </Grid>
+        <!-- /WindowBody -->
 
         <!-- The site's two pages behind the lamp, in the in-app browser: Vanilla RTX Chess
              (Ctrl+Alt-click) and PBR Alchemist (Shift-click). Declared before the documents and
@@ -1508,24 +1521,18 @@
              module is open - they are the two things WindowControlsManager never disables -
              and reading a document must not cost the user the module they had open, so those
              draw over a module instead of replacing it.
+
+             No background of its own, only a hit-testable nothing: what shows behind a module is
+             the window's desktop acrylic, because the body under it is faded out. An AcrylicBrush
+             here would blur the app's own content instead and come out a flat grey.
              ═══════════════════════════════════════════════════════════════════ -->
         <Grid x:Name="ModuleOverlayHost"
               Grid.ColumnSpan="2"
               Canvas.ZIndex="997"
               Margin="0,36,0,0"
-              Translation="0,0,64"
+              Background="Transparent"
               Opacity="0"
-              Visibility="Collapsed">
-            <Grid.Background>
-                <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                              TintOpacity="0.9"
-                              TintLuminosityOpacity="0.9"
-                              FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-            </Grid.Background>
-            <Grid.Shadow>
-                <ThemeShadow />
-            </Grid.Shadow>
-        </Grid>
+              Visibility="Collapsed" />
 
         <!-- The settings panel - same placement rules as the markdown overlay above (starts
              36px down so it sits flush under the titlebar, below it in z so the titlebar's

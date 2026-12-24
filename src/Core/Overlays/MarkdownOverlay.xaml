@@ -15,23 +15,14 @@
          OverlayHeaderBar chrome, but for GitHub markdown instead of a live page: fetches the
          raw .md text (never HTML, never a WebView2), renders it into plain WinUI elements via
          MarkdownRenderer, and never hands anything back to the caller - there is nothing to
-         import from a document. Background is a AcrylicBrush rather than WebImportOverlay's
-         opaque one: that control has to hide a live WebView2 sitting behind Loading/Error, this
-         one only ever has static content behind it, so translucency costs nothing and matches
-         every other in-app overlay (AlchitexOverlay, PackUpdaterOverlay) -->
+         import from a document. No background of its own, where
+         WebImportOverlay's is opaque to hide a live WebView2: MainWindow fades out whatever this
+         covers (UpdateCoveredLayers), so the window's desktop acrylic is what shows behind the
+         page. Transparent rather than unset, so it still takes the pointer. -->
     <Border x:Name="Panel"
             Margin="0,36,0,0"
             HorizontalAlignment="Stretch"
-            Translation="0,0,64">
-        <Border.Background>
-            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                          TintOpacity="0.9"
-                          TintLuminosityOpacity="0.9"
-                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-        </Border.Background>
-        <Border.Shadow>
-            <ThemeShadow />
-        </Border.Shadow>
+            Background="Transparent">
 
         <Border.KeyboardAccelerators>
             <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="SearchAccelerator_Invoked" />

@@ -95,6 +95,7 @@ public sealed partial class MainWindow
         overlay.Closed += (_, _) =>
         {
             _openModules.Remove(overlay);
+            UpdateCoveredLayers();
             ReleaseModuleTitleBarStrip(overlay);
             ModuleTitleBar.ShowReturn(false);
 
@@ -136,7 +137,41 @@ public sealed partial class MainWindow
         ModuleOverlayHost.Children.Add(overlay);
         ModuleOverlayHost.Visibility = Visibility.Visible;
         ModuleOverlayHost.IsHitTestVisible = true;
+        UpdateCoveredLayers();
         FadeModuleHost(1.0, null);
+    }
+
+    /// <summary>
+    /// What the settings panel can be open over. Not the module host: Settings can't be opened while
+    /// a module is up, and it swaps with the documents rather than covering them.
+    /// </summary>
+    internal UIElement[] LayersBehindSettings => [WindowBody, ChessViewer, AlchemistViewer];
+
+    /// <summary>
+    /// Fades out whatever a module or a document is covering, and back in once it isn't.
+    ///
+    /// <para><b>This is what lets an overlay show the desktop acrylic.</b> The window has one
+    /// backdrop, behind everything, so an overlay only sits on it if nothing is drawn in between.
+    /// Settings covers half the window and leaves the rest visible, so it clips what is behind it
+    /// instead (<see cref="LayersBehindSettings"/>).</para>
+    ///
+    /// <para>Faded rather than collapsed, so the body keeps its layout and coming back to it is
+    /// only a fade. The overlay on top is what keeps the pointer and the keyboard out of it (see
+    /// MainWindow.OverlayFocus.cs); at zero opacity it would still take both.</para>
+    /// </summary>
+    private void UpdateCoveredLayers()
+    {
+        var module = _openModules.LastOrDefault();
+        SetCovered(WindowBody, module is not null || DocsOverlay.IsOpen);
+        if (module is not null) SetCovered(module, DocsOverlay.IsOpen);
+
+        static void SetCovered(UIElement layer, bool covered)
+        {
+            layer.OpacityTransition = EnvironmentVariables.Persistent.SuspendUIAnimations
+                ? null
+                : new ScalarTransition { Duration = TimeSpan.FromMilliseconds(MODULE_FADE_MS) };
+            layer.Opacity = covered ? 0 : 1;
+        }
     }
 
     /// <summary>
@@ -253,13 +288,8 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Fades the module frame - <c>ModuleOverlayHost</c>, the acrylic panel a module is shown
-    /// inside - in or out.
-    ///
-    /// <para><b>One fade for one frame, rather than one per module.</b> Only one module is
-    /// ever open, and the frame and the module inside it are a single surface: fading the
-    /// module on its own would slide its content in over an acrylic panel that had already
-    /// snapped into place.</para>
+    /// Fades the module frame - <c>ModuleOverlayHost</c>, the layer a module is shown in - in or
+    /// out. One fade for the frame rather than one per module, since only one is ever open.
     ///
     /// <para>The end value is written back when the storyboard completes, because a storyboard
     /// holds its end value without ever assigning it and <c>Stop</c> - the first thing the next

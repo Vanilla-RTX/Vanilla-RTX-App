@@ -265,7 +265,7 @@ public sealed partial class MarkdownOverlay : UserControl
 
         if (_isOpen)
         {
-            CloseInternal(() => OpenAndLoad(url, title, glyph, landingAnchor));
+            CloseInternal(() => OpenAndLoad(url, title, glyph, landingAnchor), reopening: true);
             return;
         }
 
@@ -275,6 +275,7 @@ public sealed partial class MarkdownOverlay : UserControl
     private void OpenAndLoad(string url, string title, string glyph, string? landingAnchor)
     {
         _isOpen = true;
+        OpenChanged?.Invoke();
         _landingAnchor = landingAnchor;
 
         Header.SetTitleText(title);
@@ -317,6 +318,13 @@ public sealed partial class MarkdownOverlay : UserControl
     public bool IsOpen => _isOpen;
 
     /// <summary>
+    /// Raised as <see cref="IsOpen"/> changes, before the fade rather than after it, so the window
+    /// can fade what is behind this at the same time. Not raised for the moment between two
+    /// documents, where what is behind would only flash into view.
+    /// </summary>
+    public event Action? OpenChanged;
+
+    /// <summary>
     /// The page URL currently showing, as passed to <see cref="Show"/>, or null while closed.
     /// Lets a caller that wants a page open - rather than toggled - leave it alone when it
     /// already is.
@@ -332,12 +340,13 @@ public sealed partial class MarkdownOverlay : UserControl
     public void Close(Action? onClosed = null) => CloseInternal(onClosed);
 
     /// <summary>The guts of closing - optionally continues into <paramref name="onClosed"/> once the fade-out finishes, which is how <see cref="Show"/> chains "close this document, then open the next one" through the same real animation a Close click gets.</summary>
-    private void CloseInternal(Action? onClosed)
+    private void CloseInternal(Action? onClosed, bool reopening = false)
     {
         if (!_isOpen) return;
 
         RememberScrollOffset();
         _isOpen = false;
+        if (!reopening) OpenChanged?.Invoke();
         _fetchCts?.Cancel();
         _cooldownTimer?.Stop();
         CloseSearchBar();
