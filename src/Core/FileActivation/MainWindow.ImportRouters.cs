@@ -170,7 +170,7 @@ public sealed partial class MainWindow
     /// Entry point for .rtpack file activation when the shader mod manager isn't open - same
     /// idea as ImportPackFilesAsync, just for .rtpack shader mod presets. When the manager is
     /// open, <see cref="Core.FileActivation.FileActivationRouter"/> hands the files to it
-    /// instead (§2g). Does not open the manager: importing into the app's preset cache is
+    /// instead. Does not open the manager: importing into the app's preset cache is
     /// <see cref="Modules.ShaderMods.ShaderModManager.ImportPresetFilesHeadlessAsync"/>, which
     /// needs no UI at all. Installing a preset into the game still only ever happens from the
     /// manager itself - this only puts the preset in its list, ready for the next time it opens.

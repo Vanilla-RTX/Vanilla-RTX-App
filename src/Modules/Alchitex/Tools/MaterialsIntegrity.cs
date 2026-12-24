@@ -19,7 +19,7 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 /// quietly work around, as a text file the artist can read away from the app.
 ///
 /// It exists because every leniency in <see cref="MaterialsConfig"/> is deliberate and
-/// silent by design (§4.5): an out-of-range value is clamped, an unrecognised padding_type
+/// silent by design: an out-of-range value is clamped, an unrecognised padding_type
 /// falls back, a misspelt field is ignored outright, an entry with a wrong-typed value is
 /// skipped and that texture inherits "default". None of that fails a run, and none of it is
 /// visible to someone hand-tuning thirty thousand lines. This is the pass that says it out
@@ -46,7 +46,7 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 ///   neither case needs to be enumerated here.</item>
 ///
 ///   <item><b>The document reports its own duplicates.</b> Names repeated in one object are
-///   resolved last-one-wins by both System.Text.Json and Bedrock (§6), so an earlier one is
+///   resolved last-one-wins by both System.Text.Json and Bedrock, so an earlier one is
 ///   dead text that reads as a live setting. Nothing downstream is in a position to notice -
 ///   by the time anything else sees the document, the loser is already gone.</item>
 /// </list>
@@ -68,7 +68,7 @@ public static class MaterialsIntegrity
     /// What a finding actually costs, which is a different question from how unusual it is.
     /// <see cref="Ignored"/> is its own bucket rather than a kind of problem because a key
     /// the schema does not model is also how a deliberate hand-written note survives in this
-    /// file (§5.4) - the report states what the pipeline does with it and lets the artist
+    /// file (MaterialsOptimizer keeps it) - the report states what the pipeline does with it and lets the artist
     /// decide which of the two it was.
     /// </summary>
     public enum Severity
@@ -286,7 +286,7 @@ public static class MaterialsIntegrity
 
                     // A key the converter DID understand but whose value was JSON null comes
                     // back missing too, because the schema is all-nullable and writing nulls
-                    // back out is suppressed (§4.5). That is a different thing to say.
+                    // back out is suppressed. That is a different thing to say.
                     if (child.Value is null || child.Value.GetValueKind() == JsonValueKind.Null)
                     {
                         into.Add(new Finding(Severity.Ignored, KindNull, entryName,
@@ -343,8 +343,7 @@ public static class MaterialsIntegrity
     /// the deserializer binds with - so a property added to, moved between or removed from the
     /// DTOs changes this map without anyone touching it. That is also why it uses the
     /// source-generated context rather than plain reflection: the DTOs' members are stripped
-    /// under PublishTrimmed, and reflecting over them would answer differently in Release
-    /// (§6).
+    /// under PublishTrimmed, and reflecting over them would answer differently in Release.
     ///
     /// Depth-limited rather than cycle-tracked by type, so a shape reached twice - MerParams,
     /// which is both 'mer' and each recursive pass's 'mer' - is reported as belonging to both.

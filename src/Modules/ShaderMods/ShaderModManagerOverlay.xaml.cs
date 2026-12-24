@@ -1098,8 +1098,8 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     /// reads as a divider while scrolling past it rather than as one more row. The whole of it is a
     /// button that folds the section (<see cref="ToggleSection"/>) - subtle-styled, so at rest it is
     /// just the divider and only hover and press say it can be clicked. Code-built like the rows
-    /// around it, so its colours come from App.xaml's Themed styles (CLAUDE.md §6, "Theme colours on
-    /// code-built elements").
+    /// around it, so its colours come from App.xaml's Themed styles: a brush looked up in code
+    /// answers for Windows' theme, not the app's.
     ///
     /// <para>Beside the title sit the row count and a chevron - pointing down while open, right while
     /// folded. Together they are what tells a folded section from an empty one, and that the divider

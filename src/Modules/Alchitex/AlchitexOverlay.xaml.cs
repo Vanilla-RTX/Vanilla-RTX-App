@@ -1671,7 +1671,7 @@ public sealed partial class Alchitex : ModuleOverlay
     /// the evidence that it was ever wrong. Only the file as the artist wrote it can be asked.
     ///
     /// A finding never blocks the optimize. The optimizer preserves anything it cannot read
-    /// and provably leaves every texture resolving as it did (§5.4), so there is nothing a
+    /// and provably leaves every texture resolving as it did, so there is nothing a
     /// report could warn about that makes the rewrite less safe - and refusing to do the thing
     /// that was asked for because of a note in a file on the desktop would be its own surprise.
     ///

@@ -362,6 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 .editorconfig
-CLAUDE.md
+AGENTS.md
+AGENTS-archive.md
 NOTES.md
 src/Modules/Alchitex/Assets/MATERIALS.md

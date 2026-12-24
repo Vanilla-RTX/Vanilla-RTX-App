@@ -64,7 +64,7 @@ internal sealed partial class ShaderModManager
     /// Whether the builds listed in index.json are drawn in the list. The index is fetched and cached
     /// either way, and the download path for an entry is complete - this gates only the rows. The index
     /// keeps older releases, several per game version among them, but installing upgrades whichever
-    /// build is held for the game it lands on (CLAUDE.md §2n), so the newest is the one worth having and
+    /// build is held for the game it lands on, so the newest is the one worth having and
     /// the Get latest row already offers it. The rest stay on the downloads page.
     /// </summary>
     public const bool ShowSupervanillaIndexPresets = false;
@@ -78,7 +78,7 @@ internal sealed partial class ShaderModManager
     /// <summary>
     /// The downloads page, in the minimal layout <c>?app</c> asks for, opened in the in-app
     /// browser. Not a setting, unlike BetterRTX's creator page: there is no other provider of
-    /// Supervanilla RTX builds to point it at (CLAUDE.md §2h).
+    /// Supervanilla RTX builds to point it at.
     /// </summary>
     public const string SupervanillaDownloadsPageUrl = "https://vanillartx.net/supervanilla-rtx-downloads?app";
 
@@ -297,7 +297,7 @@ internal sealed partial class ShaderModManager
         try
         {
             // The non-generic JsonValue.Create - the generic one reflects, which a trimmed Release
-            // build strips (CLAUDE.md §6).
+            // build strips.
             var sidecar = new JsonObject { ["file"] = JsonValue.Create(fileName) };
             if (sha256 is not null) sidecar["sha256"] = JsonValue.Create(sha256);
             MinecraftJson.WriteIndented(Path.Combine(folder, BuildFileName), sidecar);
@@ -589,7 +589,8 @@ internal sealed partial class ShaderModManager
                 {
                     await File.WriteAllTextAsync(SupervanillaIndexCachePath, result.Body);
 
-                    // Stored only once the body it describes is on disk (CLAUDE.md §2l).
+                    // Stored only once the body it describes is on disk: a validator without
+                    // its file would have the next request answer 304 for a copy nobody has.
                     if (i == 0) Helpers.SetValidator(url, result.ETag);
                     else Helpers.SetValidator(SupervanillaOrigins[0] + ChannelPath(IsPreview) + "/index.json", null);
 

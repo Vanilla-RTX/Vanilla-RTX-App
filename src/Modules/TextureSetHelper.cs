@@ -420,8 +420,7 @@ public static class TextureSetHelper
     /// <para><b>Always resolve texture names through this, never by hand.</b> Minecraft takes
     /// the first match in <c>SupportedExtensions</c> order (.tga, .png, .jpg, .jpeg), so a
     /// folder holding both foo.tga and foo.png has exactly one answer and a hand-rolled
-    /// existence check that assumes one extension silently picks the wrong file. That is a
-    /// real bug this app has shipped before - see CLAUDE.md §4.4.</para>
+    /// existence check that assumes one extension silently picks the wrong file.</para>
     ///
     /// <para>The returned path is the real on-disk one, so its casing is usable as-is.</para>
     /// </summary>

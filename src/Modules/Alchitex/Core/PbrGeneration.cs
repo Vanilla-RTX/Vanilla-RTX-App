@@ -200,7 +200,7 @@ public static class TextureSetOrchestrator
                 else
                 {
                     // Generated files are always .tga, which outranks every other extension
-                    // (§4.4) - so an output named after a real color texture doesn't land
+                    // in the game's lookup - so an output named after a real color texture doesn't land
                     // beside it, it hides it, and that block renders as somebody's normal
                     // map. Art wins: the colliding layer is dropped and the rest of the set
                     // stands. Only reachable when a pack ships both "foo" and "foo_normal"
@@ -901,7 +901,7 @@ public static class MersGenerator
 ///
 /// It also runs on the colour bitmap only AFTER that bitmap has been used to generate the
 /// MERS. Filling those pixels first would feed the emission colour into ColorField's
-/// real-colour-data domain (§4.11) - a padded texture whose alpha-0 pixels were pure black
+/// real-colour-data domain - a padded texture whose alpha-0 pixels were pure black
 /// and thus excluded would suddenly have them counted, shifting the contrast domain of the
 /// whole visible material. The invisible region must not influence the visible one.
 /// </summary>
@@ -1631,7 +1631,7 @@ public static class HeightmapGenerator
     private static double TransparencyOverlayStrength => InternalValues.HeightTransparencyOverlay.Value;
 
     // Mean-shift filtering knobs, tuned against a real corpus (28 textures across an 8x,
-    // a 16x and a 32x pack) rather than guessed - see the measurements in CLAUDE.md 9.7.
+    // a 16x and a 32x pack) rather than guessed.
     // The objective was "speckle": the share of pixels whose level disagrees with the
     // majority of their 8 neighbours. Clustering exists to produce plateaus, and speckle
     // is precisely the absence of one. Baseline 16.2%, these settings 8.5%.
@@ -1979,11 +1979,11 @@ public static class HeightmapGenerator
         // has to get right.
         //
         // Normalizing rather than using the means directly is what keeps this from being
-        // the value-based placement that was tried and reverted (CLAUDE.md 9.3). Anchoring
+        // plain value-based placement, which turns wood grain into elevation. Anchoring
         // the darkest bucket at 0 and the brightest at 255 guarantees full contrast no
         // matter how narrow the source's range was, so a low-contrast texture can't come
         // out as a flat grey smear; only the RELATIVE spacing in between is the texture's
-        // to decide. The other half of why 9.3 failed - dozens of surviving levels, each
+        // to decide. The other half of that failure - dozens of surviving levels, each
         // faithfully reproducing wood grain as elevation - is handled by MaxClusters, which
         // caps the ladder at four rungs before any of this runs.
         //

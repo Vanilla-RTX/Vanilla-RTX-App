@@ -266,7 +266,7 @@ public static class AlchitexPipeline
             // ── Invisible emission ───────────────────────────────────────────
             // Deliberately dead last, and the only thing in generation that writes back to
             // a colour texture. It fills the emission colour into alpha-0 pixels, which
-            // makes those pixels count as real colour data (§4.11) - so doing it any
+            // makes those pixels count as real colour data (see ColorField) - so doing it any
             // earlier would feed the invisible region into the MERS, heightmap and normal
             // contrast domains and shift the *visible* material. Every generator above has
             // read colorBitmap by this point; nothing else reads it after.
@@ -276,7 +276,7 @@ public static class AlchitexPipeline
                 // shoved into whatever extension the source happened to use - that produces
                 // a corrupt file, nothing sniffs its way out of it.
                 //
-                // The extension priority rule (§4.4) is what makes this work without any
+                // The game's extension priority is what makes this work without any
                 // cleanup: a texture set names a texture, and the game takes the first of
                 // .tga > .png > .jpg > .jpeg that exists. Writing our .tga therefore wins
                 // outright, and the original is simply never read by the game again.

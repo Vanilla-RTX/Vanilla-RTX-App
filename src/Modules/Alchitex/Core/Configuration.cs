@@ -217,7 +217,7 @@ public sealed class MaterialEntry
     ///
     /// A flat list of names, and deliberately data rather than code: the set is fixed and
     /// small, but which *file* holds each of them is a pack's own business, and the list is
-    /// online-updatable here (§4.17) where a name match inside the pipeline needed a release.
+    /// online-updatable here (AlchitexAssets) where a name match inside the pipeline needed a release.
     /// The legacy pass substring-matched "glass" and "copper_grate", which both missed most
     /// of the set and caught anything else with "glass" in its name.
     ///

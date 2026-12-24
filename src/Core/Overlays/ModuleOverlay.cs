@@ -18,7 +18,7 @@ namespace Vanilla_RTX_App.Core.Overlays;
 /// every module alive and merely hidden - was considered and is the wrong trade here: a hidden
 /// module still holds its control locks, so the settings panel a module disables would stay
 /// disabled for the rest of the session, and six resident modules means six live WebView2s,
-/// timers and decoded preset-icon sets against the graphics budget §6 describes. Background work
+/// timers and decoded preset-icon sets held in graphics memory all session. Background work
 /// a module started still outlives it, exactly as it did when these were windows.</para>
 ///
 /// <para><b>Everything a module used to get from <see cref="Window"/> is here under the same
@@ -35,7 +35,7 @@ namespace Vanilla_RTX_App.Core.Overlays;
 ///
 /// <para><b>Both results are read after <see cref="Closed"/>, not during.</b>
 /// <see cref="OperationSuccessful"/> and <see cref="StatusMessage"/> are the same contract every
-/// one of these had as a window (§2), and MainWindow logs them from its close handler.</para>
+/// one of these had as a window, and MainWindow logs them from its close handler.</para>
 /// </summary>
 public class ModuleOverlay : UserControl
 {

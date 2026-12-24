@@ -17,8 +17,9 @@ namespace Vanilla_RTX_App.Core;
 /// <para><b>Nothing is ever evicted</b>, so everything put in here is resident for the
 /// session and its total is a fixed cost. A decoded image costs width x height x 4 bytes of
 /// graphics memory regardless of its file size, so the number that matters is total decoded
-/// bytes, not file count or bytes on disk - see CLAUDE.md §6. Do not add images whose
-/// dimensions are not under this repo's control.</para>
+/// bytes, not file count or bytes on disk. Exhausting that memory
+/// doesn't crash the app: every glyph and image in it vanishes until a restart. Do not add images
+/// whose dimensions are not under this repo's control.</para>
 /// </summary>
 internal static class SharedImageCache
 {

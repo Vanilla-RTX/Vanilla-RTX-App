@@ -121,7 +121,7 @@ public static class PostProcess
                 {
                     var p = srcFb[x, y];
 
-                    // Flat average, the module's standing convention for "value" (§4.11) -
+                    // Flat average, the module's standing convention for "value" (see ColorField) -
                     // not perceptual luminosity, which would weight blue at 7% and read most
                     // water textures as nearly black.
                     var b = (p.R + p.G + p.B) / 3;
@@ -470,7 +470,7 @@ public static class PostProcess
     /// "glass" and "copper_grate", which both missed the rest of the fixed set (slime, honey,
     /// tinted and hard glass) and caught anything else with "glass" in its name.
     ///
-    /// Reads once, writes once, as a real .tga beside the original (§4.4: .tga outranks
+    /// Reads once, writes once, as a real .tga beside the original (.tga outranks
     /// .png/.jpg/.jpeg, so the game reads ours and the source is simply never loaded again;
     /// the source stays put for anything in this app still holding its path).
     /// </summary>
@@ -758,8 +758,8 @@ public static class PostProcess
     /// <para><b><c>min_engine_version</c> is always <see cref="LegacyMinEngineVersion"/>.</b>
     /// A legacy manifest has no such field and nothing in it says which game version it targets,
     /// so there is no value to carry; this is a fixed default rather than a guess about the pack.
-    /// Written as an int array, the form format_version 2 takes. It does not contradict §4.18's
-    /// rule against touching this field: that rule protects a value the author wrote, and here
+    /// Written as an int array, the form format_version 2 takes. It does not contradict
+    /// UpdateManifest's rule against touching this field: that rule protects a value the author wrote, and here
     /// the author wrote none and the manifest is being built from scratch. A modern manifest's
     /// <c>min_engine_version</c>, present or absent, is still never touched.</para>
     ///
@@ -1174,7 +1174,7 @@ public static class PostProcess
 
     /// <summary>
     /// The extensions an icon may arrive as, in the order one is chosen when a pack ships
-    /// more than one. Same shape as §4.4's texture rule and a different list for a different
+    /// more than one. Same shape as the game's texture lookup and a different list for a different
     /// reason: this is not what the game would load, because the game loads
     /// <c>pack_icon.png</c> and nothing else. It is a preference between candidates a pack
     /// author left lying around, and PNG leads it because a lossless source is the one worth
@@ -1223,7 +1223,7 @@ public static class PostProcess
     ///
     /// <b>Deletion happens only after the write succeeds.</b> A failure anywhere above it
     /// leaves every file the pack arrived with exactly where it was, which is the same
-    /// promise §4.2 makes one level up.
+    /// promise AlchitexStaging makes for the whole pack.
     /// </summary>
     private static void RegenerateIcon(
         string packRoot, string iconName, string alchitexAssetsPath, IReadOnlyList<string> palette, bool announceIfMissing)
@@ -1344,11 +1344,10 @@ public static class PostProcess
     // each is the same shape as the two it can stand in for: five colours, brightest first,
     // darkest last, all of one family. That shape is what makes the frame read as one thing -
     // eight bands drawn at random out of a single ramp look deliberate, and eight drawn out of
-    // a ramp with a handful of unrelated accents stirred through it look like a fault. Mixing
-    // was tried and is what this replaced; see §4.19.
+    // a ramp with a handful of unrelated accents stirred through it look like a fault.
     //
     // The dates are not here and must not come back: Helpers.GetSpecialOccasionName owns when
-    // each one runs, for the whole app (§2k's lamp, the pack updater's panel, the titlebar),
+    // each one runs, for the whole app (the lamp, the pack updater's panel, the titlebar),
     // and these are only what this surface does about it. The names are its return values.
     //
     // They follow the lamp art in src/Assets/special, which is the app's existing vocabulary
@@ -1374,7 +1373,7 @@ public static class PostProcess
     ///
     /// Taking the ordinary case from <see cref="ReactorAnimator"/> rather than restating it
     /// means the icon is made of the mark, by construction - the same relationship the window
-    /// backdrop already has with it (§11.3) - and a change to the mark's blues reaches the icon
+    /// backdrop already has with it - and a change to the mark's blues reaches the icon
     /// with nothing else to update. A seasonal ramp is the one thing this file colours in
     /// itself, because a costume is by definition not derived from the thing wearing it.
     /// </summary>

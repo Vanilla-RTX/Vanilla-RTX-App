@@ -52,7 +52,7 @@ public sealed partial class MainWindow
     /// <summary>
     /// The open overlay the user is looking at, or null when none is. Settings is checked first
     /// and the module host last because that is how they stack: Settings and the documents draw
-    /// over a lamp page and a module (§2i), so while one of them is up, what is under it is covered content
+    /// over a lamp page and a module, so while one of them is up, what is under it is covered content
     /// like the body is - the same reason Escape leaves a module alone while a document is open.
     /// </summary>
     private UIElement? TopmostOpenOverlay()

@@ -57,8 +57,8 @@ public sealed class InternalValue
 /// <para><b>What is deliberately not here:</b> anything whose wrong value breaks a feature rather
 /// than changes a result (file formats, protocol numbers, keys), and any address with no
 /// alternative provider (the Vanilla RTX and Extras repositories, bedrock.graphics, the announcement
-/// feed) - see CLAUDE.md §2h for why those were exposed once and taken back out. Cooldowns that
-/// protect someone else's server have floors.</para>
+/// feed): each of those systems was built for exactly one source, so a field to repoint it would
+/// offer a choice that doesn't exist. Cooldowns that protect someone else's server have floors.</para>
 ///
 /// <para>Adding one: an entry below, then read <c>InternalValues.X.Value</c> where the constant was.
 /// The settings panel builds its rows from <see cref="All"/>, in this order.</para>

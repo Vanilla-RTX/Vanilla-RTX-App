@@ -176,7 +176,7 @@ public sealed partial class MainWindow
     /// dialog's business.</para>
     ///
     /// <para><b>Ignored while a document is open over the module.</b> Help and Bugs draw on
-    /// top of one (§2i), so the module is not what the user is looking at - closing it from
+    /// top of one, so the module is not what the user is looking at - closing it from
     /// under the page they are reading would lose its state out of sight.</para>
     /// </summary>
     private void ModuleEscape_KeyDown(object sender, KeyRoutedEventArgs e)

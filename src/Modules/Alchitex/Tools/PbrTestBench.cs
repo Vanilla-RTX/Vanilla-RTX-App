@@ -53,7 +53,7 @@ namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 /// .texture_set.json, and changing the Secondary PBR option would leave last run's orphaned
 /// _normal.tga sitting next to this run's _heightmap.tga.
 ///
-/// DESTRUCTIVE, and outside the temp-copy safety net the real pipeline enjoys (§4.2) - by
+/// DESTRUCTIVE, and outside the temp-copy safety net the real pipeline enjoys (AlchitexStaging) - by
 /// necessity, since the whole point is regenerating in place. The caller must confirm with
 /// the user first; Survey() exists to give that dialog real numbers rather than a vague
 /// warning.

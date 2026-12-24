@@ -204,7 +204,7 @@ internal static class LazuriteToolchain
         File.Move(temp, StatePath, overwrite: true);
     }
 
-    // RoundtripKind, or a UTC "O" stamp parses back as local time (CLAUDE.md §4.17).
+    // RoundtripKind, or a UTC "O" stamp parses back as local time.
     private static DateTime ParseTime(JsonNode? node) =>
         DateTime.TryParse(MinecraftJson.GetString(node), null, System.Globalization.DateTimeStyles.RoundtripKind, out var t)
             ? t.ToUniversalTime()

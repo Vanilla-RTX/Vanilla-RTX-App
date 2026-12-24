@@ -24,7 +24,7 @@ namespace Vanilla_RTX_App.Modules.LUT;
 /// satisfy this app. A preset that changes only water_n.tga is a legitimate preset, and so is
 /// one that changes only the sky.</para>
 ///
-/// <para>Whatever a preset does not ship comes from the Default backup on install (§2e), so a
+/// <para>Whatever a preset does not ship comes from the Default backup on install, so a
 /// partial preset is still a complete, deterministic result rather than a partial overwrite
 /// of whatever happened to be there.</para>
 /// </summary>
