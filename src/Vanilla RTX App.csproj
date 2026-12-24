@@ -22,6 +22,9 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
+    <!-- For the code CsWinRT generates, not ours: without it a collection handed to XAML has no
+         trim-safe wrapper. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 
     <!-- Release publishes trimmed (see PublishTrimmed further down). Without these, code that
@@ -71,7 +74,7 @@
     <TrimmerRootAssembly Include="WinUIEx" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="Assets\vrtx.lamp.on.128x.png">
+    <None Update="Assets\lamp\vrtx.lamp.on.128x.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
@@ -99,27 +102,6 @@
     <None Update="Modules\Alchitex\Assets\MATERIALS.md">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <Page Update="Core\TeletextCard.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\Alchitex\AlchitexOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\LUT\LUTManagerOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\PackUpdater\PackUpdaterOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\ShaderMods\ShaderModManagerOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\DLSS\DLSSSwapperOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Modules\PackBrowser\PackBrowserOverlay.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <WebView2WinRTWrapSystemTypes>False</WebView2WinRTWrapSystemTypes>
@@ -141,7 +123,7 @@
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
     <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
-    <ApplicationIcon>Assets\vrtx.lamp.on.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\lamp\vrtx.lamp.on.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>

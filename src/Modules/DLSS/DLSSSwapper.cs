@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Vanilla_RTX_App.Core.Utilities;
 using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.DLSS;

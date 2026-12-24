@@ -9,8 +9,10 @@ using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ImageMagick;
-using Vanilla_RTX_App.Modules.Json;
-using InternalValues = Vanilla_RTX_App.Core.InternalValues;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Tuning;
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;
 

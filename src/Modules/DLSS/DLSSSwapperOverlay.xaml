@@ -1,8 +1,6 @@
 <overlays:ModuleOverlay x:Class="Vanilla_RTX_App.Modules.DLSS.DLSSSwapperOverlay"
                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                        xmlns:local="using:Vanilla_RTX_App.Modules.DLSS"
-                        xmlns:core="using:Vanilla_RTX_App.Core.Overlays"
                         xmlns:overlays="using:Vanilla_RTX_App.Core.Overlays"
                         IsTextScaleFactorEnabled="False">
 
@@ -306,6 +304,6 @@
         </Grid>
 
 
-        <core:WebImportOverlay x:Name="WebImportOverlay" />
+        <overlays:WebImportOverlay x:Name="WebImportOverlay" />
     </Grid>
 </overlays:ModuleOverlay>

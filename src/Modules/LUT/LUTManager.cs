@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Launching;
 using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.LUT;

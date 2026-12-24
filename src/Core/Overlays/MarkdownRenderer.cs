@@ -10,6 +10,8 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Shell;
 using MI = Markdig.Syntax.Inlines;
 using MS = Markdig.Syntax;
 using MT = Markdig.Extensions.Tables;

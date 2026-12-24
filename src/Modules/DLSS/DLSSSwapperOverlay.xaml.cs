@@ -10,11 +10,15 @@ using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Vanilla_RTX_App.Core;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Shell;
+using Vanilla_RTX_App.Core.Utilities;
 using Vanilla_RTX_App.Core.Overlays;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
-using static Vanilla_RTX_App.Core.EnvironmentVariables;
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
 namespace Vanilla_RTX_App.Modules.DLSS;
 
@@ -604,7 +608,7 @@ public sealed partial class DLSSSwapperOverlay : ModuleOverlay
     /// automatically once they close the overlay - see <see cref="WebImportOverlay"/> for the
     /// mechanism, which knows nothing about DLSS specifically.
     ///
-    /// <para>Which page that is comes from <see cref="Core.EnvironmentVariables.Links"/> rather
+    /// <para>Which page that is comes from <see cref="EnvironmentVariables.Links"/> rather
     /// than being written here: the settings panel lets it be pointed somewhere else, and that
     /// class is what falls back to the built-in address when the stored one stops being
     /// usable.</para>

@@ -6,8 +6,9 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Shell;
 using Windows.UI;
-using Vanilla_RTX_App.Core;
 
 namespace Vanilla_RTX_App.Modules.Alchitex;
 
@@ -31,7 +32,7 @@ public enum ReactorWashDirection
 /// <summary>
 /// Drives the Generate button's three layers so the reactor reads as a live instrument
 /// rather than a picture of one - the same idea as the main window's lamp
-/// (Core/MainWindow.LampAnimator.cs), tied here to what generation is actually doing:
+/// (LampAnimator), tied here to what generation is actually doing:
 ///
 ///   1. Background - a 3x3 grid of tiles built here, not an image. Each tile holds an index
 ///      into whichever of two palettes is currently active (see _activePalette) - five

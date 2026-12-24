@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Vanilla_RTX_App.Core.Minecraft;
 using Vanilla_RTX_App.Modules; // TextureSetHelper
 using Vanilla_RTX_App.Modules.Alchitex.Core; // TextureSetOrchestratorOptions.CandidateExtensions
 

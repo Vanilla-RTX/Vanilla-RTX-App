@@ -2,9 +2,8 @@
 <overlays:ModuleOverlay x:Class="Vanilla_RTX_App.Modules.Alchitex.Alchitex"
                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                        xmlns:local="using:Vanilla_RTX_App.Modules.Alchitex"
                         xmlns:overlays="using:Vanilla_RTX_App.Core.Overlays"
-                        xmlns:core="using:Vanilla_RTX_App.Core"
+                        xmlns:settings="using:Vanilla_RTX_App.Core.Settings"
                         IsTextScaleFactorEnabled="False">
 
 
@@ -129,7 +128,7 @@
             <!-- ── License RichTextBlock ── -->
             <Grid Grid.Row="0"
                   Margin="96,24,96,24"
-                  MaxWidth="{x:Bind core:EnvironmentVariables.WindowMinSizeX}"
+                  MaxWidth="{x:Bind settings:EnvironmentVariables.WindowMinSizeX}"
                   Translation="0,0,128">
                 <Grid.Shadow>
                     <ThemeShadow x:Name="LicenseTextShadow" />

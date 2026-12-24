@@ -16,17 +16,24 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
-using Vanilla_RTX_App.Core;
-using Vanilla_RTX_App.Modules;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Shell;
+using Vanilla_RTX_App.Core.Store;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Launching;
+using Vanilla_RTX_App.Modules.Packs;
+using Vanilla_RTX_App.Modules.Tuning;
 using Vanilla_RTX_App.Modules.PackBrowser;
 using Vanilla_RTX_App.Modules.PackUpdater;
 using Windows.Storage;
 using Windows.System;
 using WinRT.Interop;
 using WinUIEx;
-using static Vanilla_RTX_App.Core.EnvironmentVariables;
-using static Vanilla_RTX_App.Core.EnvironmentVariables.Persistent;
-using static Vanilla_RTX_App.Modules.Helpers;
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables.Persistent;
+using static Vanilla_RTX_App.Core.Utilities.Helpers;
 
 namespace Vanilla_RTX_App;
 
@@ -96,7 +103,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>
     /// Shared with the settings panel, which drives it for the duration of a hard reset -
-    /// see MainWindow.SettingsOverlay.xaml.cs. Internal rather than private for that one
+    /// see SettingsOverlay.xaml.cs. Internal rather than private for that one
     /// reason; nothing outside this assembly touches it.
     /// </summary>
     internal readonly ProgressBarManager _progressManager;
@@ -132,6 +139,10 @@ public sealed partial class MainWindow : Window
             _splashLampAnimator.InitializeAsync()
         );
     }
+
+    /// <summary>The address of a preview image, from its file name in Assets/previews.</summary>
+    private static string Preview(string fileName) => "ms-appx:///Assets/previews/" + fileName;
+
     private void InitializePreviewerImages()
     {
         var occasion = GetSpecialOccasionName();
@@ -143,144 +154,144 @@ public sealed partial class MainWindow : Window
             _ => ("vrtx.app", 70)
         };
         var PreviewArt = Enumerable.Range(1, count)
-            .Select(i => $"ms-appx:///Assets/previews/{prefix}.{i}.png").ToArray();
+            .Select(i => Preview($"{prefix}.{i}.png")).ToArray();
         Previewer.Instance.InitializeButton(SettingsButton, PreviewArt);
 
 
         Previewer.Instance.InitializeSlider(FogMultiplierSlider,
-            "ms-appx:///Assets/previews/fog.default.png",
-            "ms-appx:///Assets/previews/fog.min.png",
-            "ms-appx:///Assets/previews/fog.max.png",
+            Preview("fog.default.png"),
+            Preview("fog.min.png"),
+            Preview("fog.max.png"),
             Defaults.FogMultiplier
         );
 
         Previewer.Instance.InitializeSlider(EmissivityMultiplierSlider,
-            "ms-appx:///Assets/previews/emissivity.default.png",
-            "ms-appx:///Assets/previews/emissivity.min.png",
-            "ms-appx:///Assets/previews/emissivity.max.png",
+            Preview("emissivity.default.png"),
+            Preview("emissivity.min.png"),
+            Preview("emissivity.max.png"),
             Defaults.EmissivityMultiplier
         );
 
         Previewer.Instance.InitializeSlider(NormalIntensitySlider,
-            "ms-appx:///Assets/previews/normals.default.png",
-            "ms-appx:///Assets/previews/normals.flat.png",
-            "ms-appx:///Assets/previews/normals.intense.png",
+            Preview("normals.default.png"),
+            Preview("normals.flat.png"),
+            Preview("normals.intense.png"),
             Defaults.NormalIntensity
         );
 
         Previewer.Instance.InitializeSlider(RoughenUpSlider,
-            "ms-appx:///Assets/previews/roughenup.default.png",
-            "ms-appx:///Assets/previews/roughenup.unrough.png",
-            "ms-appx:///Assets/previews/roughenup.rough.png",
+            Preview("roughenup.default.png"),
+            Preview("roughenup.unrough.png"),
+            Preview("roughenup.rough.png"),
             Defaults.RoughnessControlValue
         );
 
         Previewer.Instance.InitializeSlider(MaterialNoiseSlider,
-             "ms-appx:///Assets/previews/roughenup.default.png",
-             "ms-appx:///Assets/previews/roughenup.default.png",
-             "ms-appx:///Assets/previews/materials.grainy.png",
+             Preview("roughenup.default.png"),
+             Preview("roughenup.default.png"),
+             Preview("materials.grainy.png"),
              Defaults.MaterialNoiseOffset
         );
 
         Previewer.Instance.InitializeSlider(LazifyNormalsSlider,
-            "ms-appx:///Assets/previews/heightmaps.default.png",
-            "ms-appx:///Assets/previews/heightmaps.default.png",
-            "ms-appx:///Assets/previews/heightmaps.butchered.png",
+            Preview("heightmaps.default.png"),
+            Preview("heightmaps.default.png"),
+            Preview("heightmaps.butchered.png"),
             Defaults.LazifyNormalAlpha
         );
 
         Previewer.Instance.InitializeToggleSwitch(EmissivityAmbientLightToggle,
-            "ms-appx:///Assets/previews/emissivity.ambient.on.png",
-            "ms-appx:///Assets/previews/emissivity.ambient.off.png"
+            Preview("emissivity.ambient.on.png"),
+            Preview("emissivity.ambient.off.png")
         );
 
         Previewer.Instance.InitializeToggleButton(TargetPreviewToggle,
-            "ms-appx:///Assets/previews/preview.overlay.png",
-            "ms-appx:///Assets/previews/preview.png"
+            Preview("preview.overlay.png"),
+            Preview("preview.png")
         );
 
         Previewer.Instance.InitializeCheckBox(VanillaRTXCheckBox,
-            "ms-appx:///Assets/previews/checkbox.regular.ticked.png",
-            "ms-appx:///Assets/previews/checkbox.regular.unticked.png"
+            Preview("checkbox.regular.ticked.png"),
+            Preview("checkbox.regular.unticked.png")
         );
         if (GetSpecialOccasionName() == "birthday")
         {
             Previewer.Instance.InitializeCheckBox(NormalsCheckBox,
-                "ms-appx:///Assets/previews/checkbox.normals.ticked.birthday.png",
-                "ms-appx:///Assets/previews/checkbox.normals.unticked.birthday.png");
+                Preview("checkbox.normals.ticked.birthday.png"),
+                Preview("checkbox.normals.unticked.birthday.png"));
         }
         else
         {
             Previewer.Instance.InitializeCheckBox(NormalsCheckBox,
-               "ms-appx:///Assets/previews/checkbox.normals.ticked.png",
-               "ms-appx:///Assets/previews/checkbox.normals.unticked.png"
+               Preview("checkbox.normals.ticked.png"),
+               Preview("checkbox.normals.unticked.png")
             );
         }
         Previewer.Instance.InitializeCheckBox(OpusCheckBox,
-            "ms-appx:///Assets/previews/checkbox.opus.ticked.png",
-            "ms-appx:///Assets/previews/checkbox.opus.unticked.png"
+            Preview("checkbox.opus.ticked.png"),
+            Preview("checkbox.opus.unticked.png")
         );
 
         Previewer.Instance.InitializeButton(BrowsePacksButton,
-            "ms-appx:///Assets/previews/locate.png"
+            Preview("locate.png")
         );
 
         Previewer.Instance.InitializeButton(ExportButton,
-            "ms-appx:///Assets/previews/chest.export.png",
-            "ms-appx:///Assets/previews/chest.export.png"
+            Preview("chest.export.png"),
+            Preview("chest.export.png")
         );
         Previewer.Instance.InitializeButton(DeleteButton,
-            "ms-appx:///Assets/previews/chest.delete.png",
-            "ms-appx:///Assets/previews/chest.delete.png"
+            Preview("chest.delete.png"),
+            Preview("chest.delete.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchPackUpdateButton,
             GetSpecialOccasionName() == "christmas"
-                ? "ms-appx:///Assets/previews/version.checker.christmas.png"
-                : "ms-appx:///Assets/previews/version.checker.png"
+                ? Preview("version.checker.christmas.png")
+                : Preview("version.checker.png")
         );
 
         Previewer.Instance.InitializeButton(TuneSelectionButton,
-            "ms-appx:///Assets/previews/table.tune.png",
-            "ms-appx:///Assets/previews/table.tune.overlay.png"
+            Preview("table.tune.png"),
+            Preview("table.tune.overlay.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchMinecraftButton,
-            "ms-appx:///Assets/previews/minecart.launch.png",
-            "ms-appx:///Assets/previews/minecart.launch.png"
+            Preview("minecart.launch.png"),
+            Preview("minecart.launch.png")
         );
 
         Previewer.Instance.InitializeButton(HelpButton,
-            "ms-appx:///Assets/previews/cubeir.help.png"
+            Preview("cubeir.help.png")
         );
 
         Previewer.Instance.InitializeButton(BugButton,
-            "ms-appx:///Assets/previews/cubeir.bugs.png"
+            Preview("cubeir.bugs.png")
         );
 
         Previewer.Instance.InitializeButton(ResetButton,
-            "ms-appx:///Assets/previews/table.reset.variables.png"
+            Preview("table.reset.variables.png")
         );
 
         Previewer.Instance.InitializeButton(ClearButton,
-            "ms-appx:///Assets/previews/table.reset.png"
+            Preview("table.reset.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchShaderModManagerButton,
-            "ms-appx:///Assets/previews/svrtx.png"
+            Preview("svrtx.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchDLSSSwapperButton,
-            "ms-appx:///Assets/previews/dlss.png"
+            Preview("dlss.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchLUTManagerButton,
-            "ms-appx:///Assets/previews/lut.png"
+            Preview("lut.png")
         );
 
         Previewer.Instance.InitializeButton(LaunchAlchitexButton,
-            "ms-appx:///Assets/previews/alchitex.png",
-            "ms-appx:///Assets/previews/alchitex.overlay.png"
+            Preview("alchitex.png"),
+            Preview("alchitex.overlay.png")
         );
 
         _ = Previewer.Instance.PreloadAllRegisteredImagesAsync();
@@ -477,7 +488,7 @@ public sealed partial class MainWindow : Window
             // Same split as Teletext: this only refreshes the cache, and whoever reads an
             // asset takes whatever is there at the time. Nothing waits on it, and the packaged
             // copies mean nothing breaks if it never finishes.
-            Modules.AssetUpdater.TriggerUpdate(Modules.Alchitex.Core.AlchitexAssets.All);
+            AssetUpdater.TriggerUpdate(Modules.Alchitex.Core.AlchitexAssets.All);
 
             // By the time we get here, on good internet the Teletext fetch is already done (called from App.xaml.cs). On bad internet it may be stale cache, it's ok, we show it anyway
             // The whole idea is, there is separation of concerns, on this side, we only show what's in the cache, the app tries to update the cache sometimes
@@ -485,12 +496,12 @@ public sealed partial class MainWindow : Window
             _ = Task.Run(async () =>
             {
                 await Task.Delay((int)(750 * speedMultiplier));
-                var Teletext = Core.Teletext.GetFiltered(TeletextContent.LogAnnouncements);
-                if (Teletext is { Length: > 0 })
+                var announcements = Teletext.GetFiltered(TeletextContent.LogAnnouncements);
+                if (announcements is { Length: > 0 })
                 {
-                    for (int i = Teletext.Length - 1; i >= 0; i--)
+                    for (int i = announcements.Length - 1; i >= 0; i--)
                     {
-                        Log(Teletext[i].Text, markdown: true);
+                        Log(announcements[i].Text, markdown: true);
                         await Task.Delay((int)(700 * speedMultiplier));
                     }
                 }
@@ -506,7 +517,7 @@ public sealed partial class MainWindow : Window
                 _ => ("vrtx.app", 70)
             };
             int rng = Random.Shared.Next(1, count + 1);
-            Previewer.Instance.SetStartupImages($"ms-appx:///Assets/previews/{prefix}.{rng}.png");
+            Previewer.Instance.SetStartupImages(Preview($"{prefix}.{rng}.png"));
 
             // Show Leave a Review prompt
             _ = ReviewPromptManager.InitializeAsync(MainGrid);
@@ -582,7 +593,7 @@ public sealed partial class MainWindow : Window
         if (!settings.Containers.ContainsKey("WinUIEx"))
             this.CenterOnScreen();
 
-        this.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "vrtx.lamp.on.ico"));
+        this.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "lamp", "vrtx.lamp.on.ico"));
     }
 
     private async Task CheckForCrashLog()

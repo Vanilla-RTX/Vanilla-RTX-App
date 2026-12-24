@@ -6,8 +6,10 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using Vanilla_RTX_App.Modules.Json;
-using InternalValues = Vanilla_RTX_App.Core.InternalValues;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Utilities;
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;
 
@@ -386,7 +388,7 @@ public static class MaterialDefaults
 
 // =====================================================================================
 // AlchitexJsonContext - source-generated JSON metadata for trim-safe (de)serialization,
-// same approach as Core/Teletext.cs's TeletextJsonContext.
+// same approach as TeletextJsonContext.
 //
 // This is NOT optional polish. Release builds set PublishTrimmed, and deserializing these
 // shapes reflectively gives the trimmer no way to see that MaterialEntry's property setters are

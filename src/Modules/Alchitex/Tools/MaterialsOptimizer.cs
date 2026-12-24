@@ -5,8 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Vanilla_RTX_App.Core.Minecraft;
 using Vanilla_RTX_App.Modules.Alchitex.Core;
-using Vanilla_RTX_App.Modules.Json;
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Tools;
 

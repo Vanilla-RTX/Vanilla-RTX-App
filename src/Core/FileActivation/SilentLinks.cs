@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
-using Vanilla_RTX_App.Modules;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Modules.Launching;
 
 namespace Vanilla_RTX_App.Core.FileActivation;
 

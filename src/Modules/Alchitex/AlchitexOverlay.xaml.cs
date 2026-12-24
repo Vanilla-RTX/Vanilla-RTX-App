@@ -16,7 +16,11 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
-using Vanilla_RTX_App.Core;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Shell;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Packs;
 using Vanilla_RTX_App.Core.Overlays;
 using Vanilla_RTX_App.Modules.Alchitex.Core;
 using Vanilla_RTX_App.Modules.Alchitex.Tools;
@@ -708,7 +712,7 @@ public sealed partial class Alchitex : ModuleOverlay
             {
                 iconBorder.Child = new Image
                 {
-                    Source = new BitmapImage(new Uri("ms-appx:///Assets/missing.png")),
+                    Source = new BitmapImage(new Uri("ms-appx:///Assets/placeholders/missing.png")),
                     Stretch = Stretch.UniformToFill
                 };
             }

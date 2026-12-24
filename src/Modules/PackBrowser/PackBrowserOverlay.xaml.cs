@@ -12,11 +12,15 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
-using Vanilla_RTX_App.Core;
+using Vanilla_RTX_App.Core.Announcements;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Packs;
+using Vanilla_RTX_App.Modules.Tuning;
 using Vanilla_RTX_App.Core.Overlays;
-using Vanilla_RTX_App.Modules.Json;
 using WinRT.Interop;
-using static Vanilla_RTX_App.Core.EnvironmentVariables;
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
 namespace Vanilla_RTX_App.Modules.PackBrowser;
 
@@ -434,7 +438,7 @@ public sealed partial class PackBrowserOverlay : ModuleOverlay, Core.FileActivat
             {
                 iconBorder.Child = new Microsoft.UI.Xaml.Controls.Image
                 {
-                    Source = new BitmapImage(new Uri("ms-appx:///Assets/missing.png")),
+                    Source = new BitmapImage(new Uri("ms-appx:///Assets/placeholders/missing.png")),
                     Stretch = Stretch.UniformToFill
                 };
             }

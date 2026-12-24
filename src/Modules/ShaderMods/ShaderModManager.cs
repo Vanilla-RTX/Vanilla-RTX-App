@@ -8,7 +8,10 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml.Media.Imaging;
-using Vanilla_RTX_App.Modules.Json;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Launching;
+using Vanilla_RTX_App.Modules.Packs;
 using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.ShaderMods;

@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Utilities;
 using Vanilla_RTX_App.Modules.Alchitex.Tools; // PbrStripper
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;

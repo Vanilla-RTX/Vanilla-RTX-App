@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
+using Vanilla_RTX_App.Core.Announcements;
 
 namespace Vanilla_RTX_App.Modules.Alchitex;
 

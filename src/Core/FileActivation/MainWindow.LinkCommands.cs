@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
-using Vanilla_RTX_App.Core;
 using Vanilla_RTX_App.Core.FileActivation;
-using static Vanilla_RTX_App.Core.EnvironmentVariables;
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables;
 
 // Same arrangement as MainWindow.ImportRouters.cs: filed with the router that calls it, and a
 // partial of MainWindow because pressing its buttons needs its private fields.

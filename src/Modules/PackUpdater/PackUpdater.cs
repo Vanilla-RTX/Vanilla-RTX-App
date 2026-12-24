@@ -8,10 +8,12 @@ using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
-using Vanilla_RTX_App.Core;
-using Vanilla_RTX_App.Modules.Json;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Utilities;
+using Vanilla_RTX_App.Modules.Packs;
 using Windows.Storage;
-using static Vanilla_RTX_App.Modules.PackLocator;
+using static Vanilla_RTX_App.Modules.Packs.PackLocator;
 
 namespace Vanilla_RTX_App.Modules.PackUpdater;
 

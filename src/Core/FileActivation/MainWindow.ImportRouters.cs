@@ -5,8 +5,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
-using Vanilla_RTX_App.Core;
-using Vanilla_RTX_App.Modules;
+using Vanilla_RTX_App.Core.Shell;
+using Vanilla_RTX_App.Modules.Packs;
 
 // Filed under Core\FileActivation with the router that calls it, rather than beside
 // MainWindow, so the whole Explorer-activation path reads as one unit. The namespace stays

@@ -9,9 +9,10 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ImageMagick;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Utilities;
 using ImageMagick.Drawing; // Drawables, DrawableFillColor, DrawableRectangle
-using Vanilla_RTX_App.Modules.Json;
-using InternalValues = Vanilla_RTX_App.Core.InternalValues;
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;
 
@@ -1326,7 +1327,7 @@ public static class PostProcess
     // each one runs, for the whole app (the lamp, the pack updater's panel, the titlebar),
     // and these are only what this surface does about it. The names are its return values.
     //
-    // They follow the lamp art in src/Assets/special, which is the app's existing vocabulary
+    // They follow the lamp art in src/Assets/lamp/special, which is the app's existing vocabulary
     // for each occasion - christmas.on.png is icy cyan over white, pumpkin.on.png is candle
     // gold down to charred brown. Birthday departs from it deliberately: that asset is cream
     // and red, which on a frame reads as a warning rather than a celebration, so this is the

@@ -7,8 +7,8 @@ using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
+using Vanilla_RTX_App.Core.Settings;
 using Windows.UI;
-using Vanilla_RTX_App.Core;
 
 namespace Vanilla_RTX_App.Modules.Alchitex;
 

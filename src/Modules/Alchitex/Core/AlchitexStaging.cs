@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Vanilla_RTX_App.Core.Minecraft;
 
 namespace Vanilla_RTX_App.Modules.Alchitex.Core;
 

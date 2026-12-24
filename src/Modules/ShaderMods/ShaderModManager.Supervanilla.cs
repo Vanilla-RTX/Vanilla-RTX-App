@@ -8,7 +8,8 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using Vanilla_RTX_App.Modules.Json;
+using Vanilla_RTX_App.Core.Minecraft;
+using Vanilla_RTX_App.Core.Utilities;
 using Windows.Storage;
 
 namespace Vanilla_RTX_App.Modules.ShaderMods;

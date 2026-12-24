@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Vanilla_RTX_App.Modules.Packs;
 using Windows.ApplicationModel.Activation;
 using Windows.Storage;
 using WinUIEx;   // Restore/SetForegroundWindow are WinUIEx extensions on Window

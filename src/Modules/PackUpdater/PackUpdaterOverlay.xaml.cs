@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
-using Vanilla_RTX_App.Core;
+using Vanilla_RTX_App.Core.Announcements;
 using Vanilla_RTX_App.Core.Overlays;
 using Windows.Storage;
-using static Vanilla_RTX_App.Core.EnvironmentVariables; // installed versions: null or empty = not installed
+using static Vanilla_RTX_App.Core.Settings.EnvironmentVariables; // installed versions: null or empty = not installed
 
 namespace Vanilla_RTX_App.Modules.PackUpdater;
 

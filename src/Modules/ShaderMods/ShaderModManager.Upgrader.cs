@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
-using Vanilla_RTX_App.Modules.Json;
+using Vanilla_RTX_App.Core.Minecraft;
 
 namespace Vanilla_RTX_App.Modules.ShaderMods;
 

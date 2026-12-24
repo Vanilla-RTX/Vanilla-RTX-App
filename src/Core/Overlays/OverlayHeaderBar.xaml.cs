@@ -1,6 +1,7 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Vanilla_RTX_App.Core.Shell;
 
 namespace Vanilla_RTX_App.Core.Overlays;
 

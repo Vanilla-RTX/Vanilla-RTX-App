@@ -5,8 +5,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Vanilla_RTX_App.Core.Settings;
+using Vanilla_RTX_App.Core.Shell;
+using Vanilla_RTX_App.Modules.Packs;
 using Windows.System;
-using Vanilla_RTX_App.Core;
 using Vanilla_RTX_App.Core.Overlays;
 using System.Diagnostics;
 
@@ -45,7 +47,7 @@ public sealed partial class MainWindow
 
     /// <summary>
     /// This window's content as a <see cref="FrameworkElement"/> - a XamlRoot, a dispatcher and a
-    /// theme, which is all <see cref="Modules.ImportDialogs"/> and the like need. A module is a
+    /// theme, which is all <see cref="ImportDialogs"/> and the like need. A module is a
     /// control, so it has no window of its own to hand them.
     /// </summary>
     internal FrameworkElement RootElement => (FrameworkElement)Content;
