@@ -162,9 +162,9 @@ public static class ThemeService
         if (Application.Current.Resources.ThemeDictionaries.TryGetValue(themeKey, out var themeDictObj)
             && themeDictObj is ResourceDictionary dict)
         {
-            var resKey = edge == BevelEdge.Left ? "FakeSplitButtonBrightBorderColor" : "FakeSplitButtonDarkBorderColor";
-            if (dict.TryGetValue(resKey, out var colorObj) && colorObj is Color color)
-                return color;
+            var resKey = edge == BevelEdge.Left ? "FakeSplitButtonBrightBorderBrush" : "FakeSplitButtonDarkBorderBrush";
+            if (dict.TryGetValue(resKey, out var brushObj) && brushObj is SolidColorBrush brush)
+                return brush.Color;
         }
         return Colors.Transparent;
     }

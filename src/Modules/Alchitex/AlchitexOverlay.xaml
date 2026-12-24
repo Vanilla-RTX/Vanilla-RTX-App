@@ -115,7 +115,7 @@
         <!-- ═══════════════════════════════════════════════════════ -->
         <Grid x:Name="LicensePanel"
               Visibility="Collapsed"
-              Background="{ThemeResource OverlayBackgroundColor}"
+              Background="{ThemeResource OverlayBackgroundBrush}"
               Padding="16, 0, 16 16"
               Opacity="1.0">
             <Grid.RowDefinitions>
@@ -134,12 +134,8 @@
                     <ThemeShadow x:Name="LicenseTextShadow" />
                 </Grid.Shadow>
                 <Border x:Name="LicenseAcrylicBackground"
-                        CornerRadius="0">
-                    <Border.Background>
-                        <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                      TintOpacity="0.5"
-                                      FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                    </Border.Background>
+                        CornerRadius="0"
+                        Background="{ThemeResource ThinPanelAcrylicBrush}">
                 </Border>
                 <ScrollViewer BorderBrush="#15FFFFFF"
                               BorderThickness="0.5"
@@ -170,12 +166,8 @@
 
                 <Grid>
                     <Border x:Name="DisagreeButtonAcrylicBackground"
-                            CornerRadius="4">
-                        <Border.Background>
-                            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                          TintOpacity="0.75"
-                                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                        </Border.Background>
+                            CornerRadius="4"
+                            Background="{ThemeResource PanelAcrylicBrush}">
                     </Border>
                     <Button x:Name="DisagreeButton"
                             Padding="16,16,16,16"
@@ -291,12 +283,8 @@
                             <Border x:Name="AlchitexPanelBackground"
                                     Grid.ColumnSpan="2"
                                     CornerRadius="0"
-                                    Translation="0,0,64">
-                                <Border.Background>
-                                    <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                  TintOpacity="0.75"
-                                                  FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                </Border.Background>
+                                    Translation="0,0,64"
+                                    Background="{ThemeResource PanelAcrylicBrush}">
                                 <Border.Shadow>
                                     <ThemeShadow />
                                 </Border.Shadow>
@@ -569,13 +557,8 @@
                             CornerRadius="0"
                             Margin="0"
                             HorizontalAlignment="Stretch"
-                            VerticalAlignment="Bottom">
-                        <Border.Background>
-                            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                          TintOpacity="0.75"
-                                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                        </Border.Background>
-
+                            VerticalAlignment="Bottom"
+                            Background="{ThemeResource PanelAcrylicBrush}">
                         <Grid>
                             <!-- Wraps the Teletext panel and the Ko-fi section so the latter
                                  stacks directly beneath the former. Has to be a separate

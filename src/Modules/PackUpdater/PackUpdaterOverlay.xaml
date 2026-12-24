@@ -59,14 +59,8 @@
                                     <Border x:Name="NormalsOverlay"
                                             CornerRadius="0,0,0,0"
                                             VerticalAlignment="Bottom"
-                                            Opacity="0">
-                                        <Border.Background>
-                                            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                          TintOpacity="0.0"
-                                                          TintLuminosityOpacity="0.64"
-                                                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                        </Border.Background>
-
+                                            Opacity="0"
+                                            Background="{ThemeResource CoverAcrylicBrush}">
                                         <!-- The whole overlay is the link, not just the title: it is only on screen while a
                                              pointer sits over the cover, so a target one line of text tall is one most people
                                              never find. The padding is the button's so the inset is clickable too. -->
@@ -209,14 +203,8 @@
                                     <Border x:Name="VanillaOverlay"
                                             CornerRadius="0,0,0,0"
                                             VerticalAlignment="Bottom"
-                                            Opacity="0">
-                                        <Border.Background>
-                                            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                          TintOpacity="0.0"
-                                                          TintLuminosityOpacity="0.64"
-                                                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                        </Border.Background>
-
+                                            Opacity="0"
+                                            Background="{ThemeResource CoverAcrylicBrush}">
                                         <!-- The whole overlay is the link, not just the title: it is only on screen while a
                                              pointer sits over the cover, so a target one line of text tall is one most people
                                              never find. The padding is the button's so the inset is clickable too. -->
@@ -359,14 +347,8 @@
                                     <Border x:Name="OpusOverlay"
                                             CornerRadius="0,0,0,0"
                                             VerticalAlignment="Bottom"
-                                            Opacity="0">
-                                        <Border.Background>
-                                            <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                          TintOpacity="0.0"
-                                                          TintLuminosityOpacity="0.64"
-                                                          FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                        </Border.Background>
-
+                                            Opacity="0"
+                                            Background="{ThemeResource CoverAcrylicBrush}">
                                         <!-- The whole overlay is the link -->
                                         <HyperlinkButton NavigateUri="https://www.curseforge.com/minecraft-bedrock/texture-packs/vanilla-rtx-opus"
                                                          HorizontalAlignment="Stretch"
@@ -644,14 +626,8 @@
                                 <Border x:Name="AddOnsOverlay"
                                         CornerRadius="0"
                                         VerticalAlignment="Center"
-                                        Opacity="0">
-                                    <Border.Background>
-                                        <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                      TintOpacity="0.0"
-                                                      TintLuminosityOpacity="0.64"
-                                                      FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                    </Border.Background>
-
+                                        Opacity="0"
+                                        Background="{ThemeResource CoverAcrylicBrush}">
                                     <!-- The whole overlay is the link -->
                                     <HyperlinkButton NavigateUri="https://curseforge.com/minecraft-bedrock/texture-packs/vanilla-rtx-add-ons"
                                                      HorizontalAlignment="Stretch"
@@ -709,14 +685,8 @@
                                 <Border x:Name="ChemistryOverlay"
                                         CornerRadius="0"
                                         VerticalAlignment="Center"
-                                        Opacity="0">
-                                    <Border.Background>
-                                        <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                      TintOpacity="0.0"
-                                                      TintLuminosityOpacity="0.64"
-                                                      FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                    </Border.Background>
-
+                                        Opacity="0"
+                                        Background="{ThemeResource CoverAcrylicBrush}">
                                     <!-- The whole overlay is the link, not just the title: it is only on screen while a
                                          pointer sits over the cover, so a target one line of text tall is one most people
                                          never find. The padding is the button's so the inset is clickable too. -->
@@ -775,14 +745,8 @@
                                 <Border x:Name="CreativeOverlay"
                                         CornerRadius="0"
                                         VerticalAlignment="Center"
-                                        Opacity="0">
-                                    <Border.Background>
-                                        <AcrylicBrush TintColor="{ThemeResource OverlayBackgroundColor}"
-                                                      TintOpacity="0.0"
-                                                      TintLuminosityOpacity="0.64"
-                                                      FallbackColor="{ThemeResource AcrylicFallbackColor}" />
-                                    </Border.Background>
-
+                                        Opacity="0"
+                                        Background="{ThemeResource CoverAcrylicBrush}">
                                     <!-- The whole overlay is the link, not just the title: it is only on screen while a
                                          pointer sits over the cover, so a target one line of text tall is one most people
                                          never find. The padding is the button's so the inset is clickable too. -->

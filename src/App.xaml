@@ -87,31 +87,74 @@
 
                 <!-- Dark theme -->
                 <ResourceDictionary x:Key="Dark">
-                    <Color x:Key="FakeSplitButtonDarkBorderColor">#3A454545</Color>
-                    <Color x:Key="FakeSplitButtonBrightBorderColor">#4A6E6E6E</Color>
+                    <SolidColorBrush x:Key="FakeSplitButtonDarkBorderBrush"
+                                     Color="#3A454545" />
+                    <SolidColorBrush x:Key="FakeSplitButtonBrightBorderBrush"
+                                     Color="#4A6E6E6E" />
+                    <LinearGradientBrush x:Key="FakeSplitButtonFadedSeamBrush"
+                                         StartPoint="0,0"
+                                         EndPoint="1,0">
+                        <GradientStop Offset="0.0" Color="Transparent" />
+                        <GradientStop Offset="0.15" Color="#4A6E6E6E" />
+                        <GradientStop Offset="0.85" Color="#4A6E6E6E" />
+                        <GradientStop Offset="1.0" Color="Transparent" />
+                    </LinearGradientBrush>
                     <Visibility x:Key="LightThemeBackgroundVisibility">Collapsed</Visibility>
                     <SolidColorBrush x:Key="IntersectionNeutralizerBrush"
                                      Color="#15000000" />
-                    <Color x:Key="OverlayBackgroundColor">#C0202020</Color>
+                    <SolidColorBrush x:Key="OverlayBackgroundBrush"
+                                     Color="#C0202020" />
                     <SolidColorBrush x:Key="OverlayTextBrush"
                                      Color="#FFFFFFFF" />
-                    <Color x:Key="AcrylicFallbackColor">#FF202020</Color>
-                    
+                    <AcrylicBrush x:Key="PanelAcrylicBrush"
+                                  TintColor="#C0202020"
+                                  TintOpacity="0.75"
+                                  FallbackColor="#FF202020" />
+                    <AcrylicBrush x:Key="ThinPanelAcrylicBrush"
+                                  TintColor="#C0202020"
+                                  TintOpacity="0.5"
+                                  FallbackColor="#FF202020" />
+                    <AcrylicBrush x:Key="CoverAcrylicBrush"
+                                  TintColor="#C0202020"
+                                  TintOpacity="0.0"
+                                  TintLuminosityOpacity="0.64"
+                                  FallbackColor="#FF202020" />
                 </ResourceDictionary>
 
                 <!-- Light theme -->
                 <ResourceDictionary x:Key="Light">
-                    <Color x:Key="FakeSplitButtonDarkBorderColor">#7AFAFAFA</Color>
-                    <Color x:Key="FakeSplitButtonBrightBorderColor">#FBFBFBFB</Color>
+                    <SolidColorBrush x:Key="FakeSplitButtonDarkBorderBrush"
+                                     Color="#7AFAFAFA" />
+                    <SolidColorBrush x:Key="FakeSplitButtonBrightBorderBrush"
+                                     Color="#FBFBFBFB" />
+                    <LinearGradientBrush x:Key="FakeSplitButtonFadedSeamBrush"
+                                         StartPoint="0,0"
+                                         EndPoint="1,0">
+                        <GradientStop Offset="0.0" Color="Transparent" />
+                        <GradientStop Offset="0.15" Color="#FBFBFBFB" />
+                        <GradientStop Offset="0.85" Color="#FBFBFBFB" />
+                        <GradientStop Offset="1.0" Color="Transparent" />
+                    </LinearGradientBrush>
                     <Visibility x:Key="LightThemeBackgroundVisibility">Visible</Visibility>
                     <SolidColorBrush x:Key="IntersectionNeutralizerBrush"
                                      Color="#FFFFFFFF" />
-                    <Color x:Key="OverlayBackgroundColor">#C0F0F0F0</Color>
+                    <SolidColorBrush x:Key="OverlayBackgroundBrush"
+                                     Color="#C0F0F0F0" />
                     <SolidColorBrush x:Key="OverlayTextBrush"
                                      Color="#FF000000" />
-                    <Color x:Key="AcrylicFallbackColor">#FFE3E3E3</Color>
-
-                    <x:Double x:Key="TintLuminosityOpacity">0.5</x:Double>
+                    <AcrylicBrush x:Key="PanelAcrylicBrush"
+                                  TintColor="#C0F0F0F0"
+                                  TintOpacity="0.75"
+                                  FallbackColor="#FFE3E3E3" />
+                    <AcrylicBrush x:Key="ThinPanelAcrylicBrush"
+                                  TintColor="#C0F0F0F0"
+                                  TintOpacity="0.5"
+                                  FallbackColor="#FFE3E3E3" />
+                    <AcrylicBrush x:Key="CoverAcrylicBrush"
+                                  TintColor="#C0F0F0F0"
+                                  TintOpacity="0.0"
+                                  TintLuminosityOpacity="0.64"
+                                  FallbackColor="#FFE3E3E3" />
                 </ResourceDictionary>
 
             </ResourceDictionary.ThemeDictionaries>

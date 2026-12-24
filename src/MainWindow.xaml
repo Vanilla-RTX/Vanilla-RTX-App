@@ -366,7 +366,7 @@
                       Margin="0,0,-3,0"
                       IsHitTestVisible="False">
                     <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                    <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                    <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                             BorderThickness="3,0,0,0"
                             x:Name="RightEdgeOfLocateButton"/>
                 </Grid>
@@ -376,7 +376,7 @@
                       Margin="-3,0,0,0"
                       IsHitTestVisible="False">
                     <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                    <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                    <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                             BorderThickness="3,0,0,0"
                             x:Name="LeftEdgeOfTargetPreviewButton" />
                 </Grid>
@@ -411,7 +411,7 @@
                       Margin="0,0,-3,0"
                       IsHitTestVisible="False">
                     <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                    <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                    <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                             x:Name="RightEdgeOfTargetPreviewButton"
                             BorderThickness="3,0,0,0" />
                 </Grid>
@@ -421,7 +421,7 @@
                       Margin="-3,0,0,0"
                       IsHitTestVisible="False">
                     <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                    <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                    <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                             BorderThickness="3,0,0,0" />
                 </Grid>
 
@@ -505,7 +505,7 @@
         <Grid Grid.Column="0"
               x:Name="LeftContentGrid">
             <!-- Sidebar log. The TextBox is only the surface and is always empty; the text is the
-                 TextBlock over it, inset by the TextBox's own 1px border and 12px padding. See
+                 TextBlocks over it, inset by the TextBox's own 1px border and 12px padding. See
                  MainWindow.SidebarLog.cs. -->
             <Grid Margin="16,108,8,16">
                 <TextBox x:Name="SidebarLog"
@@ -731,7 +731,7 @@
                               Margin="0,0,-3,0"
                               IsHitTestVisible="False">
                             <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                            <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                            <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                     BorderThickness="3,0,0,0" />
                         </Grid>
 
@@ -742,7 +742,7 @@
                               Margin="-3,0,0,0"
                               IsHitTestVisible="False">
                             <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                            <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                            <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                     BorderThickness="3,0,0,0" />
                         </Grid>
                     </Grid>
@@ -1145,7 +1145,7 @@
                           Margin="0,0,-3,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
                     <Grid Grid.Row="0"
@@ -1156,7 +1156,7 @@
                           Margin="-3,0,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
                     <Grid Grid.Row="0"
@@ -1167,7 +1167,7 @@
                           Margin="0,0,-3,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
                     <Grid Grid.Row="0"
@@ -1178,7 +1178,7 @@
                           Margin="-3,0,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
                 </Grid>
@@ -1190,20 +1190,8 @@
                         VerticalAlignment="Center"
                         Canvas.ZIndex="-1"
                         Opacity="0.33"
-                        IsHitTestVisible="False">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0"
-                                             EndPoint="1,0">
-                            <GradientStop Offset="0.0"
-                                          Color="Transparent" />
-                            <GradientStop Offset="0.15"
-                                          Color="{ThemeResource FakeSplitButtonBrightBorderColor}" />
-                            <GradientStop Offset="0.85"
-                                          Color="{ThemeResource FakeSplitButtonBrightBorderColor}" />
-                            <GradientStop Offset="1.0"
-                                          Color="Transparent" />
-                        </LinearGradientBrush>
-                    </Border.Background>
+                        IsHitTestVisible="False"
+                        Background="{ThemeResource FakeSplitButtonFadedSeamBrush}">
                 </Border>
 
 
@@ -1409,7 +1397,7 @@
                           Margin="0,0,0,-3"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="0,0,0,3" />
                     </Grid>
 
@@ -1422,7 +1410,7 @@
                           Margin="0,-3,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="0,3,0,0" />
                     </Grid>
 
@@ -1435,7 +1423,7 @@
                           Margin="0,0,0,-3"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="0,0,0,3" />
                     </Grid>
 
@@ -1448,7 +1436,7 @@
                           Margin="0,-3,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="0,3,0,0" />
                     </Grid>
 
@@ -1461,7 +1449,7 @@
                           Margin="0,0,-3,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
 
@@ -1474,7 +1462,7 @@
                           Margin="-3,0,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
 

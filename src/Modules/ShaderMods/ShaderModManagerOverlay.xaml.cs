@@ -1508,7 +1508,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     /// One 3px half of the "fake split button" seam between the preset button and its delete
     /// button - the same hand-written pattern this module's own "Create your own preset" /
     /// "Add customized preset" pair uses directly in XAML via
-    /// <c>{ThemeResource FakeSplitButtonDarkBorderColor}</c>. That binding auto-updates on theme
+    /// <c>{ThemeResource FakeSplitButtonDarkBorderBrush}</c>. That binding auto-updates on theme
     /// change for free; built from code (these rows are assembled at runtime, one per preset) it
     /// needs the same live-theme handling <c>ApplyCloseButtonBevel</c>-style code elsewhere in
     /// this app already does: resolve once, then follow <see cref="ThemeService.ThemeChanged"/>

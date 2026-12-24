@@ -333,7 +333,7 @@
                           Margin="0,0,-3,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
 
@@ -343,7 +343,7 @@
                           Margin="-3,0,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
 
@@ -353,7 +353,7 @@
                           Margin="0,0,-3,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonDarkBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
 
@@ -363,7 +363,7 @@
                           Margin="-3,0,0,0"
                           IsHitTestVisible="False">
                         <Rectangle Fill="{ThemeResource ButtonBackgroundThemeBrush}" />
-                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderColor}"
+                        <Border BorderBrush="{ThemeResource FakeSplitButtonBrightBorderBrush}"
                                 BorderThickness="3,0,0,0" />
                     </Grid>
                 </Grid>
