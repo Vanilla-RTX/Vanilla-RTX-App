@@ -15,9 +15,9 @@ Maybe you'll find your name here next time!?
 
 # PackUpdateInfo
 ### Known Issue
-Known issue: due to a game issue ([MCPE-240950](https://bugs.mojang.com/browse/MCPE/issues/MCPE-240950)), animated textures have a minor visual glitch in Vanilla RTX, if that bothers you, stick to Vanilla RTX Normals/Opus, which aren't impacted by MCPE-240950, Supervanilla RTX fixes this issue entirely.
+Known issue: due to a game bug ([MCPE-240950](https://bugs.mojang.com/browse/MCPE/issues/MCPE-240950)), animated textures have a minor visual glitch in Vanilla RTX. If that bothers you, stick to Vanilla RTX Normals/Opus, which aren't affected. Supervanilla RTX fixes this issue entirely.
 ## Latest release notes [cd:"9999999"] [glyph:"E70F"] [minver:"4.2.0.0"] 
-You can now view the changelogs for every update, including new ones as they arrive from the changelog history menu, accessible from the title bar.
+You can now view the changelogs for every update, including new ones as they arrive, from the changelog history menu in the title bar.
 
 
 # PackUpdateExtraInfo
@@ -37,13 +37,13 @@ Shader mod compatibility: this feature will not work with a BetterRTX preset ins
 
 # DLSSInfo
 ### Useful fact
-Useful fact: the latest DLSS version isn't always the best! Users report 310.5.3.0 is the latest that gives a sharp image. Newer versions and most other versions in-between tend to be a bit blurry!
+Useful fact: the latest DLSS version isn't always the best! Users report 310.5.3.0 is the latest that gives a sharp image. Newer versions and most other versions in between tend to be a bit blurry!
 
 
 # PackBrowserInfo
 ### [glyph:"E95B"] Tutorial
-Select from your resource packs from the list below and begin processing them in bulk, tune, delete, or export!
-Use the clear selection button in the main window to clear your selections or by hitting confirm without selecting any packs.
+Select resource packs from the list below and begin processing them in bulk: tune, delete, or export!
+To clear your selection, use the clear selection button in the main window, or hit confirm without selecting any packs.
 
 
 # AlchitexInfo [glyph:"F1D6"]
@@ -52,18 +52,18 @@ Select the packs you want first from the main menu, then come here and press the
 Packs that are marked as 'RTX Reactor Candidate' in the pack selection menu are more likely to be suitable for gaining RTX support through RTX Reactor.
 Texture packs from Minecraft Marketplace are not supported.
 ### [glyph:"E946"] Guide
-Difference of Secondary PBR texture options:
+Differences between the Secondary PBR texture options:
 - None: leaves the textures flat. Only roughness, emissive and metalness properties will be added to textures.
-- Automatic: let RTX Reactor pick between Normal Maps or Heightmaps.
-- Normal Map: Suitable for any resolution, can be selected for any texture pack, defines the direction that light bounces off of each individual pixel, faking curvature and depth on surfaces. Also adds Parallax Occlusion Mapping data (for BetterRTX 1.5+)
-- Heightmap: Suitable only for low-resolution texture packs, fakes depth by providing relief around some pixels. Can only be selected for texture packs that are 32x or lower, otherwise it falls back to generating Normal map.
+- Automatic: lets RTX Reactor pick between Normal Maps and Heightmaps.
+- Normal Map: suitable for any resolution, can be selected for any texture pack. Defines the direction that light bounces off of each individual pixel, faking curvature and depth on surfaces. Also adds Parallax Occlusion Mapping data (for BetterRTX 1.5+).
+- Heightmap: suitable only for low-resolution texture packs, fakes depth by providing relief around some pixels. Only used for texture packs that are 32x or lower, otherwise it falls back to generating Normal Maps.
 ### [glyph:"E946"] Guide 2
 Add per-biome RTX atmospheric configs: if toggled on, adds the same per-biome atmospheric variation as Vanilla RTX into the packs.
-This is needed for fog, light shafts, and unique per-biome water color and atmosphere colors to appear, since most packs don't define these features (especially not for RTX) it is recommended that you leave this on.
+This is needed for fog, light shafts, and unique per-biome water color and atmosphere colors to appear. Since most packs don't define these features (especially not for RTX), it is recommended that you leave this on.
 If it causes issues for a certain texture pack or takes away from its art direction, turn it off.
 
 You can temporarily dismiss any resource pack from the queue by clicking it.
 
-Uninstall the original pack toggle: If on, the original pack is deleted once and only if the RTX-capable version of the pack is finalized and installed. Convenient to leave on if you repeatedly come back here to re-add RTX support to your favorite texture pack's updates.
+Uninstall the original pack: if toggled on, the original pack is deleted only once the RTX-capable version of the pack is finalized and installed. Convenient to leave on if you repeatedly come back here to re-add RTX support to your favorite texture pack's updates.
 
 # SuspendControls

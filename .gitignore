@@ -361,6 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+CLAUDE.md
 AGENTS.md
 AGENTS-archive.md
 NOTES.md

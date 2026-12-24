@@ -268,7 +268,7 @@ public static class TextureSetOrchestrator
 
     /// <summary>
     /// Resolves Auto mode per-texture by probing just the image header (MagickImageInfo -
-    /// no full decode) for width, per the agreed rule: width &lt;= 32 -> heightmap,
+    /// no full decode) for width: up to AlchitexOptions.AutoModeHeightmapMaxWidth -> heightmap,
     /// otherwise -> normal map. Also overrides an *explicit* Heightmap request above
     /// AlchitexOptions.ExplicitHeightmapMaxWidth - the game manifests a heightmap texture
     /// set in-game via its own internal Sobel-derived bump effect (unrelated to our own

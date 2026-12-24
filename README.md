@@ -232,9 +232,9 @@ The packs you selected wait in a queue at the top and move across as they're wor
 ### Options
 
 - **Secondary PBR texture** - how surface depth is generated:
-  - **Automatic** (default) - heightmaps for low-resolution packs (32x and below), normal maps for everything else.
+  - **Automatic** (default) - heightmaps for low-resolution packs (below 32x), normal maps for everything else.
   - **Normal map** - works at any resolution.
-  - **Heightmap** - best for low-resolution packs. Packs above 64x get normal maps anyway, because the game's heightmap effect becomes too thin to see.
+  - **Heightmap** - best for low-resolution packs. Packs above 32x get normal maps anyway, because the game's heightmap effect becomes too thin to see.
   - **None (flat)** - no depth, only the metalness, emissive, roughness and subsurface scattering materials.
 - **Add per-biome RTX atmospheric configs** (on by default) - adds Vanilla RTX's per-biome fog. Recommended for most packs: without it there's likely no fog, light shafts, or per-biome variation like different water colors. It may replace a pack's own biome fog settings.
 - **Uninstall the original pack** (off by default) - deletes each original pack once its RTX version is finished. Nothing is deleted if generation fails or is stopped.
@@ -276,7 +276,7 @@ On **Minecraft Preview**, use Get latest Supervanilla RTX (Preview), a build mad
 
 Minecraft updates often change how shader files are packaged, and a preset packaged for the old game then crashes Minecraft as soon as ray tracing turns on. So before installing, the app checks the preset against your game, and when only the packaging is out of date it **upgrades** it: your game's own shader files with the preset's shaders moved in. The preset itself is never changed, and the installed row says *Auto-upgraded for Minecraft ...*. Presets built for your exact game version install straight away.
 
-The first check needs a one-time download of about 25 MB: Python and [lazurite](https://github.com/veka0/lazurite), the tool that reads Minecraft's shader files. The app keeps it up to date.
+The first check needs a one-time download of about 30 MB: Python and [lazurite](https://github.com/veka0/lazurite), the tool that reads Minecraft's shader files. The app keeps it up to date.
 
 It's a safety net, not a guarantee:
 

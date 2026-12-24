@@ -538,7 +538,7 @@
                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                       IsTextScaleFactorEnabled="False" />
                             <TextBlock Grid.Column="1"
-                                       Text="This takes longer the first time. The app is setting up the tool it repackages presets with (Python and lazurite, about 25 MB), which usually takes under a minute. After this, installs take a few seconds."
+                                       Text="This takes longer the first time. The app is setting up the tool it repackages presets with (Python and lazurite, about 30 MB), which usually takes under a minute. After this, installs take a few seconds."
                                        FontSize="13"
                                        TextWrapping="Wrap"
                                        IsTextScaleFactorEnabled="False" />
