@@ -16,9 +16,6 @@ using Windows.Storage;
 
 namespace Vanilla_RTX_App.Core;
 
-// Does it handle the same entry existing twice?! which one gets picked? make sure it is deterministic and documented what happens
-// with such conflicts
-
 // =====================================================================================================================
 // TeletextItem — A single announcement entry.
 //
@@ -135,6 +132,10 @@ internal partial class TeletextJsonContext : JsonSerializerContext
 //   • Separators are checked ### first, then ## to avoid misclassification.
 //   • Text before the first separator in a section = Pinned.
 //   • Empty / whitespace-only blocks are discarded.
+//   • A section name used more than once is one section, its items in file order. Each # line's
+//     own text and modifiers stay its own, so repeating a name is how a section gets a second
+//     Pinned item, with its own glyph and version range. Builds up to 5.0 show only the last one.
+//   • The same text twice under the same kind shows once: the first whose version range fits.
 //   • Properties whose # header is absent from the file are set to null; a header with nothing
 //     under it gives an empty array - "no announcements", not "missing".
 //
@@ -380,7 +381,10 @@ public static class Teletext
     /// Timed     — passes through once its cooldown has elapsed.
     /// Permanent — passes through only if never permanently dismissed.
     /// </para>
-    /// Any kind is dropped first if its [minver]/[maxver] range excludes this app version.
+    /// Any kind is dropped first if its [minver]/[maxver] range excludes this app version. What is
+    /// left is shown once per kind and text: a dismissal is keyed on the text, so two identical
+    /// cards could only ever be dismissed together. After the version check, so one text can be
+    /// listed twice with a different range each time.
     /// Always use this instead of reading TeletextContent properties directly.
     /// </summary>
     public static TeletextItem[]? GetFiltered(TeletextItem[]? source)
@@ -405,6 +409,7 @@ public static class Teletext
                     _ => true
                 };
             })
+            .DistinctBy(item => (item.Kind, item.Text))
             .ToArray();
 
         return kept.Length > 0 ? kept : null;
@@ -856,8 +861,8 @@ public static class Teletext
                     continue;
                 }
 
-                currentBlocks = new List<ParsedBlock>();
-                result[name] = currentBlocks;
+                if (!result.TryGetValue(name, out currentBlocks))
+                    result[name] = currentBlocks = new List<ParsedBlock>();
                 block.Clear();
                 currentKind = TeletextKind.Pinned;
                 // Applies to the Pinned block only, not inherited by children. cd is dropped
