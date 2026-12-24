@@ -1136,9 +1136,7 @@ public sealed partial class SettingsOverlay : UserControl
             var sb = new StringBuilder();
             AppendSystemInfo(sb);
             sb.AppendLine($"===== Sidebar Log (Last {MainWindow.MaxLogChars.ToString()} Chars)");
-            string logSnapshot;
-            lock (MainWindow._logGate) logSnapshot = MainWindow.LogText;
-            sb.AppendLine(logSnapshot.Replace(MainWindow.EntrySentinel, Environment.NewLine));
+            sb.AppendLine(MainWindow.LogSnapshot());
             sb.AppendLine();
             sb.AppendLine("===== Environment Variables");
             var fields = typeof(EnvironmentVariables).GetFields(BindingFlags.Public | BindingFlags.Static);

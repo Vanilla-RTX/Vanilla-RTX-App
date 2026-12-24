@@ -32,6 +32,12 @@ public sealed class MarkdownSearchEntry
     public required FrameworkElement Element { get; init; }
 }
 
+[Flags]
+public enum InlineStyle { None = 0, Bold = 1, Italic = 2, Strikethrough = 4, Code = 8 }
+
+/// <summary>A stretch of text formatted one way throughout, and where it leads if it is a link.</summary>
+public readonly record struct InlineRun(string Text, InlineStyle Style = InlineStyle.None, string? Url = null, string? LinkTitle = null);
+
 /// <summary>
 /// Turns a Markdig <see cref="MS.MarkdownDocument"/> into a plain WinUI visual tree - no HTML,
 /// no WebView2, just <see cref="TextBlock"/>/<see cref="RichTextBlock"/>/<see cref="Grid"/> the
@@ -115,104 +121,142 @@ public sealed class MarkdownRenderer
     private readonly string _blobBaseUrl;
     private readonly string _rawBaseUrl;
     private readonly Action<string> _openLink;
-    private readonly bool _softBreaksAreHard;
     private readonly Dictionary<string, FrameworkElement> _anchors = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _usedAnchorSlugs = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<MarkdownSearchEntry> _searchEntries = new();
 
-    private MarkdownRenderer(string blobBaseUrl, string rawBaseUrl, Action<string> openLink, bool softBreaksAreHard = false)
+    private MarkdownRenderer(string blobBaseUrl, string rawBaseUrl, Action<string> openLink)
     {
         _blobBaseUrl = blobBaseUrl;
         _rawBaseUrl = rawBaseUrl;
         _openLink = openLink;
-        _softBreaksAreHard = softBreaksAreHard;
     }
 
     /// <summary>
-    /// Renders <paramref name="markdown"/>'s inline formatting into <paramref name="target"/>,
-    /// through <see cref="InlinePipeline"/>. Links hand their URL to <paramref name="openLink"/>
-    /// unresolved - there is no source repository to resolve a relative one against.
-    ///
-    /// <para><b>Every newline is kept.</b> Markdown folds a single newline into a space, and
-    /// every Teletext published so far was written expecting it to be a line break, because it always
-    /// was one. A blank line is a paragraph break and comes out as the same empty line it always
-    /// did; only a run of several blank lines collapses to one.</para>
-    ///
-    /// <para>Images degrade to their "[alt]" text: nothing here may hold an
-    /// <see cref="InlineUIContainer"/>. Never throws - a failure renders the text verbatim.</para>
+    /// Renders <paramref name="markdown"/>'s inline formatting into <paramref name="target"/>. Links
+    /// hand their URL to <paramref name="openLink"/> unresolved - there is no source repository to
+    /// resolve a relative one against. Never throws.
     /// </summary>
     public static void RenderInlines(InlineCollection target, string markdown, Action<string> openLink)
     {
-        try
-        {
-            var renderer = new MarkdownRenderer(string.Empty, string.Empty, openLink, softBreaksAreHard: true);
-            var first = true;
-            foreach (var block in Markdig.Markdown.Parse(markdown, InlinePipeline))
-            {
-                if (block is not MS.ParagraphBlock para) continue;
-                if (!first)
-                {
-                    target.Add(new LineBreak());
-                    target.Add(new LineBreak());
-                }
-                first = false;
-                renderer.AppendInlines(target, para.Inline, allowInlineUI: false);
-            }
-        }
-        catch (Exception ex)
-        {
-            Trace.WriteLine($"[MarkdownRenderer] Inline render failed, falling back to plain text: {ex.Message}");
-            target.Clear();
-            target.Add(new Run { Text = markdown });
-        }
+        foreach (var run in ParseInlineRuns(markdown))
+            target.Add(CreateInline(run, openLink, out _));
     }
 
     /// <summary>
-    /// <paramref name="markdown"/> as <see cref="RenderInlines"/> would show it, minus the
-    /// formatting, for a surface that can only hold plain text (the sidebar log). A link keeps
-    /// its address as "label (url)" - the only way it can still be followed there - unless the
-    /// label already is the address, as with a bare-URL autolink.
+    /// Reads a short text through <see cref="InlinePipeline"/> into runs. Touches no XAML, so any
+    /// thread may call it, and a caller that shows text gradually can cut the runs where it likes.
+    ///
+    /// <para><b>Every newline is kept.</b> Markdown folds a single newline into a space, but these
+    /// texts are written expecting it to be a line break. A blank line is a paragraph break and
+    /// comes out as one empty line; a run of several collapses to one.</para>
+    ///
+    /// <para>An image becomes its "[alt]" text. Never throws - a failure is the text verbatim.</para>
     /// </summary>
-    public static string ToPlainText(string markdown)
+    public static IReadOnlyList<InlineRun> ParseInlineRuns(string markdown)
     {
         try
         {
-            var sb = new StringBuilder();
+            var runs = new List<InlineRun>();
             foreach (var block in Markdig.Markdown.Parse(markdown, InlinePipeline))
             {
                 if (block is not MS.ParagraphBlock { Inline: { } inline }) continue;
-                if (sb.Length > 0) sb.Append("\n\n");
-                AppendTeletextPlainText(sb, inline);
+                if (runs.Count > 0) AddRun(runs, new InlineRun("\n\n"));
+                CollectRuns(runs, inline, default);
             }
-            return sb.ToString();
+            return runs;
         }
         catch (Exception ex)
         {
-            Trace.WriteLine($"[MarkdownRenderer] Plain-text conversion failed, using the raw text: {ex.Message}");
-            return markdown;
+            Trace.WriteLine($"[MarkdownRenderer] Inline parse failed, falling back to plain text: {ex.Message}");
+            return new[] { new InlineRun(markdown) };
         }
     }
 
-    private static void AppendTeletextPlainText(StringBuilder sb, MI.ContainerInline container)
+    /// <param name="format">What everything inside <paramref name="container"/> inherits; its text is ignored.</param>
+    private static void CollectRuns(List<InlineRun> runs, MI.ContainerInline container, InlineRun format)
     {
         foreach (var inline in container)
         {
             switch (inline)
             {
-                case MI.LinkInline link:
-                    var label = GetPlainText(link);
-                    sb.Append(label);
-                    if (!string.IsNullOrEmpty(link.Url) && label != link.Url)
-                        sb.Append(" (").Append(link.Url).Append(')');
+                case MI.LiteralInline literal:
+                    AddRun(runs, format with { Text = literal.Content.ToString() });
                     break;
-                case MI.LineBreakInline: sb.Append('\n'); break;
-                case MI.LiteralInline lit: sb.Append(lit.Content.ToString()); break;
-                case MI.CodeInline code: sb.Append(code.Content); break;
-                case MI.HtmlEntityInline entity: sb.Append(entity.Transcoded.ToString()); break;
-                case MI.AutolinkInline autolink: sb.Append(autolink.Url); break;
-                case MI.ContainerInline nested: AppendTeletextPlainText(sb, nested); break;
+                case MI.CodeInline code:
+                    AddRun(runs, format with { Text = code.Content, Style = format.Style | InlineStyle.Code });
+                    break;
+                case MI.LineBreakInline:
+                    AddRun(runs, format with { Text = "\n" });
+                    break;
+                case MI.HtmlEntityInline entity:
+                    AddRun(runs, format with { Text = entity.Transcoded.ToString() });
+                    break;
+                case MI.AutolinkInline autolink:
+                    AddRun(runs, format with { Text = autolink.Url, Url = autolink.IsEmail ? $"mailto:{autolink.Url}" : autolink.Url });
+                    break;
+                case MI.LinkInline { IsImage: true } image:
+                    var alt = GetPlainText(image);
+                    AddRun(runs, format with { Text = string.IsNullOrEmpty(alt) ? "[image]" : $"[{alt}]" });
+                    break;
+                case MI.LinkInline link:
+                    var target = format with { Url = link.Url ?? string.Empty, LinkTitle = link.Title };
+                    var before = runs.Count;
+                    CollectRuns(runs, link, target);
+                    if (runs.Count == before) AddRun(runs, target with { Text = target.Url! });
+                    break;
+                case MI.EmphasisInline emphasis:
+                    CollectRuns(runs, emphasis, format with { Style = format.Style | StyleOf(emphasis) });
+                    break;
+                case MI.ContainerInline nested:
+                    CollectRuns(runs, nested, format);
+                    break;
             }
         }
+    }
+
+    /// <summary>Appends, joining onto the last run when nothing but the text differs - Markdig splits plain text at every character that might have meant something.</summary>
+    private static void AddRun(List<InlineRun> runs, InlineRun run)
+    {
+        if (run.Text is not { Length: > 0 }) return;
+        if (runs.Count > 0 && runs[^1] with { Text = run.Text } == run)
+            runs[^1] = run with { Text = runs[^1].Text + run.Text };
+        else
+            runs.Add(run);
+    }
+
+    private static InlineStyle StyleOf(MI.EmphasisInline emphasis) =>
+        emphasis.DelimiterChar == '~' ? InlineStyle.Strikethrough
+        : emphasis.DelimiterCount >= 2 ? InlineStyle.Bold
+        : InlineStyle.Italic;
+
+    /// <summary>
+    /// The element for one run. <paramref name="text"/> is the Run holding its text, which a link
+    /// wraps, for a caller that goes on typing into it.
+    /// </summary>
+    public static Inline CreateInline(InlineRun run, Action<string> openLink, out Run text)
+    {
+        text = new Run { Text = run.Text };
+        if (run.Style.HasFlag(InlineStyle.Bold)) text.FontWeight = FontWeights.Bold;
+        if (run.Style.HasFlag(InlineStyle.Strikethrough)) text.TextDecorations = Windows.UI.Text.TextDecorations.Strikethrough;
+        if (run.Style.HasFlag(InlineStyle.Italic))
+        {
+            text.FontStyle = Windows.UI.Text.FontStyle.Italic;
+            text.FontFamily = new FontFamily(ItalicFontName);
+        }
+        if (run.Style.HasFlag(InlineStyle.Code))
+        {
+            text.FontFamily = new FontFamily("Consolas");
+            if (run.Url is null) text.Foreground = ThemeService.AccentTextBrush;
+        }
+
+        if (run.Url is not { } url) return text;
+
+        var link = new Hyperlink();
+        link.Inlines.Add(text);
+        link.Click += (_, _) => openLink(url);
+        ToolTipService.SetToolTip(link, string.IsNullOrEmpty(run.LinkTitle) ? url : run.LinkTitle);
+        return link;
     }
 
     /// <summary>
@@ -711,7 +755,7 @@ public sealed class MarkdownRenderer
                 break;
 
             case MI.LineBreakInline lineBreak:
-                target.Add(lineBreak.IsHard || _softBreaksAreHard ? new LineBreak() : new Run { Text = " " });
+                target.Add(lineBreak.IsHard ? new LineBreak() : new Run { Text = " " });
                 break;
 
             case MI.HtmlEntityInline entity:
@@ -735,19 +779,17 @@ public sealed class MarkdownRenderer
     /// glyphs that reads far heavier than italic should. Classic Segoe UI has a real italic face
     /// with the same proportions, so emphasis switches to it.
     ///
-    /// <para>Built per renderer, on first use, never in a static initializer: a FontFamily is a
-    /// XAML object, and the class's statics also run when <see cref="ToPlainText"/> is reached
-    /// first from a background thread. A throw there fails the whole type, and every later
-    /// render falls back to raw markdown.</para>
+    /// <para>A name rather than a shared FontFamily: that is a XAML object, and the class's statics
+    /// can first run on a background thread through <see cref="ParseInlineRuns"/>. A throw there
+    /// fails the whole type, and every later render falls back to raw markdown.</para>
     /// </summary>
-    private FontFamily ItalicFontFamily => _italicFontFamily ??= new FontFamily("Segoe UI");
-    private FontFamily? _italicFontFamily;
+    private const string ItalicFontName = "Segoe UI";
 
     private void AppendEmphasis(InlineCollection target, MI.EmphasisInline emphasis)
     {
         Span span = emphasis.DelimiterChar == '~'
             ? new Span { TextDecorations = Windows.UI.Text.TextDecorations.Strikethrough }
-            : emphasis.DelimiterCount >= 2 ? new Bold() : new Italic { FontFamily = ItalicFontFamily };
+            : emphasis.DelimiterCount >= 2 ? new Bold() : new Italic { FontFamily = new FontFamily(ItalicFontName) };
 
         // Nested content can never itself hold an InlineUIContainer - see the class doc.
         AppendInlines(span.Inlines, emphasis, allowInlineUI: false);

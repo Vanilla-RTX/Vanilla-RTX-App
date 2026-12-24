@@ -494,28 +494,41 @@
         <!-- LEFT CONTENT AREA -->
         <Grid Grid.Column="0"
               x:Name="LeftContentGrid">
-            <!-- Sidebar Log Box -->
-            <Grid>
-                <!-- Textbox -->
+            <!-- Sidebar log. The TextBox is only the surface and is always empty; the text is the
+                 TextBlock over it, inset by the TextBox's own 1px border and 12px padding. See
+                 MainWindow.SidebarLog.cs. -->
+            <Grid Margin="16,108,8,16">
                 <TextBox x:Name="SidebarLog"
-                         Margin="16,108,8,16"
                          VerticalAlignment="Stretch"
                          HorizontalAlignment="Stretch"
-                         TextWrapping="Wrap"
                          IsTabStop="False"
-                         AcceptsReturn="True"
                          IsReadOnly="True"
-                         AllowFocusOnInteraction="True"
-                         ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         Padding="12,12,12,12"
+                         IsHitTestVisible="False"
+                         AutomationProperties.AccessibilityView="Raw"
                          CornerRadius="6,6,6,6"
-                         Translation="0,0,64"
-                         IsTextScaleFactorEnabled="False"
-                         ToolTipService.ToolTip="Relevant logs appear here to inform, guide, or warn you as you interact with the app.">
+                         Translation="0,0,64">
                     <TextBox.Shadow>
                         <ThemeShadow />
                     </TextBox.Shadow>
                 </TextBox>
+                <ScrollViewer x:Name="SidebarLogScroller"
+                              Margin="1"
+                              Padding="12"
+                              Background="Transparent"
+                              IsTabStop="False"
+                              HorizontalScrollMode="Disabled"
+                              VerticalScrollBarVisibility="Auto"
+                              ToolTipService.ToolTip="Relevant logs appear here to inform, guide, or warn you as you interact with the app.">
+                    <!-- The font and line height are what a TextBox draws this text with, so the log
+                         reads like the boxes around it. A TextBlock's own defaults set it tighter. -->
+                    <TextBlock x:Name="SidebarLogText"
+                               FontFamily="Segoe UI Variable Small"
+                               LineHeight="18.65"
+                               LineStackingStrategy="BlockLineHeight"
+                               TextWrapping="Wrap"
+                               IsTextSelectionEnabled="True"
+                               IsTextScaleFactorEnabled="False" />
+                </ScrollViewer>
             </Grid>
 
             <!-- Progress Bar -->

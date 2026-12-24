@@ -152,7 +152,7 @@ public sealed partial class TeletextCard : UserControl
     /// https or mailto address is refused and logged: this text comes off the network, and a
     /// link in it must not be able to launch whatever protocol handler happens to be installed.
     /// </summary>
-    private static void OpenLink(string url)
+    internal static void OpenLink(string url)
     {
         if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "mailto")
             _ = Windows.System.Launcher.LaunchUriAsync(uri);

@@ -183,9 +183,10 @@ internal partial class TeletextJsonContext : JsonSerializerContext
 //   text reads exactly as it always has. Escape a literal * or _ with a backslash when it would
 //   otherwise pair up: \*.
 //
-//   Links open only if they are absolute http, https or mailto. The sidebar log shows formatting
-//   stripped and links as "label (url)". Builds older than this show the raw markdown, so keep it
-//   light enough to read that way. The dismiss hash is over the raw text, markup included.
+//   Links open only if they are absolute http, https or mailto. The sidebar log formats text the
+//   same way, except up to 5.0, where it shows formatting stripped and links as "label (url)".
+//   Builds before markdown show it raw, so keep it light enough to read that way. The dismiss hash
+//   is over the raw text, markup included.
 //
 // ── # SuspendControls ───────────────────────────────────────────────────────────────────────────────────────────────
 //
