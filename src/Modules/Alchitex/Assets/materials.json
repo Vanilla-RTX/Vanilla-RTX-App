@@ -2497,7 +2497,6 @@
             "metal_max": 64,
             "roughness_min": 31,
             "roughness_max": 144,
-            "invert_roughness": true,
             "invert_metal": true
         },
         "sss": {
@@ -6703,7 +6702,6 @@
         },
         "recursive": [
             {
-                "channel": "R",
                 "mer": {
                     "metal_min": 255,
                     "metal_max": 255,
@@ -6715,8 +6713,7 @@
                 "channel": "G",
                 "mer": {
                     "emissive_max": 12,
-                    "roughness_min": 200,
-                    "roughness_max": 255
+                    "roughness_min": 200
                 }
             }
         ],
@@ -6865,8 +6862,7 @@
             "metal_min": 4,
             "metal_max": 24,
             "roughness_min": 101,
-            "roughness_max": 249,
-            "invert_metal": false
+            "roughness_max": 249
         }
     },
     "end_gateway": {
@@ -6933,8 +6929,7 @@
             "metal_min": 12,
             "metal_max": 24,
             "roughness_min": 101,
-            "roughness_max": 196,
-            "invert_metal": false
+            "roughness_max": 196
         }
     },
     "explorer_pottery_pattern": {
@@ -7378,7 +7373,6 @@
         },
         "recursive": [
             {
-                "channel": "R",
                 "mer": {
                     "metal_min": 10,
                     "metal_max": 19,
@@ -8627,7 +8621,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8643,7 +8636,6 @@
             "metal_max": 198,
             "roughness_min": 11,
             "roughness_max": 72,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8675,7 +8667,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8691,7 +8682,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8707,7 +8697,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8723,7 +8712,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8739,7 +8727,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8755,7 +8742,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8771,7 +8757,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8819,7 +8804,6 @@
             "metal_max": 195,
             "roughness_min": 11,
             "roughness_max": 77,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -8867,7 +8851,6 @@
             "metal_max": 207,
             "roughness_min": 11,
             "roughness_max": 87,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "heightmap": {
@@ -9719,9 +9702,7 @@
             "metal_min": 145,
             "metal_max": 211,
             "roughness_min": 64,
-            "roughness_max": 182,
-            "invert_metal": false,
-            "invert_roughness": true
+            "roughness_max": 182
         },
         "heightmap": {
             "intensity": 0.25
@@ -10505,7 +10486,6 @@
             "metal_max": 3,
             "roughness_min": 151,
             "roughness_max": 226,
-            "invert_metal": false,
             "invert_roughness": false
         },
         "sss": {
@@ -14273,7 +14253,6 @@
             "metal_max": 64,
             "roughness_min": 37,
             "roughness_max": 144,
-            "invert_roughness": true,
             "invert_metal": true
         },
         "sss": {
@@ -14287,7 +14266,6 @@
             "metal_max": 64,
             "roughness_min": 31,
             "roughness_max": 144,
-            "invert_roughness": true,
             "invert_metal": true
         },
         "sss": {
@@ -15167,8 +15145,7 @@
             "emissive_max": 66,
             "roughness_min": 11,
             "roughness_max": 74,
-            "invert_metal": true,
-            "invert_roughness": true
+            "invert_metal": true
         },
         "sss": {
             "max": 32,
@@ -16191,9 +16168,7 @@
             "metal_min": 218,
             "metal_max": 255,
             "roughness_min": 29,
-            "roughness_max": 72,
-            "invert_metal": false,
-            "invert_roughness": true
+            "roughness_max": 72
         }
     },
     "stonecutter2_side": {
@@ -16757,8 +16732,7 @@
             {
                 "channel": "G",
                 "mer": {
-                    "roughness_min": 255,
-                    "roughness_max": 255
+                    "roughness_min": 255
                 }
             }
         ],
