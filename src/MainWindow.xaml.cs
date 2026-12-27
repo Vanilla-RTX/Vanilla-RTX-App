@@ -2254,6 +2254,21 @@ public sealed partial class MainWindow : Window
 
 /* ### BACKLOG/TODO OF HIGHCORTISOLSOFTWARE LLC (STRICTLY CONFIDENTIAL)
 
+- PBR Alchemist better integeration
+Maybe from app's cached rp downloads if it exists?
+Could query from pack updater, and list things that are downloaded at least once
+since previous idea failed with chrome not allowing access to user data
+
+make it allow user to select other block shapes other than full block for blocks? --- thought this is for pbr alchemist, still, didn't know where to note the idea
+
+Update the main VRTX cover image once it is final, and roll out 5.1?
+keep other images up to date too
+
+continue testing/review 5.0 and try to surface issues
+5.1 is the time to rectify anything that have gone wrong.
+Review and revise texts and images of, site, github readme, and msstore
+tighten them as needed
+
 - restructure main window to be less sloppy and more correct whilst looking the same by the end.
 the layout works perfectly but is wrong in many spots, with many dumb margins
 Big one, do and test it in isolation
