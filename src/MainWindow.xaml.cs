@@ -2254,6 +2254,9 @@ public sealed partial class MainWindow : Window
 
 /* ### BACKLOG/TODO OF HIGHCORTISOLSOFTWARE LLC (STRICTLY CONFIDENTIAL)
 
+- Add a badge/some VFX to Everwinter, while it is bumped to the top
+"Christmas Special" or something
+
 - PBR Alchemist better integeration
 Maybe from app's cached rp downloads if it exists?
 Could query from pack updater, and list things that are downloaded at least once
