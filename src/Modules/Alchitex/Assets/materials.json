@@ -821,11 +821,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -848,11 +848,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -875,11 +875,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -902,11 +902,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -1253,6 +1253,8 @@
     },
     "calcite": {
         "mer": {
+            "metal_min": 4,
+            "metal_max": 16,
             "roughness_min": 36,
             "roughness_max": 144
         },
@@ -3155,6 +3157,9 @@
                 110
             ],
             "strength": 1
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "conduit_cage": {
@@ -3181,7 +3186,8 @@
         },
         "normal": {
             "intensity": 0.25,
-            "invert": false
+            "invert": false,
+            "padding_type": "colorfill"
         }
     },
     "conduit_closed": {
@@ -3208,7 +3214,8 @@
         },
         "normal": {
             "intensity": 0.25,
-            "invert": false
+            "invert": false,
+            "padding_type": "colorfill"
         }
     },
     "conduit_open": {
@@ -3224,7 +3231,7 @@
             "invert_roughness": true
         },
         "sss": {
-            "min": 27,
+            "min": 40,
             "max": 112,
             "invert": false
         },
@@ -3235,7 +3242,8 @@
         },
         "normal": {
             "intensity": 0.25,
-            "invert": false
+            "invert": false,
+            "padding_type": "colorfill"
         }
     },
     "copper_bars": {
@@ -9497,7 +9505,7 @@
             "invert_roughness": true
         },
         "sss": {
-            "min": 0,
+            "min": 118,
             "max": 231,
             "invert": false
         },
@@ -9511,12 +9519,13 @@
             "strength": 32
         },
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "ice_packed": {
@@ -9554,12 +9563,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_frustrum": {
@@ -9581,12 +9591,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_middle": {
@@ -9608,12 +9619,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_side": {
@@ -9635,12 +9647,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_tip": {
@@ -9662,12 +9675,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_tip_merge": {
@@ -9689,12 +9703,13 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.25,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
-            "invert": false
+            "intensity": 0.05,
+            "invert": false,
+            "padding_type": "horizontal"
         }
     },
     "icicle_top": {
@@ -9716,11 +9731,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.5,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.2,
             "invert": false
         }
     },
@@ -9843,12 +9858,14 @@
     },
     "jukebox_side": {
         "mer": {
-            "roughness_min": 148
+            "roughness_min": 128,
+            "roughness_max": 240
         }
     },
     "jukebox_top": {
         "mer": {
-            "roughness_min": 148
+            "roughness_min": 128,
+            "roughness_max": 240
         }
     },
     "jungle_shelf": {
@@ -12415,11 +12432,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.33,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -12442,11 +12459,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.33,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -12469,11 +12486,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.33,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.1,
             "invert": false
         }
     },
@@ -12529,12 +12546,18 @@
     },
     "poplar_door_bottom": {
         "mer": {
-            "roughness_min": 108
+            "roughness_min": 144
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "poplar_door_top": {
         "mer": {
-            "roughness_min": 108
+            "roughness_min": 144
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "poplar_log_side": {
@@ -12564,17 +12587,24 @@
             "max": 129
         },
         "normal": {
+            "intensity": 0.05,
             "padding_type": "colorfill"
+        },
+        "heightmap": {
+            "intensity": 0.25
         }
     },
     "poplar_shelf": {
         "mer": {
-            "roughness_min": 108
+            "roughness_min": 120
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "poplar_trapdoor": {
         "mer": {
-            "roughness_min": 108
+            "roughness_min": 144
         }
     },
     "portal": {
@@ -12739,12 +12769,13 @@
     },
     "powder_snow": {
         "mer": {
-            "roughness_min": 147,
-            "roughness_max": 176
+            "roughness_min": 116,
+            "roughness_max": 155,
+            "invert_roughness": false
         },
         "sss": {
             "min": 152,
-            "max": 255
+            "max": 225
         },
         "heightmap": {
             "intensity": 0.8
@@ -14603,6 +14634,9 @@
         },
         "sss": {
             "max": 64
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shelf_mushroom_particle": {
@@ -14622,6 +14656,9 @@
         },
         "sss": {
             "max": 64
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shelter_pottery_pattern": {
@@ -15180,12 +15217,13 @@
     },
     "snow": {
         "mer": {
-            "roughness_min": 147,
-            "roughness_max": 170
+            "roughness_min": 119,
+            "roughness_max": 155,
+            "invert_roughness": false
         },
         "sss": {
             "min": 170,
-            "max": 255
+            "max": 225
         },
         "heightmap": {
             "intensity": 0.8
@@ -15204,7 +15242,7 @@
             "roughness_max": 155,
             "invert_metal": false,
             "invert_emissive": false,
-            "invert_roughness": true
+            "invert_roughness": false
         },
         "sss": {
             "min": 67,
@@ -15213,11 +15251,11 @@
         },
         "recursive": [],
         "heightmap": {
-            "intensity": 1,
+            "intensity": 0.8,
             "invert": false
         },
         "normal": {
-            "intensity": 0.25,
+            "intensity": 0.2,
             "invert": false
         }
     },
@@ -15605,6 +15643,9 @@
         },
         "sss": {
             "max": 157
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "straw_bed_particle": {
