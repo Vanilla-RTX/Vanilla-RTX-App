@@ -802,6 +802,114 @@
             "invert": true
         }
     },
+    "brittle_ice_0": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 24,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "brittle_ice_1": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 30,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "brittle_ice_2": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 31,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "brittle_ice_3": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 31,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
     "brown_candle": {
         "mer": {
             "metal_min": 3,
@@ -1151,6 +1259,60 @@
         "sss": {
             "min": 128,
             "max": 192
+        }
+    },
+    "calcite_pillar_side": {
+        "mer": {
+            "metal_min": 4,
+            "metal_max": 16,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 36,
+            "roughness_max": 144,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 128,
+            "max": 192,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "calcite_pillar_top": {
+        "mer": {
+            "metal_min": 4,
+            "metal_max": 16,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 36,
+            "roughness_max": 144,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 128,
+            "max": 192,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "calibrated_sculk_sensor_amethyst": {
@@ -2162,6 +2324,33 @@
             "roughness_max": 226
         }
     },
+    "chiseled_packed_ice": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 27,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 249,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
     "chiseled_polished_blackstone": {
         "mer": {
             "roughness_min": 96,
@@ -2179,6 +2368,33 @@
         "sss": {
             "min": 32,
             "max": 192
+        }
+    },
+    "chiseled_soulshale": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 166,
+            "roughness_max": 248,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 0,
+            "max": 0,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "chiseled_sulfur": {
@@ -2939,6 +3155,87 @@
                 110
             ],
             "strength": 1
+        }
+    },
+    "conduit_cage": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 129,
+            "roughness_max": 230,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 0,
+            "max": 0,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "conduit_closed": {
+        "mer": {
+            "metal_min": 6,
+            "metal_max": 24,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 14,
+            "roughness_max": 42,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 40,
+            "max": 112,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "conduit_open": {
+        "mer": {
+            "metal_min": 6,
+            "metal_max": 24,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 14,
+            "roughness_max": 42,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 27,
+            "max": 112,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "copper_bars": {
@@ -9187,6 +9484,41 @@
             "max": 247
         }
     },
+    "ice_crystal": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 2,
+            "emissive_max": 9,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 0,
+            "max": 231,
+            "invert": false
+        },
+        "recursive": [],
+        "invisible_emission": {
+            "color": [
+                225,
+                236,
+                255
+            ],
+            "strength": 32
+        },
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
     "ice_packed": {
         "mer": {
             "roughness_min": 0,
@@ -9201,6 +9533,195 @@
         },
         "normal": {
             "intensity": 0.2
+        }
+    },
+    "icicle_base": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 236,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_frustrum": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 236,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_middle": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 236,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_side": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 120,
+            "max": 236,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_tip": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 236,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_tip_merge": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 236,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "icicle_top": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 18,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 247,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "iron_bars": {
@@ -9291,6 +9812,33 @@
             "metal_max": 244,
             "roughness_min": 29,
             "roughness_max": 244
+        }
+    },
+    "jukebox_bottom": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 141,
+            "roughness_max": 240,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 0,
+            "max": 0,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "jukebox_side": {
@@ -11258,6 +11806,33 @@
             "invert_metal": true
         }
     },
+    "packed_ice_bricks": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 0,
+            "roughness_max": 27,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 239,
+            "max": 249,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
     "packed_mud": {
         "mer": {
             "roughness_min": 136,
@@ -11819,6 +12394,87 @@
         },
         "normal": {
             "intensity": 0.1
+        }
+    },
+    "polished_calcite": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 16,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 36,
+            "roughness_max": 175,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 109,
+            "max": 192,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "polished_calcite_bricks": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 16,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 36,
+            "roughness_max": 175,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 109,
+            "max": 192,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
+        }
+    },
+    "polished_calcite_slab_side": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 16,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 36,
+            "roughness_max": 175,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 109,
+            "max": 192,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "polished_cinnabar": {
@@ -14536,6 +15192,33 @@
         },
         "normal": {
             "intensity": 0.2
+        }
+    },
+    "snow_bricks": {
+        "mer": {
+            "metal_min": 0,
+            "metal_max": 0,
+            "emissive_min": 0,
+            "emissive_max": 0,
+            "roughness_min": 100,
+            "roughness_max": 155,
+            "invert_metal": false,
+            "invert_emissive": false,
+            "invert_roughness": true
+        },
+        "sss": {
+            "min": 67,
+            "max": 225,
+            "invert": false
+        },
+        "recursive": [],
+        "heightmap": {
+            "intensity": 1,
+            "invert": false
+        },
+        "normal": {
+            "intensity": 0.25,
+            "invert": false
         }
     },
     "soul_campfire": {
