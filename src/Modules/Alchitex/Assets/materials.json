@@ -101,6 +101,13 @@
     "angler_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "anvil_base": {
@@ -142,11 +149,25 @@
     "archer_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "arms_up_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "azalea_leaves": {
@@ -225,10 +246,18 @@
     },
     "bamboo": {
         "mer": {
-            "roughness_min": 124
+            "roughness_min": 168
         },
         "sss": {
-            "max": 222
+            "max": 150,
+            "min": 80
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "bamboo_block": {
@@ -370,11 +399,18 @@
             "metal_max": 194,
             "emissive_min": 8,
             "emissive_max": 8,
-            "roughness_min": 238
+            "roughness_min": 238,
+            "invert_metal": true
         },
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "basalt_side": {
@@ -513,7 +549,12 @@
             "metal_min": 139,
             "metal_max": 193,
             "roughness_min": 13,
-            "roughness_max": 29
+            "roughness_max": 29,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "bell_side": {
@@ -521,7 +562,12 @@
             "metal_min": 125,
             "metal_max": 169,
             "roughness_min": 15,
-            "roughness_max": 35
+            "roughness_max": 35,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "bell_top": {
@@ -529,7 +575,12 @@
             "metal_min": 125,
             "metal_max": 169,
             "roughness_min": 15,
-            "roughness_max": 35
+            "roughness_max": 35,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "big_dripleaf_side1": {
@@ -654,6 +705,13 @@
     "blade_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "blast_furnace_front_off": {
@@ -757,6 +815,13 @@
     "brewer_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "brewing_stand": {
@@ -816,7 +881,8 @@
         },
         "normal": {
             "intensity": 0.1
-        }
+        },
+        "blend_suitable": true
     },
     "brittle_ice_1": {
         "mer": {
@@ -832,7 +898,8 @@
         },
         "normal": {
             "intensity": 0.1
-        }
+        },
+        "blend_suitable": true
     },
     "brittle_ice_2": {
         "mer": {
@@ -848,7 +915,8 @@
         },
         "normal": {
             "intensity": 0.1
-        }
+        },
+        "blend_suitable": true
     },
     "brittle_ice_3": {
         "mer": {
@@ -864,7 +932,8 @@
         },
         "normal": {
             "intensity": 0.1
-        }
+        },
+        "blend_suitable": true
     },
     "brown_candle": {
         "mer": {
@@ -897,6 +966,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_down_top_b": {
@@ -907,6 +982,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_down_top_c": {
@@ -917,6 +998,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_down_top_d": {
@@ -927,6 +1014,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_inner_a": {
@@ -937,6 +1030,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_inner_b": {
@@ -947,6 +1046,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_a": {
@@ -957,6 +1062,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_b": {
@@ -967,6 +1078,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_c": {
@@ -977,6 +1094,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_d": {
@@ -987,6 +1110,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_e": {
@@ -997,6 +1126,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_f": {
@@ -1007,6 +1142,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_g": {
@@ -1017,6 +1158,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_outer_h": {
@@ -1027,6 +1174,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_up_top_a": {
@@ -1037,6 +1190,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_up_top_b": {
@@ -1047,6 +1206,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_up_top_c": {
@@ -1057,6 +1222,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "bubble_column_up_top_d": {
@@ -1067,6 +1238,12 @@
         "sss": {
             "min": 255,
             "max": 255
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "budding_amethyst": {
@@ -1099,6 +1276,13 @@
     "burn_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "bush": {
@@ -1628,7 +1812,16 @@
             "metal_min": 185,
             "metal_max": 211,
             "roughness_min": 49,
-            "roughness_max": 71
+            "roughness_max": 71,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.15,
+            "padding_type": "colorfill"
         }
     },
     "chain1": {
@@ -1810,20 +2003,29 @@
     },
     "chest_front": {
         "mer": {
-            "roughness_min": 116,
+            "roughness_min": 60,
             "roughness_max": 242
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "chest_side": {
         "mer": {
             "roughness_min": 137,
             "roughness_max": 242
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "chest_top": {
         "mer": {
             "roughness_min": 137,
             "roughness_max": 230
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "chiseled_bookshelf_a": {
@@ -3157,7 +3359,16 @@
             "metal_min": 252,
             "metal_max": 255,
             "roughness_min": 7,
-            "roughness_max": 15
+            "roughness_max": 15,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.15,
+            "padding_type": "colorfill"
         }
     },
     "copper_chain1": {
@@ -3196,9 +3407,15 @@
     },
     "copper_chest_inventory_front": {
         "mer": {
+            "metal_min": 245,
             "metal_max": 255,
             "roughness_min": 10,
-            "roughness_max": 175
+            "roughness_max": 23,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "copper_chest_inventory_side": {
@@ -3206,7 +3423,12 @@
             "metal_min": 245,
             "metal_max": 255,
             "roughness_min": 10,
-            "roughness_max": 23
+            "roughness_max": 23,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "copper_chest_inventory_top": {
@@ -3214,7 +3436,12 @@
             "metal_min": 245,
             "metal_max": 255,
             "roughness_min": 10,
-            "roughness_max": 23
+            "roughness_max": 23,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "copper_door_bottom": {
@@ -4069,6 +4296,13 @@
     "danger_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "dark_oak_shelf": {
@@ -4117,11 +4351,25 @@
     "decorated_pot_base": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "decorated_pot_side": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "deepslate": {
@@ -4307,51 +4555,111 @@
     "destroy_stage_0": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_1": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_2": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_3": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_4": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_5": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_6": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_7": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_8": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "destroy_stage_9": {
         "mer": {
             "roughness_min": 225
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "diamond_block": {
@@ -4583,6 +4891,9 @@
         "sss": {
             "min": 134,
             "max": 221
+        },
+        "normal": {
+            "padding_type": "horizontal"
         }
     },
     "double_plant_fern_top": {
@@ -4616,6 +4927,9 @@
         "sss": {
             "min": 134,
             "max": 247
+        },
+        "normal": {
+            "padding_type": "horizontal"
         }
     },
     "double_plant_grass_top": {
@@ -6353,22 +6667,48 @@
     },
     "ender_chest_front": {
         "mer": {
-            "metal_max": 178,
-            "emissive_max": 5,
-            "roughness_min": 10,
-            "roughness_max": 203
+            "roughness_min": 12,
+            "roughness_max": 56
+        },
+        "recursive": [
+            {
+                "channel": "R",
+                "mer": {
+                    "metal_min": 255,
+                    "metal_max": 255,
+                    "roughness_min": 0,
+                    "roughness_max": 16
+                }
+            },
+            {
+                "channel": "G",
+                "mer": {
+                    "emissive_max": 12,
+                    "roughness_min": 200,
+                    "roughness_max": 255
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "ender_chest_side": {
         "mer": {
             "roughness_min": 12,
             "roughness_max": 56
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "ender_chest_top": {
         "mer": {
             "roughness_min": 12,
             "roughness_max": 50
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "endframe_eye": {
@@ -6513,6 +6853,12 @@
                 7
             ],
             "strength": 7
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "end_portal": {
@@ -6530,6 +6876,12 @@
                 34
             ],
             "strength": 8
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "end_rod": {
@@ -6557,6 +6909,13 @@
     "explorer_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "exposed_chiseled_copper": {
@@ -6690,7 +7049,25 @@
             "metal_min": 221,
             "metal_max": 221,
             "roughness_min": 56,
-            "roughness_max": 148
+            "roughness_max": 65
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "metal_min": 192,
+                    "metal_max": 222,
+                    "roughness_min": 65,
+                    "roughness_max": 165
+                }
+            }
+        ],
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.15,
+            "padding_type": "colorfill"
         }
     },
     "exposed_copper_chain1": {
@@ -6747,9 +7124,24 @@
     },
     "exposed_copper_chest_inventory_front": {
         "mer": {
+            "metal_min": 221,
             "metal_max": 221,
             "roughness_min": 45,
-            "roughness_max": 175
+            "roughness_max": 65
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "metal_min": 192,
+                    "metal_max": 222,
+                    "roughness_min": 65,
+                    "roughness_max": 165
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "exposed_copper_chest_inventory_side": {
@@ -6757,7 +7149,21 @@
             "metal_min": 221,
             "metal_max": 221,
             "roughness_min": 45,
-            "roughness_max": 105
+            "roughness_max": 65
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "metal_min": 192,
+                    "metal_max": 222,
+                    "roughness_min": 65,
+                    "roughness_max": 165
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "exposed_copper_chest_inventory_top": {
@@ -6765,7 +7171,21 @@
             "metal_min": 221,
             "metal_max": 221,
             "roughness_min": 45,
-            "roughness_max": 105
+            "roughness_max": 65
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "metal_min": 192,
+                    "metal_max": 222,
+                    "roughness_min": 65,
+                    "roughness_max": 165
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "exposed_copper_door_bottom": {
@@ -6918,13 +7338,27 @@
     },
     "eyeblossom_blooming": {
         "mer": {
-            "metal_max": 27,
-            "emissive_max": 16,
-            "roughness_min": 40,
+            "roughness_min": 128,
             "roughness_max": 233
         },
         "sss": {
             "max": 35
+        },
+        "recursive": [
+            {
+                "channel": "R",
+                "mer": {
+                    "metal_min": 10,
+                    "metal_max": 19,
+                    "emissive_min": 32,
+                    "emissive_max": 64,
+                    "roughness_min": 0,
+                    "roughness_max": 16
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "horizontal"
         }
     },
     "eyeblossom_dormant": {
@@ -7024,6 +7458,13 @@
         "sss": {
             "min": 8,
             "max": 247
+        },
+        "heightmap": {
+            "intensity": 0.1
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "firefly_bush": {
@@ -7366,11 +7807,25 @@
     "flow_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "friend_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "frogspawn": {
@@ -7392,6 +7847,12 @@
         "sss": {
             "min": 185,
             "max": 224
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "frosted_ice_0": {
@@ -7419,6 +7880,12 @@
         "sss": {
             "min": 239,
             "max": 247
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.1
         }
     },
     "frosted_ice_1": {
@@ -8502,7 +8969,11 @@
     "grass_side_carried": {
         "mer": {
             "metal_max": 16,
-            "roughness_min": 92
+            "roughness_min": 92,
+            "invert_metal": true
+        },
+        "normal": {
+            "padding_type": "horizontal"
         }
     },
     "grass_side_snowed": {
@@ -8605,6 +9076,13 @@
     "guster_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "hanging_roots": {
@@ -9134,11 +9612,25 @@
     "heartbreak_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "heart_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "heavy_core": {
@@ -9198,11 +9690,19 @@
             "metal_min": 6,
             "metal_max": 7,
             "roughness_min": 15,
-            "roughness_max": 29
+            "roughness_max": 29,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 244,
             "max": 255
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.075
         }
     },
     "honey_side": {
@@ -9231,11 +9731,19 @@
             "metal_min": 5,
             "metal_max": 6,
             "roughness_min": 17,
-            "roughness_max": 52
+            "roughness_max": 52,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 244,
             "max": 255
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.075
         }
     },
     "honey_top": {
@@ -9264,11 +9772,19 @@
             "metal_min": 5,
             "metal_max": 6,
             "roughness_min": 17,
-            "roughness_max": 52
+            "roughness_max": 52,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 244,
             "max": 255
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.075
         }
     },
     "hopper_inside": {
@@ -9307,6 +9823,13 @@
     "howl_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "ice": {
@@ -9333,6 +9856,12 @@
         "sss": {
             "min": 239,
             "max": 247
+        },
+        "heightmap": {
+            "intensity": 0.5
+        },
+        "normal": {
+            "intensity": 0.2
         }
     },
     "ice_crystal": {
@@ -10011,7 +10540,19 @@
         "sss": {
             "min": 1,
             "max": 217
-        }
+        },
+        "recursive": [
+            {
+                "mer": {
+                    "metal_min": 64,
+                    "metal_max": 92,
+                    "roughness_min": 8,
+                    "roughness_max": 12,
+                    "invert_metal": true,
+                    "invert_roughness": false
+                }
+            }
+        ]
     },
     "leaves_jungle_opaque": {
         "mer": {
@@ -10156,12 +10697,12 @@
     },
     "light_block_0": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 7,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10171,16 +10712,23 @@
                 27
             ],
             "strength": 4
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_1": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 13,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10190,16 +10738,23 @@
                 27
             ],
             "strength": 10
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_10": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 86,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10209,16 +10764,23 @@
                 27
             ],
             "strength": 54
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_11": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 94,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10228,16 +10790,23 @@
                 27
             ],
             "strength": 59
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_12": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 102,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10247,16 +10816,23 @@
                 27
             ],
             "strength": 64
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_13": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 109,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10266,16 +10842,23 @@
                 27
             ],
             "strength": 73
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_14": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 117,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10285,16 +10868,23 @@
                 27
             ],
             "strength": 78
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_15": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 125,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10304,16 +10894,23 @@
                 27
             ],
             "strength": 83
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_2": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 20,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10323,16 +10920,23 @@
                 27
             ],
             "strength": 15
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_3": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 28,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10342,16 +10946,23 @@
                 27
             ],
             "strength": 17
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_4": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 37,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10361,16 +10972,23 @@
                 27
             ],
             "strength": 22
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_5": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 46,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10380,16 +10998,23 @@
                 27
             ],
             "strength": 27
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_6": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 54,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10399,16 +11024,23 @@
                 27
             ],
             "strength": 31
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_7": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 62,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10418,16 +11050,23 @@
                 27
             ],
             "strength": 38
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_8": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 70,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10437,16 +11076,23 @@
                 27
             ],
             "strength": 42
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_block_9": {
         "mer": {
-            "metal_max": 255,
             "emissive_max": 78,
             "roughness_min": 3,
-            "roughness_max": 200
+            "roughness_max": 40
         },
         "sss": {
+            "min": 160,
             "max": 255
         },
         "invisible_emission": {
@@ -10456,6 +11102,13 @@
                 27
             ],
             "strength": 47
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "light_blue_candle": {
@@ -10897,13 +11550,27 @@
     "miner_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "missing_texture": {
         "mer": {
             "metal_max": 255,
             "roughness_min": 128,
-            "roughness_max": 192
+            "roughness_max": 192,
+            "invert_metal": true
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "missing_tile": {
@@ -10948,6 +11615,13 @@
     "mourner_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "mud": {
@@ -11424,7 +12098,15 @@
             "metal_min": 168,
             "metal_max": 213,
             "roughness_min": 143,
-            "roughness_max": 188
+            "roughness_max": 188,
+            "invert_metal": true
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.15,
+            "padding_type": "colorfill"
         }
     },
     "oxidized_copper_chain1": {
@@ -11461,9 +12143,14 @@
     },
     "oxidized_copper_chest_inventory_front": {
         "mer": {
+            "metal_min": 120,
             "metal_max": 213,
             "roughness_min": 95,
-            "roughness_max": 188
+            "roughness_max": 188,
+            "invert_metal": true
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "oxidized_copper_chest_inventory_side": {
@@ -11471,7 +12158,11 @@
             "metal_min": 120,
             "metal_max": 213,
             "roughness_min": 95,
-            "roughness_max": 188
+            "roughness_max": 188,
+            "invert_metal": true
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "oxidized_copper_chest_inventory_top": {
@@ -11479,7 +12170,11 @@
             "metal_min": 120,
             "metal_max": 213,
             "roughness_min": 95,
-            "roughness_max": 188
+            "roughness_max": 188,
+            "invert_metal": true
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "oxidized_copper_door_bottom": {
@@ -11831,17 +12526,26 @@
     },
     "piston_top_normal": {
         "mer": {
-            "metal_max": 252,
+            "metal_max": 64,
             "roughness_min": 23,
             "roughness_max": 240
         }
     },
     "piston_top_sticky": {
         "mer": {
-            "metal_max": 252,
-            "roughness_min": 12,
+            "metal_max": 64,
+            "roughness_min": 23,
             "roughness_max": 240
-        }
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "roughness_min": 0,
+                    "roughness_max": 8
+                }
+            }
+        ]
     },
     "pitcher_crop_bottom": {
         "mer": {
@@ -11965,6 +12669,13 @@
     "plenty_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "pointed_dripstone_down_base": {
@@ -12503,6 +13214,13 @@
     "prize_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "pumpkin_face_lit": {
@@ -13848,6 +14566,13 @@
     "scrape_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "sculk": {
@@ -14201,6 +14926,13 @@
         "sss": {
             "min": 8,
             "max": 183
+        },
+        "heightmap": {
+            "intensity": 0.33
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "horizontal"
         }
     },
     "seagrass_doubletall_bottom_a": {
@@ -14314,6 +15046,13 @@
     "sheaf_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "shelf_mushroom_large": {
@@ -14353,6 +15092,13 @@
     "shelter_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "short_dry_grass": {
@@ -14386,91 +15132,149 @@
     "shulker_top_black": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_blue": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_brown": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_cyan": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_gray": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_green": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_light_blue": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_lime": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_magenta": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_orange": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_pink": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_purple": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_red": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_silver": {
         "mer": {
             "roughness_min": 180
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_undyed": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_white": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "shulker_top_yellow": {
         "mer": {
             "roughness_min": 175
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "skull_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "slime": {
@@ -14499,11 +15303,19 @@
             "metal_min": 5,
             "metal_max": 5,
             "roughness_min": 13,
-            "roughness_max": 31
+            "roughness_max": 31,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 244,
             "max": 255
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.075
         }
     },
     "small_amethyst_bud": {
@@ -14679,6 +15491,13 @@
     "sniffer_egg": {
         "mer": {
             "roughness_min": 185
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "sniffer_egg_not_cracked_bottom": {
@@ -14902,6 +15721,13 @@
     "snort_pottery_pattern": {
         "mer": {
             "roughness_min": 161
+        },
+        "heightmap": {
+            "intensity": 0.45
+        },
+        "normal": {
+            "intensity": 0.115,
+            "padding_type": "colorfill"
         }
     },
     "snow": {
@@ -15753,12 +16579,30 @@
     },
     "sweet_berries": {
         "mer": {
+            "metal_min": 40,
             "metal_max": 90,
             "roughness_min": 45,
-            "roughness_max": 193
+            "roughness_max": 92,
+            "invert_metal": true
         },
         "sss": {
-            "max": 135
+            "max": 60
+        },
+        "recursive": [
+            {
+                "channel": "G",
+                "mer": {
+                    "roughness_min": 255,
+                    "roughness_max": 255
+                }
+            }
+        ],
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "sweet_berry_bush_stage0": {
@@ -15872,6 +16716,13 @@
         "sss": {
             "min": 8,
             "max": 247
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "tall_dry_grass": {
@@ -15934,6 +16785,12 @@
         "sss": {
             "min": 64,
             "max": 64
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.1
         }
     },
     "tnt_bottom": {
@@ -16174,8 +17031,11 @@
     },
     "trapped_chest_front": {
         "mer": {
-            "roughness_min": 123,
+            "roughness_min": 60,
             "roughness_max": 242
+        },
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "trial_spawner_bottom": {
@@ -16458,11 +17318,20 @@
         "mer": {
             "metal_max": 13,
             "roughness_min": 107,
-            "roughness_max": 167
+            "roughness_max": 167,
+            "invert_roughness": false
         },
         "sss": {
             "min": 100,
-            "max": 128
+            "max": 128,
+            "invert": true
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "turtle_egg_not_cracked": {
@@ -16911,9 +17780,19 @@
     },
     "villagebell": {
         "mer": {
+            "metal_min": 125,
             "metal_max": 191,
             "roughness_min": 13,
-            "roughness_max": 252
+            "roughness_max": 35,
+            "invert_metal": true,
+            "invert_roughness": false
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.05,
+            "padding_type": "colorfill"
         }
     },
     "vine": {
@@ -16940,6 +17819,12 @@
         "sss": {
             "min": 192,
             "max": 247
+        },
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.1
         }
     },
     "warped_door_lower": {
@@ -17093,11 +17978,20 @@
             "metal_min": 13,
             "metal_max": 22,
             "roughness_min": 9,
-            "roughness_max": 24
+            "roughness_max": 24,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 92,
-            "max": 164
+            "max": 164,
+            "invert": true
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "water_still": {
@@ -17105,11 +17999,20 @@
             "metal_min": 13,
             "metal_max": 24,
             "roughness_min": 2,
-            "roughness_max": 24
+            "roughness_max": 24,
+            "invert_metal": true,
+            "invert_roughness": false
         },
         "sss": {
             "min": 92,
-            "max": 164
+            "max": 164,
+            "invert": true
+        },
+        "heightmap": {
+            "skip": true
+        },
+        "normal": {
+            "skip": true
         }
     },
     "weathered_chiseled_copper": {
@@ -17270,7 +18173,27 @@
             "metal_min": 192,
             "metal_max": 251,
             "roughness_min": 76,
-            "roughness_max": 166
+            "roughness_max": 166,
+            "invert_metal": true
+        },
+        "recursive": [
+            {
+                "mer": {
+                    "metal_min": 225,
+                    "metal_max": 255,
+                    "roughness_min": 64,
+                    "roughness_max": 128,
+                    "invert_metal": true,
+                    "invert_roughness": false
+                }
+            }
+        ],
+        "heightmap": {
+            "intensity": 0.25
+        },
+        "normal": {
+            "intensity": 0.15,
+            "padding_type": "colorfill"
         }
     },
     "weathered_copper_chain1": {
@@ -17331,25 +18254,74 @@
     },
     "weathered_copper_chest_inventory_front": {
         "mer": {
+            "metal_min": 188,
             "metal_max": 250,
-            "roughness_min": 75,
-            "roughness_max": 175
+            "roughness_min": 73,
+            "roughness_max": 157,
+            "invert_metal": true
+        },
+        "recursive": [
+            {
+                "mer": {
+                    "metal_min": 225,
+                    "metal_max": 255,
+                    "roughness_min": 64,
+                    "roughness_max": 128,
+                    "invert_metal": true,
+                    "invert_roughness": false
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "weathered_copper_chest_inventory_side": {
         "mer": {
             "metal_min": 188,
             "metal_max": 250,
-            "roughness_min": 75,
-            "roughness_max": 157
+            "roughness_min": 73,
+            "roughness_max": 157,
+            "invert_metal": true
+        },
+        "recursive": [
+            {
+                "mer": {
+                    "metal_min": 225,
+                    "metal_max": 255,
+                    "roughness_min": 64,
+                    "roughness_max": 128,
+                    "invert_metal": true,
+                    "invert_roughness": false
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "weathered_copper_chest_inventory_top": {
         "mer": {
             "metal_min": 188,
             "metal_max": 250,
-            "roughness_min": 89,
-            "roughness_max": 157
+            "roughness_min": 73,
+            "roughness_max": 157,
+            "invert_metal": true
+        },
+        "recursive": [
+            {
+                "mer": {
+                    "metal_min": 225,
+                    "metal_max": 255,
+                    "roughness_min": 64,
+                    "roughness_max": 128,
+                    "invert_metal": true,
+                    "invert_roughness": false
+                }
+            }
+        ],
+        "normal": {
+            "padding_type": "colorfill"
         }
     },
     "weathered_copper_door_bottom": {
