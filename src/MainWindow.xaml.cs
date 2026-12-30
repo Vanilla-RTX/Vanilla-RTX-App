@@ -870,19 +870,18 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// Opens Vanilla RTX Chess - ray-traced voxel chess on vanillartx.net, on its minimal
     /// <c>?app</c> layout - in the in-app browser, over whatever is showing. Closing it puts that
-    /// back. The origin is resolved first, so a domain that isn't answering falls through to its
+    /// back. The origin is resolved as it opens, so a domain that is down falls through to its
     /// workers.dev twin (<see cref="Helpers.ResolveVanillaRtxSiteUrlAsync"/>). Nothing is
     /// downloaded there, so the viewer watches no extensions and its button reads Return.
     /// </summary>
-    public async Task OpenVanillaRtxChessAsync()
+    public void OpenVanillaRtxChess()
     {
         if (ChessViewer.IsOpen) return;
         AlchemistViewer.CloseIfOpen();
-        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/chess?app");
 
         CloseOverlaysAboveLampPages();
         ChessViewer.Show(
-            url: url,
+            url: Helpers.ResolveVanillaRtxSiteUrlAsync("/chess?app"),
             title: "Spellbound RTX Chess Minigame",
             glyph: "",
             guideText: "",
@@ -898,17 +897,14 @@ public sealed partial class MainWindow : Window
     /// refuses any folder under AppData ("contains system files"), WebView2 included, so it opens
     /// textures and packs the same way it does in a browser. Chess and this page close each other.
     /// </summary>
-    public async Task OpenPbrAlchemistAsync()
+    public void OpenPbrAlchemist()
     {
         if (AlchemistViewer.IsOpen) return;
         ChessViewer.CloseIfOpen();
 
-        var url = await Helpers.ResolveVanillaRtxSiteUrlAsync("/pbr-alchemist?app");
-        if (ChessViewer.IsOpen) return;
-
         CloseOverlaysAboveLampPages();
         AlchemistViewer.Show(
-            url: url,
+            url: Helpers.ResolveVanillaRtxSiteUrlAsync("/pbr-alchemist?app"),
             title: "PBR Alchemist",
             glyph: "",
             guideText: "",
@@ -942,13 +938,13 @@ public sealed partial class MainWindow : Window
 
         if (Held(VirtualKey.Control) && Held(VirtualKey.Menu))
         {
-            _ = OpenVanillaRtxChessAsync();
+            OpenVanillaRtxChess();
             _ = BlinkingLamp(true, true, 1.0, 1.0);
             return;
         }
         if (Held(VirtualKey.Shift))
         {
-            _ = OpenPbrAlchemistAsync();
+            OpenPbrAlchemist();
             _ = BlinkingLamp(true, true, 1.0, 1.0);
             return;
         }

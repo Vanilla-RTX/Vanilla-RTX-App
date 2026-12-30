@@ -1498,7 +1498,7 @@
              (Ctrl+Alt-click) and PBR Alchemist (Shift-click). Declared before the documents and
              Settings at the overlays' z, so those draw over a page the way they draw over a module
              and closing them returns to it; above the module host (997) itself. Each closes the
-             other, so only one is ever up. See OpenVanillaRtxChessAsync and OpenPbrAlchemistAsync. -->
+             other, so only one is ever up. See OpenVanillaRtxChess and OpenPbrAlchemist. -->
         <overlays:WebImportOverlay x:Name="ChessViewer"
                                Grid.ColumnSpan="2"
                                Margin="0,36,0,0"

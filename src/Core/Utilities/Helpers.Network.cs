@@ -103,29 +103,24 @@ public static partial class Helpers
 
     /// <summary>
     /// <paramref name="pathAndQuery"/> on the first <see cref="VanillaRtxSiteOrigins"/> entry that
-    /// answers at all, for opening a page of the site in a browser. Any HTTP status counts as an
-    /// answer - the question is only whether the host is up, and a page that 404s on the domain
-    /// would 404 on the fallback too. When nothing answers, the first origin is returned anyway,
-    /// so the browser shows its own error for the address the user would recognise.
+    /// is really serving the site, for opening one of its pages in a browser. An answer alone
+    /// proves nothing - a lapsed domain's parking page answers 200 to everything - so the origin has
+    /// to return the site's own robots.txt, which names its sitemap by address. When neither does,
+    /// the first origin is returned anyway, so the browser shows its own error for the address the
+    /// user would recognise. Never throws.
     ///
-    /// <para>A short deadline per origin because a person is waiting on a click: the domain
-    /// normally answers in well under a second, and one that hasn't in 3 is not about to.</para>
+    /// <para>A short deadline per origin because a person is waiting on a click: the file is a
+    /// hundred-odd bytes, and an origin that hasn't sent it in 3 seconds is not about to.</para>
     /// </summary>
     public static async Task<string> ResolveVanillaRtxSiteUrlAsync(string pathAndQuery = "")
     {
         foreach (var origin in VanillaRtxSiteOrigins)
         {
-            try
-            {
-                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(3));
-                using var request = new HttpRequestMessage(HttpMethod.Head, origin + "/");
-                using var response = await SharedHttpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, deadline.Token);
+            var robots = await GetStringConditionalAsync(origin + "/robots.txt", TimeSpan.FromSeconds(3));
+            if (robots.Body?.Contains(VanillaRtxSiteOrigins[0] + "/sitemap.xml", StringComparison.OrdinalIgnoreCase) == true)
                 return origin + pathAndQuery;
-            }
-            catch (Exception ex)
-            {
-                Trace.WriteLine($"[HttpsHelper] {origin} didn't answer ({ex.GetType().Name}) - trying the next origin");
-            }
+
+            Trace.WriteLine($"[HttpsHelper] {origin} isn't serving the site ({robots.Status}) - trying the next origin");
         }
         return VanillaRtxSiteOrigins[0] + pathAndQuery;
     }

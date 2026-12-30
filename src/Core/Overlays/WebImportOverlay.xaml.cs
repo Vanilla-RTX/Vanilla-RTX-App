@@ -60,6 +60,9 @@ public sealed partial class WebImportOverlay : UserControl
     private Storyboard? _fadeStoryboard;
 
     private string _stagingFolder = string.Empty;
+    private Task<string> _url = Task.FromResult(string.Empty);
+
+    /// <summary>What <see cref="_url"/> came to, empty until it has.</summary>
     private string _lastUrl = string.Empty;
     private string _lastStagingTag = string.Empty;
     private bool _cleanBrowserLinks;
@@ -93,8 +96,20 @@ public sealed partial class WebImportOverlay : UserControl
         Header.SetNavButtonsVisible(true);
     }
 
+    /// <summary>True while the page is up. Its host reads this to get out of its way.</summary>
+    public bool IsOpen => _isOpen;
+
     /// <summary>
-    /// Opens the overlay and navigates to <paramref name="url"/>. Any download whose extension is
+    /// Raised whenever this stops being on screen, by either close path. A host that dressed
+    /// itself differently while this was up - the feature modules hide their own close button,
+    /// which would otherwise sit on top of this one's - uses it to put itself back.
+    /// </summary>
+    public event EventHandler? Dismissed;
+
+    /// <summary>
+    /// Opens the overlay and navigates to <paramref name="url"/>, a task so that an address which has
+    /// to be looked up first is looked up behind the loading screen, while WebView2 starts, rather
+    /// than before anything shows. It must not throw. Any download whose extension is
     /// in <paramref name="watchedExtensions"/> is staged in a folder keyed by
     /// <paramref name="stagingTag"/> (so two overlay instances - e.g. the DLSS and BetterRTX
     /// windows both open at once - can never collide) and shown live in the downloads shelf; the
@@ -110,18 +125,8 @@ public sealed partial class WebImportOverlay : UserControl
     /// drops whatever query the page itself has navigated to, so it doesn't suit a site whose
     /// pages depend on one.
     /// </summary>
-    /// <summary>True while the page is up. Its host reads this to get out of its way.</summary>
-    public bool IsOpen => _isOpen;
-
-    /// <summary>
-    /// Raised whenever this stops being on screen, by either close path. A host that dressed
-    /// itself differently while this was up - the feature modules hide their own close button,
-    /// which would otherwise sit on top of this one's - uses it to put itself back.
-    /// </summary>
-    public event EventHandler? Dismissed;
-
     public void Show(
-        string url,
+        Task<string> url,
         string title,
         string glyph,
         string guideText,
@@ -139,7 +144,8 @@ public sealed partial class WebImportOverlay : UserControl
         Header.SetGuideText(guideText);
         _watchedExtensions = watchedExtensions;
         _onFilesReady = onFilesReady;
-        _lastUrl = url;
+        _url = url;
+        _lastUrl = string.Empty;
         _lastStagingTag = stagingTag;
 
         // Nothing watched means there's nothing this page could hand back - a plain viewer
@@ -216,13 +222,17 @@ public sealed partial class WebImportOverlay : UserControl
     // Loading the page
     // =========================================================================
 
-    private async Task LoadAsync(string url, string stagingTag)
+    private async Task LoadAsync(Task<string> url, string stagingTag)
     {
         ShowLoading("Loading...");
         PrepareStagingFolder(stagingTag);
 
         await EnsureWebViewAsync();
-        if (!_isOpen) return;
+        var address = await url;
+
+        // The user may have closed this meanwhile, and opened another page in it.
+        if (!_isOpen || _url != url) return;
+        _lastUrl = address;
 
         if (!_webViewReady)
         {
@@ -246,7 +256,7 @@ public sealed partial class WebImportOverlay : UserControl
             return;
         }
 
-        await NavigateAndWaitFirstAsync(url);
+        await NavigateAndWaitFirstAsync(address);
     }
 
     /// <summary>
@@ -310,7 +320,7 @@ public sealed partial class WebImportOverlay : UserControl
     /// because <see cref="EnsureWebViewAsync"/> itself never succeeded (no WebView2 to navigate
     /// with at all), retrying only the navigation would just throw on a null CoreWebView2.
     /// </summary>
-    private void RetryButton_Click(object sender, RoutedEventArgs e) => _ = LoadAsync(_lastUrl, _lastStagingTag);
+    private void RetryButton_Click(object sender, RoutedEventArgs e) => _ = LoadAsync(_url, _lastStagingTag);
 
     private void GetRuntimeButton_Click(object sender, RoutedEventArgs e) =>
         _ = Launcher.LaunchUriAsync(new Uri("https://go.microsoft.com/fwlink/p/?LinkId=2124703"));
@@ -333,9 +343,9 @@ public sealed partial class WebImportOverlay : UserControl
     /// <summary>Opens wherever the embedded browser currently is - not necessarily the entry URL - in the user's real browser.</summary>
     private void HeaderTitleLink_Click(object sender, RoutedEventArgs e)
     {
-        var url = _webViewReady ? ImportWebView.CoreWebView2.Source : _lastUrl;
-        if (!string.IsNullOrEmpty(url))
-            OpenInRealBrowser(url);
+        // Until the address is known, the browser is still on whatever page it was last used for.
+        if (string.IsNullOrEmpty(_lastUrl)) return;
+        OpenInRealBrowser(_webViewReady ? ImportWebView.CoreWebView2.Source : _lastUrl);
     }
 
     private void OpenInRealBrowser(string url)

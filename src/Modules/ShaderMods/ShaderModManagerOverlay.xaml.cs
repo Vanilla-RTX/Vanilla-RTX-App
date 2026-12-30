@@ -1564,7 +1564,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
             $"Browse {EnvironmentVariables.LinkLabel(Links.BetterRtxCreator, includePath: true)} right here - " +
             "build a BetterRTX preset and it will be imported automatically when you close it.");
 
-        var supervanillaPage = EnvironmentVariables.LinkLabel(ShaderModManager.SupervanillaDownloadsPageUrl, includePath: false);
+        var supervanillaPage = EnvironmentVariables.LinkLabel(Helpers.VanillaRtxSiteOrigins[0]);
         SupervanillaDownloadsTargetText.Text = $"Visit {supervanillaPage}";
         ToolTipService.SetToolTip(SupervanillaDownloadsLink,
             $"Browse the Supervanilla RTX downloads on {supervanillaPage} right here - whatever you download is " +
@@ -1582,7 +1582,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     private void SupervanillaDownloadsButton_Click(object sender, RoutedEventArgs e)
     {
         WebImportOverlay.Show(
-            url: ShaderModManager.SupervanillaDownloadsPageUrl,
+            url: Helpers.ResolveVanillaRtxSiteUrlAsync(ShaderModManager.SupervanillaDownloadsPagePath),
             title: "Supervanilla RTX downloads",
             glyph: "\uE81C",
             guideText: "Download a Supervanilla RTX build, then click Done - it's imported automatically, ready to install.",
@@ -1609,7 +1609,7 @@ public sealed partial class ShaderModManagerOverlay : ModuleOverlay, Core.FileAc
     private void CreatePresetButton_Click(object sender, RoutedEventArgs e)
     {
         WebImportOverlay.Show(
-            url: Links.BetterRtxCreator,
+            url: Task.FromResult(Links.BetterRtxCreator),
             title: "Create your own preset",
             glyph: "",
             guideText: "Once you've customized your preset, click Export, then build and export it as .rtpack. Once it downloads, click Done; it'll auto-import & you can install it.",

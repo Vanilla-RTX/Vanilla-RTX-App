@@ -615,7 +615,7 @@ public sealed partial class DLSSSwapperOverlay : ModuleOverlay
     private void DownloadDllsButton_Click(object sender, RoutedEventArgs e)
     {
         WebImportOverlay.Show(
-            url: Links.DlssProvider,
+            url: Task.FromResult(Links.DlssProvider),
             title: "Download DLSS files",
             glyph: "",
             guideText: "Once your desired DLSS .dll files have finished downloading, click 'Done' and they'll automatically import.",

@@ -78,10 +78,11 @@ internal sealed partial class ShaderModManager
 
     /// <summary>
     /// The downloads page, in the minimal layout <c>?app</c> asks for, opened in the in-app
-    /// browser. Not a setting, unlike BetterRTX's creator page: there is no other provider of
-    /// Supervanilla RTX builds to point it at.
+    /// browser on whichever origin is up (<see cref="Helpers.ResolveVanillaRtxSiteUrlAsync"/>). Not a
+    /// setting, unlike BetterRTX's creator page: there is no other provider of Supervanilla RTX
+    /// builds to point it at.
     /// </summary>
-    public const string SupervanillaDownloadsPageUrl = "https://vanillartx.net/supervanilla-rtx-downloads?app";
+    public const string SupervanillaDownloadsPagePath = "/supervanilla-rtx-downloads?app";
 
     private static string ChannelPath(bool isPreview) =>
         $"/downloadables/supervanillartx/{(isPreview ? "preview" : "release")}";
