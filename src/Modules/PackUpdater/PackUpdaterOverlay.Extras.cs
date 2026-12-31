@@ -61,7 +61,7 @@ public sealed partial class PackUpdaterOverlay
     /// <summary>
     /// The packs in the order they are listed: the index's own, except that Everwinter leads
     /// during the Christmas season, which is when the app promotes it and its row wears the
-    /// <see cref="EverwinterRowVFX"/> winter treatment.
+    /// <see cref="PackUpdaterOverlayVFX"/> winter treatment.
     /// </summary>
     private IEnumerable<ReleasePack> OrderedExtras()
     {
@@ -133,11 +133,9 @@ public sealed partial class PackUpdaterOverlay
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(120) });
 
         var winterSpecial = IsChristmasSeason && IsEverwinter(pack);
-        var winterBadge = winterSpecial ? EverwinterRowVFX.CreateBadge() : null;
 
         var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        var heading = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        heading.Children.Add(new TextBlock
+        text.Children.Add(new TextBlock
         {
             Text = pack.Name,
             FontSize = 14,
@@ -145,9 +143,6 @@ public sealed partial class PackUpdaterOverlay
             TextWrapping = TextWrapping.Wrap,
             IsTextScaleFactorEnabled = false,
         });
-        if (winterBadge is not null)
-            heading.Children.Add(winterBadge.Root);
-        text.Children.Add(heading);
         if (!string.IsNullOrWhiteSpace(pack.Description))
         {
             var description = new TextBlock
@@ -200,7 +195,7 @@ public sealed partial class PackUpdaterOverlay
         row.Children.Add(lift);
 
         _extraButtons[pack.Uuid] = button;
-        return winterBadge is null ? row : EverwinterRowVFX.Wrap(row, winterBadge);
+        return winterSpecial ? PackUpdaterOverlayVFX.WrapEverwinterRow(row) : row;
     }
 
     /// <summary>
